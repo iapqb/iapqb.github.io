@@ -1,6 +1,6 @@
 # IAPQB — International AI Practice Qualification Board (국제AI실무자격검정원)
 
-> IAPQB runs IAPQBCertifiedAppliedAI, an online work qualification that checks whether a person can use AI tools on a real task and then check and correct what the AI produced. Four grades: Foundation, Associate, Professional, Strategist. Generative AI, search and translation tools may be used in the exam. Registered private qualification in the Republic of Korea (registration No. 2026-008253); it is not a national qualification or a government-accredited private qualification.
+> IAPQB runs IAPQBCertifiedAppliedAI, an online work qualification that checks whether a person can use AI tools on a real task and then check and correct what the AI produced. Four grades: Foundation, Associate, Professional, Strategist. Generative AI, search, translation and calculation tools may be used in every grade, in the written and the practical parts alike; the only thing not allowed is help from another person, such as asking someone for answers or having someone else sit (rule IAPQB-GOV-002 v2.2 Article 17, in force from 4 December 2026). Registered private qualification in the Republic of Korea (registration No. 2026-008253); it is not a national qualification or a government-accredited private qualification.
 
 Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 
