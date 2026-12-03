@@ -1,7 +1,7 @@
 {
  "what": "Head of the IAPQB records hash chain. Each entry hashes one export of IAPQB operating data (sealed or anonymous) or one aggregate of it, and the entry before it. Publishing the head lets anyone later confirm that records shown for an audit existed unchanged at this time. No record content is published.",
  "scheme": "sha256 over sorted JSON of {seq, ts, source, file, sha_plain, sha_sealed, bytes, prev} plus {kind, enc} when present; genesis prev = 64 zeros",
- "entries": 8,
- "head": "397ba0b6dccea232b51281ae9d7f2eb1430ba1fa7b775bba5be62477c1d75b4b",
- "head_ts": "2026-11-21T11:02:30Z"
+ "entries": 11,
+ "head": "10022c04005409af4c48afd4676eed939248f258d895868c53e3a4a0ae41028c",
+ "head_ts": "2026-12-03T11:11:02Z"
 }
