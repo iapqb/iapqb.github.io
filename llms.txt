@@ -1,0 +1,43 @@
+# IAPQB — International AI Practice Qualification Board (국제AI실무자격검정원)
+
+> IAPQB runs IAPQBCertifiedAppliedAI, an online work qualification that checks whether a person can use AI tools on a real task and then check and correct what the AI produced. Four grades: Foundation, Associate, Professional, Strategist. Generative AI, search and translation tools may be used in the exam. Registered private qualification in the Republic of Korea (registration No. 2026-008253); it is not a national qualification or a government-accredited private qualification.
+
+Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
+
+- Foundation: online written exam, 30 four-option multiple-choice questions, 50 minutes; pass mark 60/100; no prerequisite; fee KRW 44,000 (about US$32).
+- Associate: written exam, 40 questions, 60 minutes, plus practical exam, 2 tasks, 90 minutes; pass mark 60/100 in each; no prerequisite; fee KRW 66,000 (about US$49). Checking AI output carries 60 of 100 marks in the practical.
+- Professional: practical exam, 3 tasks, 120 minutes; pass mark 70/100; requires Associate or proof of equivalent work experience; fee KRW 99,000 (about US$73).
+- Strategist: written-response exam, 2 tasks, 180 minutes, in scheduled sessions; pass mark 70/100; requires Professional; fee KRW 176,000 (about US$130).
+- Fees are set in Korean won and include Korean VAT; the certificate is included and there are no other charges. Cancel any time before the exam starts for a full refund.
+- Exams run online on demand from 19 December 2026. Foundation, Associate and Professional are offered in Korean and English; Strategist in Korean.
+- Certificates are digital (Open Badges compatible), valid for 3 years and renewable, and anyone can check one by its number.
+- Teaching and assessment are kept separate: IAPQB does not sell courses or study materials.
+- Operator: IAPQB, a sole proprietorship in the Republic of Korea. Email contact@iapqb.org, telephone +82-70-8065-3693.
+
+## For candidates
+
+- [Grades, fees and refunds](https://iapqb.org/en/#grades): exam method, pass marks, prerequisites and fees for each grade
+- [Free AI work test](https://iapqb.org/en/practice/): 10 questions in the style of the real exam, any AI allowed, score on the spot, no certificate
+- [Registration](https://iapqb.org/en/apply.html)
+- [Examination notice No. 2026-1](https://iapqb.org/en/notice/2026-1.html): exam rules, AI tool use, misconduct, certificates
+- [Verify a certificate](https://iapqb.org/en/verify/)
+
+## For institutions, programmes and employers
+
+- [Universities, colleges, schools and placement offices](https://iapqb.org/en/institutions.html): group registration under an agreement with the institution; credential checks for recruiters by number
+- [Training providers](https://iapqb.org/en/partners.html)
+- Quotations for programmes and organisations: write to contact@iapqb.org
+
+## Rules, research and records
+
+- [Exam terms](https://iapqb.org/en/docs/IAPQB-POL-002.html) and [privacy policy](https://iapqb.org/en/docs/IAPQB-POL-001.html)
+- [Research reports](https://iapqb.org/research/): how courts, regulators, companies and researchers deal with AI at work; every source listed; CC BY 4.0; archived on Zenodo (DOI 10.5281/zenodo.24248199)
+- [Security and vulnerability reporting](https://iapqb.org/en/security/)
+- [Public records on GitHub](https://github.com/iapqb)
+
+## 한국어
+
+- [홈](https://iapqb.org/): 등급·응시료·환불·자격 표시사항
+- [취업 준비생](https://iapqb.org/jobseekers.html) · [AI 활용 역량검사, 무엇을 보나](https://iapqb.org/guide/ai-skills-test-hiring.html) · [AI 자격증 비교](https://iapqb.org/guide/ai-cert-compare.html)
+- [공고 제2026-1호](https://iapqb.org/notice/2026-1.html) · [AI 켜 놓고 푸는 무료 연습](https://iapqb.org/practice/)
+- 요약: AI를 써서 일하고 그 결과를 스스로 검증하는 능력을 재는 등록민간자격(등록번호 2026-008253, 공인자격 아님). 응시료 외 비용 없음, 응시 시작 전 전액 환불, 전화 070-8065-3693.
