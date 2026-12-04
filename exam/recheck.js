@@ -4,7 +4,7 @@
   var EN = document.documentElement.lang === 'en', API = 'https://exam.iapqb.workers.dev';
   var T = EN ? {
     bad: 'This link is incomplete. Open the whole link exactly as you received it.', auth: 'This link is not valid. Ask the person who sent it for a new one.', err: 'Something went wrong. Please try again.', rate: 'Too many requests. Please try again in a minute.',
-    intro: function (v) { return 'This is a 10-minute re-check for an IAPQBCertifiedAppliedAI ' + v.grade_name + ' holder (certificate ' + v.cert + '). You will answer ' + v.n + ' written questions of the same grade that you have not seen before, in 10 minutes. AI tools are allowed, as in the exam; someone else answering for you is not. The result (correct answers, score, time used) is shown to the person who created this link. It does not affect whether your certificate is valid.'; },
+    intro: function (v) { return 'This is a 10-minute re-check for an IAPQBCertifiedAppliedAI ' + v.grade_name + ' holder (certificate ' + v.cert + '). You will answer ' + v.n + ' written questions of the same grade that you have not seen before, in 10 minutes. AI tools are allowed, as in the exam; someone else answering for you is not. The result (correct answers, score, time used) is shown to the person who created this link. The re-check record (certificate number, questions, answers, score, times) is deleted after one year. If you do not agree, simply do not start; your certificate is not affected either way.'; },
     agree: 'I agree that my result will be shown to the person who requested this re-check.', start: 'Start (10 minutes)', open: function (d) { return 'You can start until ' + d + ' (Korea time).'; },
     submit: 'Submit', sent: 'Submitting…', left: 'Time left ', expired: 'This re-check closed because it was not started within 7 days.',
     done: function (v) { return 'Submitted. ' + v.right + ' of ' + v.n + ' correct (' + v.score + ' points). The person who requested the re-check can see this result.'; },
@@ -15,7 +15,7 @@
     refresh: 'Refresh', mins: function (ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
   } : {
     bad: '링크가 온전하지 않습니다. 받은 링크 전체를 그대로 여세요.', auth: '쓸 수 없는 링크입니다. 보낸 사람에게 새 링크를 요청하세요.', err: '문제가 생겼습니다. 다시 해 주세요.', rate: '요청이 많습니다. 1분 뒤 다시 해 주세요.',
-    intro: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + ' 보유자(자격번호 ' + v.cert + ')에게 온 10분 재확인입니다. 같은 등급 필기에서 처음 보는 문항 ' + v.n + '개를 10분 동안 풉니다. 시험과 같이 인공지능 도구를 써도 되고, 다른 사람이 대신 풀면 안 됩니다. 결과(맞힌 수·점수·걸린 시간)는 이 링크를 만든 사람에게 보입니다. 자격의 유효·취소에는 영향이 없습니다.'; },
+    intro: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + ' 보유자(자격번호 ' + v.cert + ')에게 온 10분 재확인입니다. 같은 등급 필기에서 처음 보는 문항 ' + v.n + '개를 10분 동안 풉니다. 시험과 같이 인공지능 도구를 써도 되고, 다른 사람이 대신 풀면 안 됩니다. 결과(맞힌 수·점수·걸린 시간)는 이 링크를 만든 사람에게 보입니다. 재확인 기록(자격번호·문항·답·점수·시각)은 1년 뒤 지웁니다. 동의하지 않으면 시작하지 않으면 되고, 어느 쪽이든 자격에는 영향이 없습니다.'; },
     agree: '결과가 재확인을 요청한 사람에게 보이는 데 동의합니다.', start: '시작(10분)', open: function (d) { return d + '(한국 시각)까지 시작할 수 있습니다.'; },
     submit: '제출', sent: '제출하는 중…', left: '남은 시간 ', expired: '7일 안에 시작하지 않아 이 재확인은 닫혔습니다.',
     done: function (v) { return '제출했습니다. ' + v.n + '문항 중 ' + v.right + '개 맞힘(' + v.score + '점). 결과는 재확인을 요청한 사람의 화면에 보입니다.'; },
@@ -31,7 +31,6 @@
   var msg = function (t, bad) { var m = $('rcMsg'); m.textContent = t; m.className = 'msg' + (bad ? ' bad' : ''); m.hidden = false; };
   var hp = (location.hash || '').replace(/^#/, '').split('.'), role = hp[0], rid = hp[1] || '', key = hp.slice(2).join('.');
   if (!/^[he]$/.test(role) || !/^RC[A-Z2-9]{10}$/.test(rid) || key.length < 20) { msg(T.bad, true); return; }
-  try { history.replaceState(null, '', location.pathname); } catch (e) { /* 주소창에서 키를 지우지 못함 */ }
   var post = function (p, b) { return fetch(API + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); };
   var fail = function (j) { msg(j && j.error === 'auth' ? T.auth : j && j.error === 'rate' ? T.rate : j && j.error === 'expired' ? T.expired : T.err, true); };
   var skew = 0, timer = null, answers = {}, sending = false;
