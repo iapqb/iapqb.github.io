@@ -64,6 +64,7 @@
     share: function (c) { return 'I earned IAPQBCertifiedAppliedAI ' + c.grade_name + ', an AI practice qualification. Anyone can verify it here:'; }, snipAlt: 'verify',
     rcH: 'Free 10-minute re-check for employers', rcBtn: 'Create re-check links', rcHolder: 'Link for the holder — send it to them', rcEmp: 'Link for the result — keep it yourself (it is not shown again)',
     rcP: 'You can ask this holder to answer new written questions of the same grade for 10 minutes. You get two links: send the first to the holder and keep the second to see the result. To see that the holder answers personally, have them take it while you watch, in person or on a video call. Up to 3 re-checks per certificate in 30 days.',
+    cfBad: 'This link does not match or is more than 24 hours old. Please register again, or get a new link from the registration page.', cfWait: 'Confirming…', cfUsed: 'This registration is already confirmed. Open the exam-page link we emailed you separately. If you cannot find it, use Get a new link on the registration page.',
     rcUntil: function (d, n) { return 'The holder can start until ' + d + ' (' + n + ' questions, 10 minutes).'; }, rcLimit: 'This certificate already has 3 re-checks in the last 30 days. Please use a link you created earlier.'
   } : {
     st: { valid: '유효', expired: '만료', revoked: '취소됨' },
@@ -78,6 +79,7 @@
     share: function (c) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' 자격을 취득했습니다(AI 실무 자격). 진위는 여기서 확인할 수 있습니다:'; }, snipAlt: '자격 확인',
     rcH: '고용주 10분 재확인(무료)', rcBtn: '재확인 링크 만들기', rcHolder: '응시자용 링크 — 보유자에게 보내기', rcEmp: '결과용 링크 — 직접 보관(다시 보여 드리지 않습니다)',
     rcP: '이 보유자에게 같은 등급의 처음 보는 필기 문항으로 10분 재확인을 요청할 수 있습니다. 링크가 둘 나옵니다. 응시자용은 보유자에게 보내고, 결과용은 직접 보관해 결과를 보세요. 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 자격 하나당 30일에 3번까지 만들 수 있습니다.',
+    cfBad: '링크가 맞지 않거나 24시간이 지났습니다. 다시 접수하거나 접수 화면의 「새 링크 받기」를 쓰세요.', cfWait: '확인하는 중…', cfUsed: '이미 확인된 접수입니다. 따로 보내 드린 「내 응시」 링크 메일을 여세요. 메일이 없으면 접수 화면의 「새 링크 받기」를 쓰세요.',
     rcUntil: function (d, n) { return '보유자는 ' + d + '까지 시작할 수 있습니다(' + n + '문항, 10분).'; }, rcLimit: '이 자격은 최근 30일에 재확인을 이미 3번 만들었습니다. 앞서 만든 링크를 쓰세요.'
   };
   function verifyUrl(c) { return SITE + (EN ? '/en/verify/' : '/verify/') + '?id=' + encodeURIComponent(c.id) + '&d=' + encodeURIComponent(c.issued); }
@@ -284,5 +286,18 @@
     if (qi) vId.value = qi;
     if (qd) vDate.value = qd;
     if (qi && qd) check();
+  }
+  // ── 버튼식 전자우편 확인(12-05): confirm.html#접수.토큰 → 「확인 완료」 → POST /api/confirm → 「내 응시」 ──
+  var cfBtn = $('cfBtn');
+  if (cfBtn) {
+    var cfMsg = $('cfMsg'), ch = (location.hash || '').replace(/^#/, '').split('.'), cr = ch[0] || '', ct = ch.slice(1).join('.');
+    if (!/^IA[A-Z2-9]{10}$/.test(cr) || ct.length < 20) { msg(cfMsg, V.cfBad, true); cfBtn.hidden = true; }
+    else cfBtn.addEventListener('click', function () {
+      cfBtn.disabled = true; msg(cfMsg, V.cfWait);
+      fetch(API + '/api/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: cr, t: ct }) }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.ok && j.my) { location.href = j.my; return; }
+        cfBtn.disabled = j.error !== 'used'; msg(cfMsg, j.error === 'used' ? V.cfUsed : j.error === 'rate' ? V.rate : V.cfBad, true);
+      }).catch(function () { cfBtn.disabled = false; msg(cfMsg, V.err, true); });
+    });
   }
 })();
