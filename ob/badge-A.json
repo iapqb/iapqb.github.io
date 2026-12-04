@@ -1,0 +1,19 @@
+{
+ "@context": "https://w3id.org/openbadges/v2",
+ "type": "BadgeClass",
+ "id": "https://iapqb.org/ob/badge-A.json",
+ "name": "IAPQBCertifiedAppliedAI Associate",
+ "description": "The Associate level of IAPQBCertifiedAppliedAI. IAPQBCertifiedAppliedAI is a private qualification registered under Korea's Framework Act on Qualifications (registration No. 2026-008253). It is not a national qualification or a nationally accredited private qualification. A certificate is valid for 3 years from its issue date, and anyone can check it by number and issue date at https://iapqb.org/en/verify/.",
+ "image": "https://iapqb.org/ob/badge-A.png",
+ "criteria": {
+  "id": "https://iapqb.org/en/notice/2026-1.html",
+  "narrative": "Pass both parts of the Associate exam under IAPQB Notice No. 2026-1: a written exam (40 questions in 60 minutes on AI literacy, prompt design, understanding data and compliance) and a practical exam (2 tasks in 90 minutes on work automation and output verification), with AI tools allowed by design. Pass mark for each part: 60 or more out of 100 and at least 40% in each subject. A result counts only after the issuer confirms it officially."
+ },
+ "issuer": "https://iapqb.org/ob/issuer.json",
+ "tags": [
+  "artificial intelligence",
+  "AI literacy",
+  "applied AI",
+  "generative AI"
+ ]
+}

@@ -158,7 +158,7 @@
       $('certStatus').textContent = (V.st[c.status] || c.status) + (c.status === 'revoked' && c.revoked ? ' (' + c.revoked + ')' : '');
       $('certTest').hidden = !c.test; $('certTest').textContent = c.test ? V.test : '';
       var live = c.status === 'valid'; $('certShare').hidden = !live;
-      if (live) { var u = verifyUrl(c); $('certLi').href = liUrl(c, u); $('certUrl').href = u; $('certUrl').textContent = u; $('certLine').textContent = V.line(c, u); }
+      if (live) { var u = verifyUrl(c); $('certLi').href = liUrl(c, u); $('certUrl').href = u; $('certUrl').textContent = u; $('certLine').textContent = V.line(c, u); var ob = API + '/ob/' + encodeURIComponent(c.id); $('certOb').href = ob; $('certOb').textContent = ob; }
       cb.hidden = false;
     };
     var render = function (r) {
@@ -208,6 +208,7 @@
     });
     $('certUrlCopy').addEventListener('click', function () { copyText($('certUrl').textContent, this); });
     $('certLineCopy').addEventListener('click', function () { copyText($('certLine').textContent, this); });
+    $('certObCopy').addEventListener('click', function () { copyText($('certOb').textContent, this); });  // 12-04 Open Badges 2.0
     $('cancelYes').textContent = T.cYes; $('cancelNo').textContent = T.cNo;
     $('cancelBtn').addEventListener('click', function () { $('cancelConfirm').hidden = false; });
     $('cancelNo').addEventListener('click', function () { $('cancelConfirm').hidden = true; });

@@ -1,0 +1,14 @@
+{
+ "@context": "https://w3id.org/openbadges/v2",
+ "type": "Issuer",
+ "id": "https://iapqb.org/ob/issuer.json",
+ "name": "International AI Practice Qualification Board (IAPQB)",
+ "url": "https://iapqb.org/",
+ "email": "contact@iapqb.org",
+ "description": "IAPQB runs IAPQBCertifiedAppliedAI. IAPQBCertifiedAppliedAI is a private qualification registered under Korea's Framework Act on Qualifications (registration No. 2026-008253). It is not a national qualification or a nationally accredited private qualification. A certificate is valid for 3 years from its issue date, and anyone can check it by number and issue date at https://iapqb.org/en/verify/.",
+ "image": "https://iapqb.org/ob/issuer.png",
+ "verification": {
+  "type": "VerificationObject",
+  "allowedOrigins": "exam.iapqb.workers.dev"
+ }
+}
