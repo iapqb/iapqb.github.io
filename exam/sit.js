@@ -8,7 +8,7 @@
   var T = EN ? {
     part: { W: 'Written exam', R: 'Practical exam' }, grade: { F: 'Foundation', A: 'Associate', P: 'Professional' },
     none: 'No registration is saved on this device. Open the exam link from your email first.', auth: 'This link is not valid any more. Get a new exam link on the registration page.',
-    notOpen: 'You can start from 19 December 2026, 10:00 Korea time.', notReady: 'This exam screen is being prepared.', expired: 'The deadline to start has passed.', cant: 'This exam cannot be started now.',
+    notOpen: 'You can start from 19 December 2026, 10:00 Korea time.', notReady: 'This exam screen is being prepared.', expired: 'The deadline to start has passed.', cant: 'This exam cannot be started now.', retakeWait: 'You can sit the same grade again 72 hours after your last attempt ended: from {t}.', retakeLimit: 'You can sit the same grade up to 4 times in any 12 months.',
     what: function (g, p, n, m) { return g + ' ' + p + ' · ' + n + ' questions · ' + m + ' minutes'; },
     rules: ['The server keeps the time. Once you start, the clock does not stop, even if you close this page.', 'Your answer is saved each time you choose one. If you are disconnected, come back to this page (the same link) within the time and carry on.',
       function (g) { return 'If the time you are disconnected adds up to more than 20% of the exam time (' + g + ' min), that paper is cancelled and you can take the exam again at no extra cost.'; },
@@ -46,7 +46,7 @@
   } : {
     part: { W: '필기', R: '실기' }, grade: { F: 'Foundation', A: 'Associate', P: 'Professional' },
     none: '이 기기에 저장된 접수가 없습니다. 먼저 메일의 「내 응시」 링크를 여세요.', auth: '이 링크는 더 쓸 수 없습니다. 접수 화면에서 새 「내 응시」 링크를 받으세요.',
-    notOpen: '2026년 12월 19일 10:00(한국 시각)부터 시작할 수 있습니다.', notReady: '이 시험 화면은 준비 중입니다.', expired: '응시 기한이 지났습니다.', cant: '지금은 이 시험을 시작할 수 없습니다.',
+    notOpen: '2026년 12월 19일 10:00(한국 시각)부터 시작할 수 있습니다.', notReady: '이 시험 화면은 준비 중입니다.', expired: '응시 기한이 지났습니다.', cant: '지금은 이 시험을 시작할 수 없습니다.', retakeWait: '같은 등급은 직전 응시를 마친 때부터 72시간이 지나야 다시 볼 수 있습니다. {t}부터 시작할 수 있습니다.', retakeLimit: '같은 등급은 어느 12개월 동안에도 4회까지 응시할 수 있습니다.',
     what: function (g, p, n, m) { return g + ' ' + p + ' · ' + n + '문항 · ' + m + '분'; },
     rules: ['시간은 서버가 잽니다. 시작하면 시계는 멈추지 않고, 이 화면을 닫아도 시간은 흐릅니다.', '답은 고를 때마다 저장됩니다. 끊기면 남은 시간 안에 이 화면(같은 링크)으로 다시 들어와 이어서 풀면 됩니다.',
       function (g) { return '끊긴 시간이 모두 합쳐 시험 시간의 20%(' + g + '분)를 넘으면 그 시험지는 무효가 되고, 추가 비용 없이 다시 볼 수 있습니다.'; },
@@ -126,7 +126,7 @@
       call('/api/sit/start', { part: part, agree: true }).then(function (j) {
         if (j.ok && j.sit) { msg(''); show('pre', false); begin(j.sit); }
         else if (j.error === 'started') resume();
-        else { b.disabled = false; msg(j.error === 'not_open' ? T.notOpen : j.error === 'expired' ? T.expired : j.error === 'not_ready' ? T.notReady : T.cant, true); }
+        else { b.disabled = false; msg(j.error === 'retake_wait' && j.until ? T.retakeWait.replace('{t}', new Date(j.until).toLocaleString(document.documentElement.lang === 'ko' ? 'ko-KR' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })) : j.error === 'retake_limit' ? T.retakeLimit : j.error === 'not_open' ? T.notOpen : j.error === 'expired' ? T.expired : j.error === 'not_ready' ? T.notReady : T.cant, true); }
       }).catch(function () { b.disabled = false; msg(T.waiting, true); });
     });
     show('pre', true);
