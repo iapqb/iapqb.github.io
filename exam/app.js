@@ -72,7 +72,7 @@
     rows: { status: '상태', qual: '자격', name: '성명', id: '자격번호', issued: '발급일', expires: '유효기간', lang: '시험 언어', revoked: '취소일', why: '취소 사유' },
     langs: { ko: '한국어', en: '영어' }, until: '까지', copied: '복사했습니다', org: '국제AI실무자격검정원(IAPQB)',
     line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' (등록민간자격 2026-008253, 국제AI실무자격검정원) · 자격번호 ' + c.id + ' · ' + c.issued + ' 발급 · 확인 ' + u; },
-    share: function (c) { return 'AI 실무 자격 IAPQBCertifiedAppliedAI ' + c.grade_name + '을(를) 취득했습니다. 진위는 여기서 확인할 수 있습니다:'; }, snipAlt: '자격 확인'
+    share: function (c) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' 자격을 취득했습니다(AI 실무 자격). 진위는 여기서 확인할 수 있습니다:'; }, snipAlt: '자격 확인'
   };
   function verifyUrl(c) { return SITE + (EN ? '/en/verify/' : '/verify/') + '?id=' + encodeURIComponent(c.id) + '&d=' + encodeURIComponent(c.issued); }
   function liUrl(c, u) {  // 링크드인 Add to Profile(자격증): 회사 페이지가 없으므로 organizationName
