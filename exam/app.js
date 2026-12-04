@@ -61,7 +61,10 @@
     rows: { status: 'Status', qual: 'Qualification', name: 'Name', id: 'Certificate No.', issued: 'Issued', expires: 'Valid until', lang: 'Exam language', revoked: 'Revoked on', why: 'Reason' },
     langs: { ko: 'Korean', en: 'English' }, until: '', copied: 'Copied', org: 'International AI Practice Qualification Board (IAPQB)',
     line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' — IAPQB (registered private qualification, Republic of Korea, No. 2026-008253) · Certificate No. ' + c.id + ' · issued ' + c.issued + ' · verify: ' + u; },
-    share: function (c) { return 'I earned IAPQBCertifiedAppliedAI ' + c.grade_name + ', an AI practice qualification. Anyone can verify it here:'; }, snipAlt: 'verify'
+    share: function (c) { return 'I earned IAPQBCertifiedAppliedAI ' + c.grade_name + ', an AI practice qualification. Anyone can verify it here:'; }, snipAlt: 'verify',
+    rcH: 'Free 10-minute re-check for employers', rcBtn: 'Create re-check links', rcHolder: 'Link for the holder — send it to them', rcEmp: 'Link for the result — keep it yourself (it is not shown again)',
+    rcP: 'You can ask this holder to answer new written questions of the same grade for 10 minutes. You get two links: send the first to the holder and keep the second to see the result. To see that the holder answers personally, have them take it while you watch, in person or on a video call. Up to 3 re-checks per certificate in 30 days.',
+    rcUntil: function (d, n) { return 'The holder can start until ' + d + ' (' + n + ' questions, 10 minutes).'; }, rcLimit: 'This certificate already has 3 re-checks in the last 30 days. Please use a link you created earlier.'
   } : {
     st: { valid: '유효', expired: '만료', revoked: '취소됨' },
     why: { fraud: '부정행위', 'false': '거짓 또는 부정한 방법으로 취득', 'void': '근거가 된 시험의 무효', other: '그 밖의 사유' },
@@ -72,7 +75,10 @@
     rows: { status: '상태', qual: '자격', name: '성명', id: '자격번호', issued: '발급일', expires: '유효기간', lang: '시험 언어', revoked: '취소일', why: '취소 사유' },
     langs: { ko: '한국어', en: '영어' }, until: '까지', copied: '복사했습니다', org: '국제AI실무자격검정원(IAPQB)',
     line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' (등록민간자격 2026-008253, 국제AI실무자격검정원) · 자격번호 ' + c.id + ' · ' + c.issued + ' 발급 · 확인 ' + u; },
-    share: function (c) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' 자격을 취득했습니다(AI 실무 자격). 진위는 여기서 확인할 수 있습니다:'; }, snipAlt: '자격 확인'
+    share: function (c) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' 자격을 취득했습니다(AI 실무 자격). 진위는 여기서 확인할 수 있습니다:'; }, snipAlt: '자격 확인',
+    rcH: '고용주 10분 재확인(무료)', rcBtn: '재확인 링크 만들기', rcHolder: '응시자용 링크 — 보유자에게 보내기', rcEmp: '결과용 링크 — 직접 보관(다시 보여 드리지 않습니다)',
+    rcP: '이 보유자에게 같은 등급의 처음 보는 필기 문항으로 10분 재확인을 요청할 수 있습니다. 링크가 둘 나옵니다. 응시자용은 보유자에게 보내고, 결과용은 직접 보관해 결과를 보세요. 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 자격 하나당 30일에 3번까지 만들 수 있습니다.',
+    rcUntil: function (d, n) { return '보유자는 ' + d + '까지 시작할 수 있습니다(' + n + '문항, 10분).'; }, rcLimit: '이 자격은 최근 30일에 재확인을 이미 3번 만들었습니다. 앞서 만든 링크를 쓰세요.'
   };
   function verifyUrl(c) { return SITE + (EN ? '/en/verify/' : '/verify/') + '?id=' + encodeURIComponent(c.id) + '&d=' + encodeURIComponent(c.issued); }
   function liUrl(c, u) {  // 링크드인 Add to Profile(자격증): 회사 페이지가 없으므로 organizationName
@@ -234,9 +240,25 @@
   if (vf) {
     var vId = $('vId'), vDate = $('vDate'), vMsg = $('vMsg'), vOut = $('vOut'), vT = $('vTable');
     var row = function (k, v) { var tr = el('tr'); tr.appendChild(el('th', null, V.rows[k])); tr.appendChild(el('td', 'v', v)); vT.appendChild(tr); };
+    // 12-05 고용주 10분 재확인(D-459): 유효한 F·A 자격을 확인한 뒤 링크 두 개(응시자용·결과용)를 만든다
+    var rcOffer = function (id, d) {
+      var old = $('rcBox'); if (old) old.parentNode.removeChild(old);
+      var box = el('div', 'key'); box.id = 'rcBox'; box.appendChild(el('h3', null, V.rcH)); box.appendChild(el('p', null, V.rcP));
+      var btn = el('button', null, V.rcBtn); btn.type = 'button'; var p0 = el('p'); p0.appendChild(btn); box.appendChild(p0);
+      var res = el('div'); box.appendChild(res); vOut.parentNode.insertBefore(box, vOut.nextSibling);
+      var line = function (label, u) { res.appendChild(el('p', 'lh', label)); var a = el('p', 'cline'); var lk = el('a', null, u); lk.href = u; lk.target = '_blank'; lk.rel = 'noopener'; a.appendChild(lk); res.appendChild(a); var b2 = el('button', 'ghost', V.copy || (EN ? 'Copy' : '복사')); b2.type = 'button'; b2.addEventListener('click', function () { copyText(u, b2); }); var p2 = el('p'); p2.appendChild(b2); res.appendChild(p2); };
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        fetch(API + '/api/recheck/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, d: d, lang: EN ? 'en' : 'ko' }) }).then(function (r) { return r.json(); }).then(function (j) {
+          res.textContent = '';
+          if (!j.ok) { btn.disabled = false; res.appendChild(el('p', 'msg bad', j.error === 'limit' ? V.rcLimit : j.error === 'rate' ? V.rate : V.err)); return; }
+          btn.hidden = true; line(V.rcHolder, j.holder); line(V.rcEmp, j.employer); res.appendChild(el('p', 'muted', V.rcUntil(j.until, j.n)));
+        }).catch(function () { btn.disabled = false; res.textContent = ''; res.appendChild(el('p', 'msg bad', V.err)); });
+      });
+    };
     var check = function () {
       var id = (vId.value || '').replace(/\s+/g, '').toUpperCase(), d = vDate.value || '';
-      vOut.hidden = true; vT.textContent = '';
+      vOut.hidden = true; vT.textContent = ''; var ob = $('rcBox'); if (ob) ob.parentNode.removeChild(ob);
       if (!/^C[FAP]\d{4}-[A-Z2-9]{6}$/.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(d)) { msg(vMsg, V.bad, true); return; }
       vId.value = id;
       try { history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(id) + '&d=' + encodeURIComponent(d)); } catch (e) { /* 주소만 못 바꿈 */ }
@@ -252,6 +274,7 @@
           msg(vMsg, (c.test ? V.test + ' ' : '') + (c.status === 'valid' ? V.found : V.expired), c.status !== 'valid' || !!c.test);
           row('status', V.st[c.status] || c.status); row('qual', qual); row('name', c.name || '—'); row('id', c.id);
           row('issued', c.issued); row('expires', c.expires + V.until); row('lang', V.langs[c.lang] || c.lang);
+          if (c.status === 'valid' && (c.grade === 'F' || c.grade === 'A')) rcOffer(c.id, c.issued);
         }
         vOut.hidden = false;
       }).catch(function () { msg(vMsg, V.err, true); });
