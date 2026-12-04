@@ -6,7 +6,9 @@
   var T = EN ? {
     sending: 'Sending…', sent: 'We sent a confirmation email. Open the link in it within 24 hours to finish registering. If it does not arrive in a few minutes, check your spam folder.',
     relinkSent: 'If that address has a registration, we have sent a new exam link to it.',
-    err: { look: 'Please check the registration number and access code.', retake_limit: 'You can sit the same grade up to 4 times in any 12 months, so this registration cannot be paid for. Please contact contact@iapqb.org.', not_open: 'Registration is not open yet. It opens on 18 December 2026 at 10:00 Korea time for the notification list and on 19 December for everyone.', under14: 'Candidates under 14 cannot register online. Please email contact@iapqb.org.', consent: 'Please tick the required agreements.', birth: 'Please check your date of birth.', bad_request: 'Please check the fields.', rate: 'Too many requests. Please try again in a minute.', rate_email: 'This email address has been used for several registrations today. Check your inbox and spam folder, or try again tomorrow.', busy: 'Registration is busy right now. Please try again in a few hours. If it keeps happening, write to contact@iapqb.org.', mail: 'We could not send the email. Please check the address and try again.', auth: 'This link is not valid any more. Ask for a new link below.', state: 'This step is not available now.', pay_unavailable: 'Payment is not open yet.', checkout: 'The payment page could not be opened. Please try again.', link: 'The link has expired or has already been used. Register again, or ask for a new exam link.', agree: 'Please tick the box to confirm the refund rule.', prio_only: 'On 18 December, registration is open only through the priority link in the notification email. Open that link, or register from 19 December at 10:00 Korea time.', started: 'The exam has already started, so it can no longer be cancelled.', not_ready: 'We are still preparing the exam papers for this grade and language, so payment is not open yet. You have not been charged. Once they are ready, you can pay on this page.' },
+    orgPrice: 'Covered by your institution\u2019s agreement (nothing to pay)', stOrg: 'Paid by your institution \u2014 you can sit the exam', cBtnOrg: 'Cancel registration',
+    cAskOrg: 'Cancel this registration? It will be removed and your place on your institution\u2019s list will open again. The fee is settled under your institution\u2019s agreement, so nothing is refunded to you. This cannot be undone.',
+    err: { org: 'The institution code, email address and grade do not match your institution\u2019s list, or that place has already been used. Please check with your institution\u2019s coordinator.', look: 'Please check the registration number and access code.', retake_limit: 'You can sit the same grade up to 4 times in any 12 months, so this registration cannot be paid for. Please contact contact@iapqb.org.', not_open: 'Registration is not open yet. It opens on 18 December 2026 at 10:00 Korea time for the notification list and on 19 December for everyone.', under14: 'Candidates under 14 cannot register online. Please email contact@iapqb.org.', consent: 'Please tick the required agreements.', birth: 'Please check your date of birth.', bad_request: 'Please check the fields.', rate: 'Too many requests. Please try again in a minute.', rate_email: 'This email address has been used for several registrations today. Check your inbox and spam folder, or try again tomorrow.', busy: 'Registration is busy right now. Please try again in a few hours. If it keeps happening, write to contact@iapqb.org.', mail: 'We could not send the email. Please check the address and try again.', auth: 'This link is not valid any more. Ask for a new link below.', state: 'This step is not available now.', pay_unavailable: 'Payment is not open yet.', checkout: 'The payment page could not be opened. Please try again.', link: 'The link has expired or has already been used. Register again, or ask for a new exam link.', agree: 'Please tick the box to confirm the refund rule.', prio_only: 'On 18 December, registration is open only through the priority link in the notification email. Open that link, or register from 19 December at 10:00 Korea time.', started: 'The exam has already started, so it can no longer be cancelled.', not_ready: 'We are still preparing the exam papers for this grade and language, so payment is not open yet. You have not been charged. Once they are ready, you can pay on this page.' },
     st: { email: 'Waiting for email confirmation', elig: 'Waiting for the eligibility check (send your documents to contact@iapqb.org with your registration number)', ready: 'Ready to pay', paid: 'Paid — you can start the exam', started: 'Exam in progress', done: 'Finished', expired: 'Deadline passed', refunded: 'Refunded', void: 'Cancelled', cancel_req: 'Cancellation requested — refund in progress' },
     cBtnReady: 'Cancel registration', cBtnPaid: 'Cancel and get a full refund', cAskReady: 'Cancel this registration? This cannot be undone.',
     cAskPaid: 'Cancel this registration? We will refund the full fee to your payment method within 3 working days. This cannot be undone.', cYes: 'Cancel registration', cNo: 'Go back', cDone: 'Your cancellation has been received.',
@@ -21,7 +23,9 @@
   } : {
     sending: '보내는 중…', sent: '확인 메일을 보냈습니다. 24시간 안에 메일의 링크를 눌러야 접수가 끝납니다. 몇 분 안에 오지 않으면 스팸함을 확인해 주세요.',
     relinkSent: '그 주소로 접수한 기록이 있으면 새 「내 응시」 링크를 보냈습니다.',
-    err: { look: '접수 번호와 접속 코드를 확인해 주세요.', retake_limit: '같은 등급은 어느 12개월 동안에도 4회까지 응시할 수 있어 이 접수는 결제할 수 없습니다. contact@iapqb.org로 문의해 주세요.', not_open: '아직 접수 전입니다. 2026년 12월 18일 10:00(알림 신청자), 19일 10:00(누구나)에 엽니다.', under14: '만 14세 미만은 온라인으로 접수할 수 없습니다. contact@iapqb.org로 문의해 주세요.', consent: '필수 동의 항목에 표시해 주세요.', birth: '생년월일을 확인해 주세요.', bad_request: '입력한 내용을 확인해 주세요.', rate: '요청이 많습니다. 1분 뒤 다시 해 주세요.', rate_email: '이 주소로 오늘 여러 번 접수했습니다. 받은편지함과 스팸함을 확인하시거나 내일 다시 해 주세요.', busy: '지금 접수가 몰려 있습니다. 몇 시간 뒤 다시 해 주세요. 계속 안 되면 contact@iapqb.org로 알려 주세요.', mail: '메일을 보내지 못했습니다. 주소를 확인하고 다시 해 주세요.', auth: '이 링크는 더 쓸 수 없습니다. 아래에서 새 링크를 받으세요.', state: '지금은 할 수 없는 단계입니다.', pay_unavailable: '아직 결제를 열지 않았습니다.', checkout: '결제 화면을 열지 못했습니다. 다시 해 주세요.', link: '링크가 만료되었거나 이미 쓰였습니다. 다시 접수하거나 새 「내 응시」 링크를 받으세요.', agree: '환불 기준을 확인했다는 칸에 표시해 주세요.', prio_only: '12월 18일에는 알림 메일에 있는 우선 접수 링크로만 접수할 수 있습니다. 그 링크로 들어오시거나 19일 10:00(한국 시각)부터 접수해 주세요.', started: '이미 시험을 시작해 취소할 수 없습니다.', not_ready: '이 등급·언어의 시험지를 아직 준비하고 있어 결제를 열지 않았습니다. 결제 전이라 비용은 들지 않았습니다. 준비가 끝나면 이 화면에서 결제할 수 있습니다.' },
+    orgPrice: '기관 협약으로 처리(응시자 부담 없음)', stOrg: '기관 결제 완료 — 응시할 수 있습니다', cBtnOrg: '접수 취소',
+    cAskOrg: '접수를 취소할까요? 이 접수는 없어지고 기관 명단의 자리가 다시 열립니다. 응시료는 기관 협약에 따라 정산되므로 응시자에게 돌려드리는 돈은 없습니다. 취소하면 되돌릴 수 없습니다.',
+    err: { org: '기관 코드·전자우편·등급이 기관 명단과 맞지 않거나 이미 쓴 자리입니다. 기관 담당자에게 확인해 주세요.', look: '접수 번호와 접속 코드를 확인해 주세요.', retake_limit: '같은 등급은 어느 12개월 동안에도 4회까지 응시할 수 있어 이 접수는 결제할 수 없습니다. contact@iapqb.org로 문의해 주세요.', not_open: '아직 접수 전입니다. 2026년 12월 18일 10:00(알림 신청자), 19일 10:00(누구나)에 엽니다.', under14: '만 14세 미만은 온라인으로 접수할 수 없습니다. contact@iapqb.org로 문의해 주세요.', consent: '필수 동의 항목에 표시해 주세요.', birth: '생년월일을 확인해 주세요.', bad_request: '입력한 내용을 확인해 주세요.', rate: '요청이 많습니다. 1분 뒤 다시 해 주세요.', rate_email: '이 주소로 오늘 여러 번 접수했습니다. 받은편지함과 스팸함을 확인하시거나 내일 다시 해 주세요.', busy: '지금 접수가 몰려 있습니다. 몇 시간 뒤 다시 해 주세요. 계속 안 되면 contact@iapqb.org로 알려 주세요.', mail: '메일을 보내지 못했습니다. 주소를 확인하고 다시 해 주세요.', auth: '이 링크는 더 쓸 수 없습니다. 아래에서 새 링크를 받으세요.', state: '지금은 할 수 없는 단계입니다.', pay_unavailable: '아직 결제를 열지 않았습니다.', checkout: '결제 화면을 열지 못했습니다. 다시 해 주세요.', link: '링크가 만료되었거나 이미 쓰였습니다. 다시 접수하거나 새 「내 응시」 링크를 받으세요.', agree: '환불 기준을 확인했다는 칸에 표시해 주세요.', prio_only: '12월 18일에는 알림 메일에 있는 우선 접수 링크로만 접수할 수 있습니다. 그 링크로 들어오시거나 19일 10:00(한국 시각)부터 접수해 주세요.', started: '이미 시험을 시작해 취소할 수 없습니다.', not_ready: '이 등급·언어의 시험지를 아직 준비하고 있어 결제를 열지 않았습니다. 결제 전이라 비용은 들지 않았습니다. 준비가 끝나면 이 화면에서 결제할 수 있습니다.' },
     st: { email: '전자우편 확인 대기', elig: '응시자격 서류 확인 대기(접수 번호를 적어 contact@iapqb.org로 서류를 보내 주세요)', ready: '결제 대기', paid: '결제 완료 — 응시할 수 있습니다', started: '응시 중', done: '응시 끝', expired: '응시 기한 지남', refunded: '환불됨', void: '취소됨', cancel_req: '취소 요청 — 환불 처리 중' },
     cBtnReady: '접수 취소', cBtnPaid: '응시 취소(전액 환불)', cAskReady: '접수를 취소할까요? 취소하면 되돌릴 수 없습니다.',
     cAskPaid: '응시를 취소할까요? 낸 응시료 전액을 3영업일 안에 결제한 수단으로 돌려드립니다. 취소하면 되돌릴 수 없습니다.', cYes: '취소하기', cNo: '돌아가기', cDone: '취소 요청을 받았습니다.',
@@ -93,12 +97,18 @@
       guard.hidden = !(a >= 14 && a < 19);
     };
     birth.addEventListener('change', minorCheck);
+    var orgRow = $('orgRow'), orgIn = $('org'), orgQ = $('orgQ');  // 12-04 기관 협약 응시 — ?org=코드 링크면 채워서 연다
+    if (orgRow && orgIn && orgQ) {
+      var oc = (q.get('org') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+      if (oc) { orgIn.value = oc; orgRow.hidden = false; orgQ.hidden = true; }
+      $('orgQa').addEventListener('click', function (e) { e.preventDefault(); orgRow.hidden = false; orgQ.hidden = true; orgIn.focus(); });
+    }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var m = $('regMsg'), btn = $('regBtn'); btn.disabled = true; msg(m, T.sending);
       var g = form.querySelector('input[name=grade]:checked'), l = form.querySelector('input[name=lang]:checked');
-      call('/api/reg', { name: $('name').value, birth: birth.value, phone: $('phone').value, email: $('email').value, grade: g ? g.value : '', lang: l ? l.value : (EN ? 'en' : 'ko'), k: q.get('k') || '',
-        consent: { terms: $('cTerms').checked, privacy: $('cPriv').checked, guardian: $('cGuard').checked } })
+      call('/api/reg', { name: $('name').value, birth: birth.value, phone: $('phone').value, email: $('email').value, grade: g ? g.value : '', lang: l ? l.value : (EN ? 'en' : 'ko'), k: q.get('k') || '', org: orgIn ? orgIn.value.trim().toLowerCase() : '',
+        consent: { terms: $('cTerms').checked, privacy: $('cPriv').checked, guardian: $('cGuard').checked, org: $('cOrg') ? $('cOrg').checked : false } })
         .then(function (j) { btn.disabled = false; if (j.ok) { form.reset(); guard.hidden = true; msg(m, T.sent); } else msg(m, errText(j), true); })
         .catch(function () { btn.disabled = false; msg(m, T.err.bad_request, true); });
     });
@@ -153,8 +163,8 @@
     };
     var render = function (r) {
       $('myId').textContent = r.id; $('myGrade').textContent = ({ F: 'Foundation', A: 'Associate', P: 'Professional' })[r.grade] || r.grade;
-      $('myStatus').textContent = T.st[r.status] || r.status;
-      $('myPrice').textContent = r.price.toLocaleString('ko-KR') + T.krw;
+      $('myStatus').textContent = (r.org && r.status === 'paid') ? T.stOrg : (T.st[r.status] || r.status);
+      $('myPrice').textContent = r.org ? T.orgPrice : r.price.toLocaleString('ko-KR') + T.krw;
       $('myDeadline').textContent = r.deadline_kst ? r.deadline_kst + (r.extended ? (EN ? ' (extended)' : ' (연장함)') : '') : '—';
       $('payBox').hidden = !r.can_pay; $('payBtn').disabled = !agree.checked;
       $('prepNote').hidden = !r.not_ready; $('prepNote').textContent = r.not_ready ? T.err.not_ready : '';
@@ -162,7 +172,7 @@
       renderParts(r);
       renderCert(r.cert);
       $('cancelBox').hidden = !r.can_cancel; $('cancelConfirm').hidden = true;
-      $('cancelBtn').textContent = r.status === 'paid' ? T.cBtnPaid : T.cBtnReady; $('cancelText').textContent = r.status === 'paid' ? T.cAskPaid : T.cAskReady;
+      $('cancelBtn').textContent = r.status === 'paid' ? (r.org ? T.cBtnOrg : T.cBtnPaid) : T.cBtnReady; $('cancelText').textContent = r.status === 'paid' ? (r.org ? T.cAskOrg : T.cAskPaid) : T.cAskReady;
       box.hidden = false;
     };
     agree.addEventListener('change', function () { $('payBtn').disabled = !agree.checked; });

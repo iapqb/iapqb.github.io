@@ -65,6 +65,8 @@ h2.sec{font-size:17px;margin:26px 0 8px;padding-top:8px;border-top:2px solid var
 <label for="birth">생년월일</label><input type="date" id="birth" min="1900-01-01" required>
 <label for="phone">연락처 (선택)</label><input type="tel" id="phone" maxlength="30" autocomplete="tel">
 <label for="email">전자우편</label><input type="email" id="email" maxlength="254" autocomplete="email" required>
+<p id="orgQ" class="muted"><a href="#" id="orgQa">기관 코드가 있나요?(학교·기관이 협약으로 응시료를 내는 경우)</a></p>
+<div id="orgRow" hidden><label for="org">기관 코드</label><input type="text" id="org" maxlength="12" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="muted">기관이 알려 준 코드(영문 소문자·숫자)입니다. 기관 명단에 있는 전자우편과 등급으로만 접수됩니다.</p><label class="opt"><input type="checkbox" id="cOrg"> <span>소속 기관에 등급별 접수·응시·합격 인원과 평균 점수를 모은 집계(5명 미만은 감춤 · 개인을 알아볼 수 없음)를 제공하는 데 동의합니다 (기관 코드로 접수할 때 필수)</span></label></div>
 <label class="opt"><input type="checkbox" id="cTerms"> <span><a href="../docs/IAPQB-POL-002.html">응시 약관</a>에 동의합니다 (필수)</span></label>
 <label class="opt"><input type="checkbox" id="cPriv"> <span><a href="../docs/IAPQB-POL-001.html">개인정보 처리방침</a>(검정 시스템 위탁과 국외 이전 포함)에 동의합니다 (필수)</span></label>
 <div id="guardRow" hidden><label class="opt"><input type="checkbox" id="cGuard"> <span>만 19세 미만이며, 보호자가 응시와 결제에 동의했습니다 (필수)</span></label></div>
@@ -76,6 +78,6 @@ h2.sec{font-size:17px;margin:26px 0 8px;padding-top:8px;border-top:2px solid var
 <form id="relinkForm" novalidate><input type="email" id="relinkEmail" maxlength="254" autocomplete="email" required aria-label="전자우편"><p><button type="submit">새 링크 받기</button></p><p id="relinkMsg" class="msg" hidden role="status"></p></form>
 <div class="foot">IAPQBCertifiedAppliedAI는 자격기본법에 따라 등록한 민간자격(등록번호 2026-008253)으로, 국가로부터 인정받은 공인자격이 아닙니다. 국제AI실무자격검정원(IAPQB) · 대표 이승원 · 사업자등록번호 743-22-02693 · 전화 070-8065-3693 · contact@iapqb.org · 총비용: 응시하는 등급의 응시료(자격증 포함, 그 밖의 비용 없음) · 환불: 응시를 시작하기 전 전액 · <a href="../docs/IAPQB-POL-002.html">응시 약관</a> · <a href="../docs/IAPQB-POL-001.html">개인정보 처리방침</a> · <a href="../notice/2026-1.html">시행 공고 제2026-1호</a></div>
 </div>
-<script src="app.js?v=c80634103d" defer></script>
+<script src="app.js?v=18095ab180" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d625bc684c48c39fdc482134c9a3e3"}'></script>
 </body></html>
