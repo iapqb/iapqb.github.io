@@ -60,7 +60,8 @@
     bad: 'Please enter the certificate number (for example CF2612-ABCDEF) and the issue date.', rate: 'Too many requests. Please try again in a minute.', err: 'We could not check this right now. Please try again.',
     rows: { status: 'Status', qual: 'Qualification', name: 'Name', id: 'Certificate No.', issued: 'Issued', expires: 'Valid until', lang: 'Exam language', revoked: 'Revoked on', why: 'Reason' },
     langs: { ko: 'Korean', en: 'English' }, until: '', copied: 'Copied', org: 'International AI Practice Qualification Board (IAPQB)',
-    line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' — IAPQB (registered private qualification, Republic of Korea, No. 2026-008253) · Certificate No. ' + c.id + ' · issued ' + c.issued + ' · verify: ' + u; }
+    line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' — IAPQB (registered private qualification, Republic of Korea, No. 2026-008253) · Certificate No. ' + c.id + ' · issued ' + c.issued + ' · verify: ' + u; },
+    share: function (c) { return 'I earned IAPQBCertifiedAppliedAI ' + c.grade_name + ', an AI practice qualification. Anyone can verify it here:'; }, snipAlt: 'verify'
   } : {
     st: { valid: '유효', expired: '만료', revoked: '취소됨' },
     why: { fraud: '부정행위', 'false': '거짓 또는 부정한 방법으로 취득', 'void': '근거가 된 시험의 무효', other: '그 밖의 사유' },
@@ -70,7 +71,8 @@
     bad: '자격번호(예: CF2612-ABCDEF)와 발급일을 넣어 주세요.', rate: '요청이 많습니다. 1분 뒤 다시 해 주세요.', err: '지금 확인하지 못했습니다. 다시 해 주세요.',
     rows: { status: '상태', qual: '자격', name: '성명', id: '자격번호', issued: '발급일', expires: '유효기간', lang: '시험 언어', revoked: '취소일', why: '취소 사유' },
     langs: { ko: '한국어', en: '영어' }, until: '까지', copied: '복사했습니다', org: '국제AI실무자격검정원(IAPQB)',
-    line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' (등록민간자격 2026-008253, 국제AI실무자격검정원) · 자격번호 ' + c.id + ' · ' + c.issued + ' 발급 · 확인 ' + u; }
+    line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' (등록민간자격 2026-008253, 국제AI실무자격검정원) · 자격번호 ' + c.id + ' · ' + c.issued + ' 발급 · 확인 ' + u; },
+    share: function (c) { return 'AI 실무 자격 IAPQBCertifiedAppliedAI ' + c.grade_name + '을(를) 취득했습니다. 진위는 여기서 확인할 수 있습니다:'; }, snipAlt: '자격 확인'
   };
   function verifyUrl(c) { return SITE + (EN ? '/en/verify/' : '/verify/') + '?id=' + encodeURIComponent(c.id) + '&d=' + encodeURIComponent(c.issued); }
   function liUrl(c, u) {  // 링크드인 Add to Profile(자격증): 회사 페이지가 없으므로 organizationName
@@ -150,6 +152,14 @@
       });
       wrap.hidden = false;
     };
+    // 12-05 보유자 공유: 링크드인 게시·X·왓츠앱·기기 공유 · 확인 주소 QR(GIF 저장) · 웹사이트 배지 코드 — 미리보기·코드에 성명은 넣지 않는다
+    var shareCert = function (c, u) {
+      var t = V.share(c), gt = 'IAPQBCertifiedAppliedAI ' + c.grade_name;
+      if ($('shLi')) { $('shLi').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u); $('shX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u); $('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(t + ' ' + u); }
+      var nb = $('certNative'); if (nb && navigator.share) { nb.hidden = false; nb.onclick = function () { navigator.share({ title: gt, text: t, url: u }).catch(function () {}); }; }
+      if ($('certQr') && window.qrcode) { try { var qr = qrcode(0, 'M'); qr.addData(u); qr.make(); $('certQr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('certQrSave').href = qr.createDataURL(6, 8); } catch (e) { $('certQr').textContent = ''; } }
+      if ($('certSnip')) $('certSnip').textContent = '<a href="' + u.replace(/&/g, '&amp;') + '"><img src="' + SITE + '/ob/badge-' + c.grade + '.png" alt="' + gt + ' — ' + V.snipAlt + '" width="120" height="120"></a>';
+    };
     var renderCert = function (c) {  // 공식 성적이 확정된 합격자에게만 서버가 cert를 준다
       var cb = $('certBox'); if (!cb) return;
       if (!c) { cb.hidden = true; return; }
@@ -158,7 +168,7 @@
       $('certStatus').textContent = (V.st[c.status] || c.status) + (c.status === 'revoked' && c.revoked ? ' (' + c.revoked + ')' : '');
       $('certTest').hidden = !c.test; $('certTest').textContent = c.test ? V.test : '';
       var live = c.status === 'valid'; $('certShare').hidden = !live;
-      if (live) { var u = verifyUrl(c); $('certLi').href = liUrl(c, u); $('certUrl').href = u; $('certUrl').textContent = u; $('certLine').textContent = V.line(c, u); var ob = API + '/ob/' + encodeURIComponent(c.id); $('certOb').href = ob; $('certOb').textContent = ob; }
+      if (live) { var u = verifyUrl(c); $('certLi').href = liUrl(c, u); $('certUrl').href = u; $('certUrl').textContent = u; $('certLine').textContent = V.line(c, u); var ob = API + '/ob/' + encodeURIComponent(c.id); $('certOb').href = ob; $('certOb').textContent = ob; shareCert(c, u); }
       cb.hidden = false;
     };
     var render = function (r) {
@@ -209,6 +219,7 @@
     $('certUrlCopy').addEventListener('click', function () { copyText($('certUrl').textContent, this); });
     $('certLineCopy').addEventListener('click', function () { copyText($('certLine').textContent, this); });
     $('certObCopy').addEventListener('click', function () { copyText($('certOb').textContent, this); });  // 12-04 Open Badges 2.0
+    if ($('certSnipCopy')) $('certSnipCopy').addEventListener('click', function () { copyText($('certSnip').textContent, this); });  // 12-05 배지 코드
     $('cancelYes').textContent = T.cYes; $('cancelNo').textContent = T.cNo;
     $('cancelBtn').addEventListener('click', function () { $('cancelConfirm').hidden = false; });
     $('cancelNo').addEventListener('click', function () { $('cancelConfirm').hidden = true; });
