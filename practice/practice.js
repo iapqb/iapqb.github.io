@@ -341,6 +341,7 @@ function result() {
     h('ul', { class: 'ins' }, insp.map(function (o) { return h('li', null, [h('b', { text: o.n + '. ' + o.it.d + ' ' + (D.doms[o.it.d] || '') }), o.it.t.ins]); })),
     h('p', { class: 'small', text: U.ins_sub })]));
   var grp = D.ccgrp[S.p.cc] || 'ot', keys = [grp + '.' + S.p.tg, 'cc.' + S.p.cc];
+  if (grp === 'kr') keys.push('kr.all');  // 12-05 한경협 숫자(한국어 데이터에만 있음)
   if (S.p.si === 'back' && !(S.p.ge === 'w' && grp === 'kr')) keys.push('back.' + (grp === 'in' || grp === 'kr' ? grp : 'ot'));
   if (S.p.si === 'mil') keys.push('mil.kr');
   if (S.p.ge === 'w' && grp === 'in' && S.p.si !== 'work') keys.push('w.in');
