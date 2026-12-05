@@ -10,7 +10,7 @@
     n1: '(1) Recipient: the person who requested this re-check (they see it through the result link they received). Start when you are happy for the person who sent you this link to see your result.',
     n2: '(2) The requester\u2019s purpose: checking the certificate holder\u2019s skills.',
     n3: '(3) Items shown: certificate number, grade, number of correct answers, score, time used, and start and finish times. The questions and your answers are not shown.',
-    n4: '(4) Period: up to one year from the day the re-check was created; the re-check record (certificate number, questions given, answers, score and times) is then deleted automatically. IAPQB cannot delete copies the requester saves.',
+    n4: '(4) Period: up to one year from the day the re-check was created; the re-check record (certificate number, questions given, answers, score and times) is then deleted automatically. Any copy the requester saves is kept by the requester.',
     n5: '(5) You may refuse: if you do not start, no result is created or shown, and your certificate is not affected.',
     n6: function (v) { return '(6) Withdrawal: even after you start, you can withdraw by writing to IAPQB\u2019s privacy officer at contact@iapqb.org with this re-check number (' + v.rid + '); IAPQB will then stop showing the result and delete the record without delay.'; },
     abroad: '[Transfer abroad] If the requester is outside Korea, the items in (3) are viewed over the internet in that country when they open the result link. The recipient and country are the person who sent you this link and the country they are in; the purpose and period are as in (2) and (4). To refuse, do not start; your certificate is not affected. \u2014 I agree that, if the requester is outside Korea, my result is viewed in that country.',
@@ -21,7 +21,7 @@
     eNew: function (v) { return 'Not started yet. The holder can start until ' + v.open + ' (Korea time). Refresh this page to see the result.'; },
     eLive: function (v) { return 'In progress — started at ' + v.st + ' (Korea time), 10 minutes.'; },
     eDone: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + ' (certificate ' + v.cert + ') — 10-minute re-check: ' + v.right + ' of ' + v.n + ' correct (' + v.score + ' points) · time used ' + v.used + ' · ' + v.st + ' to ' + v.fin + ' (Korea time).'; },
-    eNote: 'The re-check is an unproctored 10-minute set of written questions; ones the holder has not seen are chosen first. If you want to see that the holder answers it personally, ask them to take it while you watch, in person or on a video call. You can use the exam pass mark (60) as a reference, but with this few questions a single answer changes the score a lot.',
+    eNote: 'The re-check is an unproctored 10-minute set of written questions; ones the holder has not seen are chosen first. If you want to see that the holder answers it personally, ask them to take it while you watch, in person or on a video call. You can use the exam pass mark (60) as a reference.',
     refresh: 'Refresh', mins: function (ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
   }, T_KO = {
     bad: '링크가 온전하지 않습니다. 받은 링크 전체를 그대로 여세요.', auth: '쓸 수 없는 링크입니다. 보낸 사람에게 새 링크를 요청하세요.', err: '문제가 생겼습니다. 다시 해 주세요.', rate: '요청이 많습니다. 1분 뒤 다시 해 주세요.',
@@ -31,7 +31,7 @@
     n1: '① 받는 사람: 이 재확인을 요청한 사람(요청자가 받은 결과 링크로 봅니다). 이 링크를 보낸 사람에게 결과를 보여 주어도 될 때 시작하세요.',
     n2: '② 요청자의 이용 목적: 자격 보유자의 실력 확인',
     n3: '③ 보여 주는 항목: 자격번호·등급·맞힌 수·점수·걸린 시간·시작과 종료 시각. 문항과 답은 보여 주지 않습니다.',
-    n4: '④ 보여 주는 기간: 재확인을 만든 날부터 최대 1년. 그 뒤 재확인 기록(자격번호·출제한 문항·답·점수·시각)을 자동으로 지웁니다. 요청자가 따로 저장한 사본은 본원이 지울 수 없습니다.',
+    n4: '④ 보여 주는 기간: 재확인을 만든 날부터 최대 1년. 그 뒤 재확인 기록(자격번호·출제한 문항·답·점수·시각)을 자동으로 지웁니다. 요청자가 따로 저장한 사본은 요청자가 관리합니다.',
     n5: '⑤ 거부할 권리: 동의하지 않아도 됩니다. 시작하지 않으면 결과는 만들어지지도 보이지도 않고, 자격에는 영향이 없습니다.',
     n6: function (v) { return '⑥ 동의 철회: 시작한 뒤에도 개인정보 보호책임자(contact@iapqb.org)에게 이 재확인 번호(' + v.rid + ')를 적어 요청하면, 지체 없이 결과를 더 이상 보여 주지 않고 그 기록을 지웁니다.'; },
     abroad: '[국외 이전] 요청자가 국외에 있으면 ③의 항목은 요청자가 결과 링크를 여는 때 인터넷으로 그 나라에서 조회됩니다. 이전받는 자와 나라는 이 링크를 보낸 사람과 그 사람이 있는 나라이고, 이용 목적과 기간은 ②·④와 같습니다. 거부하려면 시작하지 마세요(자격에는 영향 없음). — 요청자가 국외에 있는 경우 결과가 그 나라에서 조회되는 데 동의합니다.',
@@ -42,7 +42,7 @@
     eNew: function (v) { return '아직 시작하지 않았습니다. 보유자는 ' + v.open + '(한국 시각)까지 시작할 수 있습니다. 결과는 이 화면을 새로 고치면 나옵니다.'; },
     eLive: function (v) { return '진행 중 — ' + v.st + '(한국 시각)에 시작했습니다(10분).'; },
     eDone: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + '(자격번호 ' + v.cert + ') 10분 재확인 결과: ' + v.n + '문항 중 ' + v.right + '개 맞힘(' + v.score + '점) · 걸린 시간 ' + v.used + ' · ' + v.st + '~' + v.fin + '(한국 시각)'; },
-    eNote: '재확인은 감독 없는 10분짜리 필기 문항입니다(보유자가 본 적 없는 문항을 먼저 고릅니다). 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 시험의 합격선(60점)을 참고선으로 볼 수 있지만, 문항이 적어 한 문항이 점수를 크게 바꿉니다.',
+    eNote: '재확인은 감독 없는 10분짜리 필기 문항입니다(보유자가 본 적 없는 문항을 먼저 고릅니다). 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 시험의 합격선(60점)을 참고선으로 볼 수 있습니다.',
     refresh: '새로 고침', mins: function (ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + '분 ' + (s % 60) + '초'; }
   };
   var T = EN ? T_EN : T_KO;
