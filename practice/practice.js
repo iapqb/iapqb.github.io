@@ -186,13 +186,15 @@ function item() {
   show(c);
 }
 
-var DEVA = '०१२३४५६७८९';
+// 12-05 다국어 P1: 어느 문자 체계의 숫자로 써도(데바나가리·벵골·구르무키·구자라트·오리야·타밀·텔루구·칸나다·말라얄람·싱할라·아랍·페르시아·태국·라오·티베트·미얀마·크메르·몽골·전각) 0~9로 바꿔 채점한다
+var ZEROS = [0x0660, 0x06F0, 0x07C0, 0x0966, 0x09E6, 0x0A66, 0x0AE6, 0x0B66, 0x0BE6, 0x0C66, 0x0CE6, 0x0D66, 0x0DE6, 0x0E50, 0x0ED0, 0x0F20, 0x1040, 0x1090, 0x17E0, 0x1810, 0x19D0, 0xFF10];
+function asciiDigits(s) {
+  return String(s).replace(/[\u0660-\u0669\u06F0-\u06F9\u07C0-\u07C9\u0966-\u096F\u09E6-\u09EF\u0A66-\u0A6F\u0AE6-\u0AEF\u0B66-\u0B6F\u0BE6-\u0BEF\u0C66-\u0C6F\u0CE6-\u0CEF\u0D66-\u0D6F\u0DE6-\u0DEF\u0E50-\u0E59\u0ED0-\u0ED9\u0F20-\u0F29\u1040-\u1049\u1090-\u1099\u17E0-\u17E9\u1810-\u1819\u19D0-\u19D9\uFF10-\uFF19]/g, function (d) {
+    var c = d.charCodeAt(0); for (var i = 0; i < ZEROS.length; i++) if (c >= ZEROS[i] && c < ZEROS[i] + 10) return String(c - ZEROS[i]); return d; });
+}
 function parseNum(s) {
   if (s == null) return null;
-  s = String(s).replace(/[०-९]/g, function (d) { return String(DEVA.indexOf(d)); })
-    .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x660); })
-    .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x6F0); })
-    .replace(/[\s\u00a0\u202f]/g, '').replace(/٫/g, '.');
+  s = asciiDigits(s).replace(/[\s\u00a0\u202f]/g, '').replace(/٫/g, '.');
   if (/^-?\d+,\d{1,2}$/.test(s)) s = s.replace(',', '.');   // 2,5 처럼 소수점 쉼표(프랑스어·포르투갈어·스페인어)
   s = s.replace(/(\d+(?:\.\d+)?)\s*만/g, function (m0, n) { return String(Math.round(parseFloat(n) * 10000)); });
   s = s.replace(/[\s,₹원$]/g, '').replace(/[^0-9.\-]/g, '');
@@ -201,7 +203,7 @@ function parseNum(s) {
 }
 function parseNumAlt(s) {   // 4.000 · 1.150,5 처럼 점이 천 단위인 표기(포르투갈어·스페인어 일부)
   if (s == null) return null;
-  s = String(s).replace(/[\s\u00a0\u202f]/g, '').replace(/[₹원$]|US\$/g, '');
+  s = asciiDigits(s).replace(/[\s\u00a0\u202f]/g, '').replace(/[₹원$]|US\$/g, '');
   if (!/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) return null;
   return parseFloat(s.replace(/\./g, '').replace(',', '.'));
 }
