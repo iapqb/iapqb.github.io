@@ -4,7 +4,7 @@
   var LANG = (document.documentElement.lang || 'ko').toLowerCase(), EN = LANG === 'en', API = 'https://exam.iapqb.workers.dev';  // 12-05 다국어 P1
   var T_EN = {
     bad: 'This link is incomplete. Open the whole link exactly as you received it.', auth: 'This link is not valid. Ask the person who sent it for a new one.', err: 'Something went wrong. Please try again.', rate: 'Too many requests. Please try again in a minute.',
-    intro: function (v) { return 'This is a 10-minute re-check for an IAPQBCertifiedAppliedAI ' + v.grade_name + ' holder (certificate ' + v.cert + '). You will answer ' + v.n + ' written questions of the same grade that you have not seen before, in 10 minutes. AI tools are allowed, as in the exam; someone else answering for you is not. Read the notice below; you can start only after agreeing to both items. If you do not agree, simply do not start; your certificate is not affected either way.'; },
+    intro: function (v) { return 'This is a 10-minute re-check for an IAPQBCertifiedAppliedAI ' + v.grade_name + ' holder (certificate ' + v.cert + '). You will answer ' + v.n + ' written questions of the same grade in 10 minutes; questions you have not seen are chosen first. AI tools are allowed, as in the exam; someone else answering for you is not. Read the notice below; you can start only after agreeing to both items. If you do not agree, simply do not start; your certificate is not affected either way.'; },
     agree: 'I agree that my result is shown to the requester as described in (1) to (4).',
     nH: 'Before you start: your result will be shown to the requester (provision of personal information to a third party)',
     n1: '(1) Recipient: the person who created this re-check (the requester), and anyone who has the result link they received. IAPQB does not collect the requester\u2019s name or contact details and does not verify who they are, so start only if you know who sent you this link and you are willing to let them see your result.',
@@ -21,11 +21,11 @@
     eNew: function (v) { return 'Not started yet. The holder can start until ' + v.open + ' (Korea time). Refresh this page to see the result.'; },
     eLive: function (v) { return 'In progress — started at ' + v.st + ' (Korea time), 10 minutes.'; },
     eDone: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + ' (certificate ' + v.cert + ') — 10-minute re-check: ' + v.right + ' of ' + v.n + ' correct (' + v.score + ' points) · time used ' + v.used + ' · ' + v.st + ' to ' + v.fin + ' (Korea time).'; },
-    eNote: 'The re-check is an unproctored 10-minute set of new questions. If you want to see that the holder answers it personally, ask them to take it while you watch, in person or on a video call. You can use the exam pass mark (60) as a reference, but with this few questions a single answer changes the score a lot.',
+    eNote: 'The re-check is an unproctored 10-minute set of written questions; ones the holder has not seen are chosen first. If you want to see that the holder answers it personally, ask them to take it while you watch, in person or on a video call. You can use the exam pass mark (60) as a reference, but with this few questions a single answer changes the score a lot.',
     refresh: 'Refresh', mins: function (ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; }
   }, T_KO = {
     bad: '링크가 온전하지 않습니다. 받은 링크 전체를 그대로 여세요.', auth: '쓸 수 없는 링크입니다. 보낸 사람에게 새 링크를 요청하세요.', err: '문제가 생겼습니다. 다시 해 주세요.', rate: '요청이 많습니다. 1분 뒤 다시 해 주세요.',
-    intro: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + ' 보유자(자격번호 ' + v.cert + ')에게 온 10분 재확인입니다. 같은 등급 필기에서 처음 보는 문항 ' + v.n + '개를 10분 동안 풉니다. 시험과 같이 인공지능 도구를 써도 되고, 다른 사람이 대신 풀면 안 됩니다. 아래 안내를 읽고 두 항목에 모두 동의해야 시작할 수 있습니다. 동의하지 않으면 시작하지 않으면 되고, 어느 쪽이든 자격에는 영향이 없습니다.'; },
+    intro: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + ' 보유자(자격번호 ' + v.cert + ')에게 온 10분 재확인입니다. 같은 등급 필기 문항 ' + v.n + '개를 10분 동안 풉니다(본 적 없는 문항을 먼저 고릅니다). 시험과 같이 인공지능 도구를 써도 되고, 다른 사람이 대신 풀면 안 됩니다. 아래 안내를 읽고 두 항목에 모두 동의해야 시작할 수 있습니다. 동의하지 않으면 시작하지 않으면 되고, 어느 쪽이든 자격에는 영향이 없습니다.'; },
     agree: '위 ①~④와 같이 결과를 요청자에게 보여 주는 데 동의합니다.',
     nH: '시작하기 전에: 결과를 요청자에게 보여 줍니다(개인정보의 제3자 제공)',
     n1: '① 받는 사람: 이 재확인을 만든 사람(요청자)과, 요청자가 받은 결과 링크를 가진 사람. 본원은 요청자의 이름·연락처를 받지 않고 신원을 확인하지 않으므로, 이 링크를 보낸 사람이 누구인지 알고 그 사람에게 결과를 보여 주어도 될 때만 시작하세요.',
@@ -42,7 +42,7 @@
     eNew: function (v) { return '아직 시작하지 않았습니다. 보유자는 ' + v.open + '(한국 시각)까지 시작할 수 있습니다. 결과는 이 화면을 새로 고치면 나옵니다.'; },
     eLive: function (v) { return '진행 중 — ' + v.st + '(한국 시각)에 시작했습니다(10분).'; },
     eDone: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + '(자격번호 ' + v.cert + ') 10분 재확인 결과: ' + v.n + '문항 중 ' + v.right + '개 맞힘(' + v.score + '점) · 걸린 시간 ' + v.used + ' · ' + v.st + '~' + v.fin + '(한국 시각)'; },
-    eNote: '재확인은 감독 없는 10분짜리 새 문항입니다. 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 시험의 합격선(60점)을 참고선으로 볼 수 있지만, 문항이 적어 한 문항이 점수를 크게 바꿉니다.',
+    eNote: '재확인은 감독 없는 10분짜리 필기 문항입니다(보유자가 본 적 없는 문항을 먼저 고릅니다). 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 시험의 합격선(60점)을 참고선으로 볼 수 있지만, 문항이 적어 한 문항이 점수를 크게 바꿉니다.',
     refresh: '새로 고침', mins: function (ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + '분 ' + (s % 60) + '초'; }
   };
   var T = EN ? T_EN : T_KO;
