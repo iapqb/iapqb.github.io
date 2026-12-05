@@ -264,7 +264,7 @@
         btn.disabled = true;
         fetch(API + '/api/recheck/new', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, d: d, lang: LANG }) }).then(function (r) { return r.json(); }).then(function (j) {
           res.textContent = '';
-          if (!j.ok) { btn.disabled = false; res.appendChild(el('p', 'msg bad', j.error === 'limit' ? V.rcLimit : j.error === 'soon' ? V.rcSoon(j.from) : j.error === 'rate' ? V.rate : V.err)); return; }
+          if (!j.ok) { btn.disabled = false; var em = el('p', 'msg bad', j.error === 'limit' ? V.rcLimit : j.error === 'soon' ? V.rcSoon(j.from) : j.error === 'rate' ? V.rate : V.err); em.dir = 'auto'; res.appendChild(em); return; }  // dir auto: 영어로 남은 문구가 RTL 쪽에서 문장부호가 뒤집히지 않게
           btn.hidden = true; line(V.rcHolder, j.holder); line(V.rcEmp, j.employer); res.appendChild(el('p', 'muted', V.rcUntil(j.until, j.n)));
         }).catch(function () { btn.disabled = false; res.textContent = ''; res.appendChild(el('p', 'msg bad', V.err)); });
       });
