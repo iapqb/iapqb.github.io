@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://iapqb.org/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://iapqb.org/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://iapqb.org/practice/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://iapqb.org/en/practice/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://iapqb.org/hi/practice/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
@@ -21,7 +21,7 @@
   <url><loc>https://iapqb.org/guide/ai-cert-compare.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://iapqb.org/docs/IAPQB-POL-001.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/docs/IAPQB-POL-002.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://iapqb.org/guide/iapqb-certified-applied-ai.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://iapqb.org/guide/iapqb-certified-applied-ai.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://iapqb.org/standards/IAPQB-STD-001_v1.1.md</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/standards/IAPQB-STD-002_v2.2.md</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/standards/IAPQB-STD-002_v2.3.md</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -32,7 +32,7 @@
   <url><loc>https://iapqb.org/standards/IAPQB-STD-001_v1.0.md</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://iapqb.org/docs/IAPQB-GOV002-amendment-v2.1.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://iapqb.org/apply.html</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://iapqb.org/en/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://iapqb.org/en/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://iapqb.org/en/apply.html</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/en/docs/IAPQB-POL-001.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://iapqb.org/en/docs/IAPQB-POL-002.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -95,7 +95,7 @@
   <url><loc>https://iapqb.org/zh-hant/</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/zu/</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/languages.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://iapqb.org/en/institutions.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://iapqb.org/en/institutions.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/research/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/research/002-fabricated-citations.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/003-company-data-in-chatbots.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -104,8 +104,8 @@
   <url><loc>https://iapqb.org/en/partners.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/partner-terms.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://iapqb.org/en/partner-terms.html</loc><lastmod>2026-11-22</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://iapqb.org/institutions.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://iapqb.org/jobseekers.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://iapqb.org/institutions.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://iapqb.org/jobseekers.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/research/005-hiring-tool-bias-audits.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/006-older-applicants-screening.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/007-fake-candidates-remote-hiring.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -161,10 +161,11 @@
   <url><loc>https://iapqb.org/research/052-workplace-ai-use-surveys.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/053-legal-ai-hallucinations.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/054-singapore-ai-testing.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://iapqb.org/security/</loc><lastmod>2026-11-24</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://iapqb.org/en/security/</loc><lastmod>2026-11-24</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://iapqb.org/security/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://iapqb.org/en/security/</loc><lastmod>2026-12-06</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://iapqb.org/research/method.html</loc><lastmod>2026-11-24</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://iapqb.org/en/guide/checking-ai-output.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://iapqb.org/en/guide/checking-ai-output.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://iapqb.org/en/guide/ai-certificate-india.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/055-india-ai-governance-guidelines.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/056-rbi-free-ai-framework.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/057-sebi-ai-securities-markets.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -182,7 +183,7 @@
   <url><loc>https://iapqb.org/research/069-cnil-amazon-warehouse-scanners.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/070-remote-exam-room-scans.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/071-credit-denial-reasons.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://iapqb.org/guide/ai-skills-test-hiring.html</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/guide/ai-skills-test-hiring.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/072-apple-card-investigation.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/073-zillow-offers-pricing-model.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/074-realpage-rent-software.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
