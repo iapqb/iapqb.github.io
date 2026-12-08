@@ -42,7 +42,7 @@
     eNew: function (v) { return '아직 시작하지 않았습니다. 보유자는 ' + v.open + '(한국 시각)까지 시작할 수 있습니다. 결과는 이 화면을 새로 고치면 나옵니다.'; },
     eLive: function (v) { return '진행 중 — ' + v.st + '(한국 시각)에 시작했습니다(10분).'; },
     eDone: function (v) { return 'IAPQBCertifiedAppliedAI ' + v.grade_name + '(자격번호 ' + v.cert + ') 10분 재확인 결과: ' + v.n + '문항 중 ' + v.right + '개 맞힘(' + v.score + '점) · 걸린 시간 ' + v.used + ' · ' + v.st + '~' + v.fin + '(한국 시각)'; },
-    eNote: '재확인은 감독 없는 10분짜리 필기 문항입니다(보유자가 본 적 없는 문항을 먼저 고릅니다). 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 시험의 합격선(60점)을 참고선으로 볼 수 있습니다.',
+    eNote: '재확인은 온라인으로 보는 10분짜리 필기 문항입니다(보유자가 본 적 없는 문항을 먼저 고릅니다). 보유자 본인이 푸는지 보려면 대면이나 화상으로 지켜보는 자리에서 하게 하세요. 시험의 합격선(60점)을 참고선으로 볼 수 있습니다.',
     refresh: '새로 고침', mins: function (ms) { var s = Math.round(ms / 1000); return Math.floor(s / 60) + '분 ' + (s % 60) + '초'; }
   };
   var T = EN ? T_EN : T_KO;
