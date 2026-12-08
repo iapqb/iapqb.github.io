@@ -97,6 +97,11 @@
   if (part !== 'W' && part !== 'R') part = 'W';
   var st = { sit: null, ans: {}, log: null, seq: 0, off: 0, dirty: false, saving: false, last: 0, done: false, tick: null, ping: null, retry: null };
   var R = part === 'R';
+  // ── 언어 보조(2026-12-08): 영어 시험에서 정본 문항 아래 번역문을 함께 보여 준다(채점은 정본 기준). 서버가 다 갖춘 언어만 고를 수 있다 ──
+  var AIDN = { am: 'አማርኛ', ar: 'العربية', as: 'অসমীয়া', az: 'Azərbaycanca', bg: 'Български', bn: 'বাংলা', cs: 'Čeština', da: 'Dansk', de: 'Deutsch', el: 'Ελληνικά', es: 'Español', fa: 'فارسی', fi: 'Suomi', fil: 'Filipino', fr: 'Français', gu: 'ગુજરાતી', ha: 'Hausa', he: 'עברית', hi: 'हिन्दी', hr: 'Hrvatski', hu: 'Magyar', id: 'Bahasa Indonesia', ig: 'Igbo', it: 'Italiano', ja: '日本語', kk: 'Қазақ тілі', km: 'ខ្មែរ', kn: 'ಕನ್ನಡ', ko: '한국어', lo: 'ລາວ', lt: 'Lietuvių', ml: 'മലയാളം', mn: 'Монгол', mr: 'मराठी', ms: 'Bahasa Melayu', my: 'မြန်မာ', nb: 'Norsk bokmål', ne: 'नेपाली', nl: 'Nederlands', or: 'ଓଡ଼ିଆ', pa: 'ਪੰਜਾਬੀ', pl: 'Polski', pt: 'Português', ro: 'Română', ru: 'Русский', si: 'සිංහල', sk: 'Slovenčina', sr: 'Српски', sv: 'Svenska', sw: 'Kiswahili', ta: 'தமிழ்', te: 'తెలుగు', th: 'ไทย', tr: 'Türkçe', uk: 'Українська', ur: 'اردو', uz: 'Oʻzbekcha', vi: 'Tiếng Việt', yo: 'Yorùbá', 'zh-hans': '简体中文', 'zh-hant': '繁體中文', zu: 'isiZulu' };
+  var RTL = { ar: 1, fa: 1, he: 1, ur: 1 }, AIDS = [], aid = '';
+  var TA = { pick: 'Language aid (optional)', none: 'None — English only', sum: 'Language aid — ',
+    note: 'The language aid shows a translation of each question and its options under the English text. The English text is the official version, and every answer is scored against it. Any AI or translation tool is still allowed.' };
   function blankLog() { return { tools: [], none: false, other: '', ver: '', prompts: '', flags: {} }; }
   function lkey() { return 'iapqb_sit_' + (sess || '').slice(0, 12) + '_' + part + '_' + (st.sit ? st.sit.n : 0); }
 
@@ -106,6 +111,7 @@
       if (!j.ok) { msg(j.error === 'auth' ? T.auth : T.cant, true); return; }
       var r = j.reg, p = (r.parts || []).filter(function (x) { return x.k === part; })[0];
       if (!p) { msg(T.cant, true); return; }
+      if (EN && !R) { AIDS = r.aids || []; var sv = load('iapqb_aid') || ''; aid = AIDS.indexOf(sv) >= 0 ? sv : ''; }
       $('sitTitle').textContent = (T.grade[r.grade] || r.grade) + ' ' + T.part[part];
       if (p.state === 'live' || p.state === 'done') { resume(); return; }
       if (!p.can_start) { msg(!p.ready ? T.notReady : (r.status === 'expired' || (r.deadline && Date.now() > r.deadline)) ? T.expired : (r.exam_open && Date.now() < r.exam_open) ? T.notOpen : T.cant, true); return; }
@@ -117,13 +123,14 @@
     var ul = $('preRules'); ul.textContent = '';
     T.rules.forEach(function (x) { ul.appendChild(el('li', null, typeof x === 'function' ? x(Math.round(p.min * 0.2)) : x)); });
     if (R) ul.appendChild(el('li', null, T.ruleR));
+    if (EN && !R && AIDS.length && !$('aidPick')) aidPick(ul);
     if (p.voids) msg(T.voided);
     $('startAgreeTxt').textContent = T.agree;
     var ag = $('startAgree'), b = $('startBtn'); b.textContent = T.start;
     ag.addEventListener('change', function () { b.disabled = !ag.checked; });
     b.addEventListener('click', function () {
       if (!ag.checked) return; b.disabled = true; msg(T.starting);
-      call('/api/sit/start', { part: part, agree: true }).then(function (j) {
+      call('/api/sit/start', { part: part, agree: true, aid: aid }).then(function (j) {
         if (j.ok && j.sit) { msg(''); show('pre', false); begin(j.sit); }
         else if (j.error === 'started') resume();
         else { b.disabled = false; msg(j.error === 'retake_wait' && j.until ? T.retakeWait.replace('{t}', new Date(j.until).toLocaleString(document.documentElement.lang === 'ko' ? 'ko-KR' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' })) : j.error === 'retake_limit' ? T.retakeLimit : j.error === 'not_open' ? T.notOpen : j.error === 'expired' ? T.expired : j.error === 'not_ready' ? T.notReady : T.cant, true); }
@@ -132,7 +139,7 @@
     show('pre', true);
   }
   function resume() {
-    call('/api/sit/state', { part: part }).then(function (j) {
+    call('/api/sit/state', { part: part, aid: aid }).then(function (j) {
       if (!j.ok || !j.sit) { msg(j.error === 'auth' ? T.auth : T.cant, true); return; }
       if (j.sit.state === 'live') begin(j.sit); else if (j.sit.state === 'done') result(j.sit); else msg(T.voidNow, true);
     }).catch(function () { msg(T.waiting, true); setTimeout(resume, 5000); });
@@ -164,12 +171,29 @@
         r.addEventListener('change', function () { pick(it.i, k + 1); });
         lab.appendChild(r); lab.appendChild(el('span', null, T.lbl[k] + ' ' + o)); box.appendChild(lab);
       });
+      if (it.aid) box.appendChild(aidBox(it));
       qs.appendChild(box);
       var nb = el('button', 'nb', String(it.i + 1)); nb.type = 'button'; nb.id = 'nb' + it.i; nb.setAttribute('aria-label', String(it.i + 1));
       nb.addEventListener('click', function () { var t = $('q' + it.i); if (t) t.scrollIntoView({ block: 'start' }); });
       nav.appendChild(nb);
     });
     marks();
+  }
+  function aidPick(ul) {
+    var w = el('div', 'aidpick'); w.id = 'aidPick';
+    var lab = el('label', null, TA.pick); lab.setAttribute('for', 'aidSel');
+    var s = document.createElement('select'); s.id = 'aidSel'; s.appendChild(opt('', TA.none));
+    AIDS.forEach(function (x) { var o = opt(x, AIDN[x] || x); o.lang = x; if (x === aid) o.selected = true; s.appendChild(o); });
+    s.addEventListener('change', function () { aid = s.value; store('iapqb_aid', aid || null); });
+    w.appendChild(lab); w.appendChild(s); w.appendChild(el('p', 'aidnote', TA.note));
+    ul.parentNode.insertBefore(w, ul.nextSibling);
+  }
+  function aidBox(it) {
+    var L = st.sit.aid || aid, d = document.createElement('details'); d.className = 'aid'; d.open = true; d.lang = L; if (RTL[L]) d.dir = 'rtl';
+    d.appendChild(el('summary', null, TA.sum + (AIDN[L] || L)));
+    d.appendChild(el('p', 'stem', it.aid.stem));
+    it.aid.opts.forEach(function (o, k) { d.appendChild(el('p', 'aidopt', T.lbl[k] + ' ' + o)); });
+    return d;
   }
   // ── 실기: 과제지(본원 문제은행에서 만든 HTML) + 소문항 형식별 입력 + 소문항별 AI 사용 + 사용 기록 ──
   function opt(v, text) { var o = document.createElement('option'); o.value = v; o.textContent = text; return o; }
