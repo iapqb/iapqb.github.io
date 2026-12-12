@@ -20,6 +20,11 @@
       var hd = box.querySelector('h3, .eyebrow'); if (hd) hd.textContent = M.eb;
       Array.prototype.forEach.call(box.querySelectorAll('.wl-small, .consent'), function (x) { x.hidden = true; });
     });
+    // 첫 화면의 「1회차 알림 신청」 버튼들도 접수 화면으로
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="#signup"]'), function (a) {
+      a.textContent = now >= OPEN_AT ? '공식 시험 접수하기 →' : '공식 시험 접수 · 12월 19일 10시 →';
+      a.href = '/exam/?src=home-hero';
+    });
     return;
   }
   var epf = document.querySelector('form.wl-form[data-ep]');   // 문서 순서상 영문 양식(#en)이 먼저 나온다 — data-ep가 있는 양식에서 읽는다
