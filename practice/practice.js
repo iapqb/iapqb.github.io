@@ -5,6 +5,7 @@ var U = D.ui, EP = D.ep, app = document.getElementById('app');
 var Q; try { Q = new URLSearchParams(location.search); } catch (e) { Q = { get: function () { return null; } }; }
 // 12-12 개시 연동: 12-19 10:00 KST 전엔 시작 화면에 개시일 한 줄 + 결과 화면 우선 링크 신청, 그 뒤엔 「공식 시험 접수」(우선 링크 신청은 목적이 끝나 숨김)
 var OPEN_AT = Date.parse('2026-12-19T01:00:00Z');
+var WL_CLOSE = Date.parse('2026-12-17T15:00:00Z');  // 12-12 알림 신청 마감(wl JOIN_UNTIL 12-17 KST) 뒤엔 신청 양식 대신 개시일 한 줄
 var LANG = (document.documentElement.lang || 'en').slice(0, 2);
 var REG_URL = (LANG === 'ko' ? '/exam/' : '/en/exam/') + '?src=practice';
 var L12 = {"ko": ["공식 시험은 2026년 12월 19일에 열립니다.", "공식 시험 접수가 열려 있습니다.", "공식 시험 접수하기"], "en": ["The official exam opens on 19 December 2026.", "Registration for the official exam is open.", "Register for the official exam"], "hi": ["आधिकारिक परीक्षा 19 दिसंबर 2026 को शुरू होगी।", "आधिकारिक परीक्षा के लिए रजिस्ट्रेशन खुला है।", "आधिकारिक परीक्षा के लिए रजिस्टर करें"], "fr": ["L'examen officiel ouvre le 19 décembre 2026.", "Les inscriptions à l'examen officiel sont ouvertes.", "S'inscrire à l'examen officiel"], "ar": ["يبدأ الاختبار الرسمي في 19 ديسمبر 2026.", "التسجيل في الاختبار الرسمي مفتوح.", "سجّل في الاختبار الرسمي"], "pt": ["O exame oficial abre em 19 de dezembro de 2026.", "As inscrições para o exame oficial estão abertas.", "Inscrever-se no exame oficial"], "es": ["El examen oficial abre el 19 de diciembre de 2026.", "La inscripción al examen oficial está abierta.", "Inscribirse en el examen oficial"], "bn": ["অফিসিয়াল পরীক্ষা শুরু হবে 19 ডিসেম্বর 2026-এ।", "অফিসিয়াল পরীক্ষার রেজিস্ট্রেশন চালু আছে।", "অফিসিয়াল পরীক্ষার জন্য রেজিস্টার করুন"], "te": ["అధికారిక పరీక్ష 19 డిసెంబర్ 2026న ప్రారంభమవుతుంది.", "అధికారిక పరీక్షకు రిజిస్ట్రేషన్ తెరిచి ఉంది.", "అధికారిక పరీక్షకు రిజిస్టర్ చేసుకోండి"], "mr": ["अधिकृत परीक्षा 19 डिसेंबर 2026 रोजी सुरू होईल.", "अधिकृत परीक्षेची नोंदणी सुरू आहे.", "अधिकृत परीक्षेसाठी नोंदणी करा"], "ta": ["அதிகாரப்பூர்வ தேர்வு 19 டிசம்பர் 2026 அன்று தொடங்குகிறது.", "அதிகாரப்பூர்வ தேர்வுக்கான பதிவு திறந்துள்ளது.", "அதிகாரப்பூர்வ தேர்வுக்குப் பதிவு செய்யுங்கள்"], "gu": ["સત્તાવાર પરીક્ષા 19 ડિસેમ્બર 2026ના રોજ શરૂ થશે.", "સત્તાવાર પરીક્ષા માટે નોંધણી ચાલુ છે.", "સત્તાવાર પરીક્ષા માટે નોંધણી કરો"], "kn": ["ಅಧಿಕೃತ ಪರೀಕ್ಷೆ 19 ಡಿಸೆಂಬರ್ 2026 ರಂದು ಆರಂಭವಾಗುತ್ತದೆ.", "ಅಧಿಕೃತ ಪರೀಕ್ಷೆಗೆ ನೋಂದಣಿ ತೆರೆದಿದೆ.", "ಅಧಿಕೃತ ಪರೀಕ್ಷೆಗೆ ನೋಂದಾಯಿಸಿ"], "ml": ["ഔദ്യോഗിക പരീക്ഷ 2026 ഡിസംബർ 19-ന് ആരംഭിക്കും.", "ഔദ്യോഗിക പരീക്ഷയുടെ രജിസ്ട്രേഷൻ തുറന്നിരിക്കുന്നു.", "ഔദ്യോഗിക പരീക്ഷയ്ക്ക് രജിസ്റ്റർ ചെയ്യുക"], "sw": ["Mtihani rasmi unafunguliwa tarehe 19 Desemba 2026.", "Usajili wa mtihani rasmi uko wazi.", "Jisajili kwa mtihani rasmi"]};
@@ -375,13 +376,15 @@ function result() {
   var osec = h('section', { class: 'card' }, [h('h2', { text: U.off_h }), h('p', { text: U.off_p, style: 'margin:0' })]);
   if (examOpen()) {
     osec.appendChild(h('p', { style: 'margin:16px 0 0' }, h('a', { class: 'btn', href: REG_URL, text: lx(2) })));
-  } else if (D.wl) {
+  } else if (D.wl && Date.now() < WL_CLOSE) {
     osec.appendChild(h('h3', { text: U.wl_h, style: 'margin-top:18px' }));
     if (U.wl_note) osec.appendChild(h('p', { class: 'small', text: U.wl_note, style: 'margin:0 0 8px' }));
     var wf = wlForm(D.wl);
     var gsel = wf.querySelector('select[name=grade]'); if (gsel) gsel.value = sc >= 70 ? 'A' : 'F';
     osec.appendChild(wf);
     osec.appendChild(h('p', { class: 'small', text: D.wl.small }));
+  } else {
+    osec.appendChild(h('p', { style: 'margin:16px 0 0' }, [h('b', { text: lx(0) })]));
   }
   wrap.appendChild(osec);
   var txt = fmt(U.share_txt, { s: sc, t: trName(S.p.tr, true) });

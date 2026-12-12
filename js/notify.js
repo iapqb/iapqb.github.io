@@ -3,6 +3,25 @@
 (function () {
   var forms = document.querySelectorAll('form.wl-form');
   if (!forms.length) return;
+  // 12-12 알림 신청은 12-17 24:00 KST(wl JOIN_UNTIL)에 닫힌다 → 그 뒤엔 양식을 열지 않고 접수 화면으로 보낸다. 12-19 10:00 KST부터는 「접수 중」
+  var CLOSE_AT = Date.parse('2026-12-17T15:00:00Z'), OPEN_AT = Date.parse('2026-12-19T01:00:00Z'), now = Date.now();
+  if (now >= CLOSE_AT) {
+    var C = {
+      ko: { pre: '1회차 알림 신청은 12월 17일에 마감했습니다. 공식 시험 접수는 12월 19일 오전 10시(한국 시각)에 누구나 할 수 있습니다.', open: '공식 시험 접수가 열려 있습니다. Foundation·Associate·Professional은 상시로 응시하고, 결제일부터 90일 안에 원하는 때 시작합니다.', a: '접수 화면 보기', b: '접수하기', href: '/exam/?src=home', eb: '공식 시험 접수 · Foundation·Associate·Professional 상시 응시' },
+      en: { pre: 'The notification list closed on 17 December. Registration opens to everyone on 19 December 2026 at 10:00 Korea time (UTC+9).', open: 'Registration for the official exam is open. Foundation, Associate and Professional run on demand; you start any time within 90 days of payment.', a: 'See the registration page', b: 'Register for the exam', href: '/en/exam/?src=home', eb: 'Register for the official exam (on-demand testing)' }
+    };
+    Array.prototype.forEach.call(forms, function (f) {
+      var L = f.getAttribute('data-lang') === 'en' ? 'en' : 'ko', M = C[L], box = f.parentNode, op = now >= OPEN_AT;
+      var p = document.createElement('p'); p.className = 'wl-closed'; p.style.marginTop = '14px';
+      p.appendChild(document.createTextNode(op ? M.open : M.pre));
+      var q = document.createElement('p'), a = document.createElement('a');
+      a.className = 'btn accent'; a.href = M.href; a.textContent = op ? M.b : M.a; q.appendChild(a);
+      box.insertBefore(q, f); box.insertBefore(p, q);
+      var hd = box.querySelector('h3, .eyebrow'); if (hd) hd.textContent = M.eb;
+      Array.prototype.forEach.call(box.querySelectorAll('.wl-small, .consent'), function (x) { x.hidden = true; });
+    });
+    return;
+  }
   var epf = document.querySelector('form.wl-form[data-ep]');   // 문서 순서상 영문 양식(#en)이 먼저 나온다 — data-ep가 있는 양식에서 읽는다
   var EP = (epf && epf.getAttribute('data-ep')) || 'https://wl.iapqb.workers.dev';
   var SENDER = { ko: '국제AI실무자격검정원(IAPQB)', en: 'IAPQB (국제AI실무자격검정원, Republic of Korea)' };
