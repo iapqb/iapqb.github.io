@@ -48,8 +48,18 @@ function intro() {
     h('ul', { class: 'facts' }, U.facts.map(function (f) { return h('li', { text: f }); }))
   ]);
   c.appendChild(h('p', { class: 'small', style: 'margin:12px 0 14px', 'data-open': examOpen() ? '1' : '0' }, examOpen() ? [lx(1) + ' ', h('a', { href: REG_URL, text: lx(2) + (document.documentElement.dir === 'rtl' ? ' ←' : ' →') })] : [lx(0)]));
-  if (S.vs != null && S.p.tr) c.appendChild(h('p', { class: 'vs', text: fmt(U.vs, { s: S.vs, t: trName(S.p.tr, true) }) }));
-  c.appendChild(h('button', { class: 'btn wide', type: 'button', onclick: profile, text: U.start }));
+  if (S.vs != null && S.p.tr) {
+    c.appendChild(h('p', { class: 'vs', text: fmt(U.vs, { s: S.vs, t: trName(S.p.tr, true) }) }));
+    c.appendChild(h('button', { class: 'btn wide', type: 'button', onclick: profile, text: U.start }));
+  } else {  // 12-12 한 번에 시작: 시작 화면에서 직무 트랙을 누르면 바로 1번 문항(나머지 칸은 선택이라 기본값 · 공유 링크로 온 사람은 기존 흐름)
+    c.appendChild(h('div', { class: 'fldlabel', text: U.p_h, style: 'margin-top:6px' }));
+    var qb = h('div', { class: 'quick', 'data-quick': '1' });
+    Object.keys(D.tracks).forEach(function (code) {
+      qb.appendChild(h('button', { type: 'button', class: 'opt', 'data-tr': code, onclick: function () { S.p.tr = code; begin(); } }, [h('span', { text: D.tracks[code].l })]));
+    });
+    c.appendChild(qb);
+    c.appendChild(h('p', { class: 'small', text: U.privacy }));
+  }
   c.appendChild(h('p', { class: 'small', text: U.note }));
   show(c);
 }
