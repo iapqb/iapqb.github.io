@@ -277,6 +277,8 @@
   .notice-list{border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden;margin-bottom:34px}
   .notice-list .n{display:flex;gap:18px;padding:16px 20px;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
   .notice-list .n:first-child{border-top:0}
+.notice-list .n[hidden]{display:none}
+.notice-list .n[hidden]+.n{border-top:0}
   .notice-list .date{font-family:var(--serif);color:var(--muted);font-size:12.5px;flex:0 0 92px}
   .notice-list b{color:var(--dark);font-weight:700}
   .notice-list .cat{flex:0 0 auto;font-size:11px;background:var(--tint);border:1px solid var(--line-2);padding:1px 8px;color:var(--steel);font-weight:700}
@@ -705,6 +707,7 @@
         <h2>공지 · AI 실무 동향</h2>
       </div>
       <div class="notice-list">
+        <div class="n" hidden data-show-from="2026-12-19T01:00:00Z"><span class="date">2026-12-19</span><span class="cat">접수</span><span><b>1회차 접수를 시작했습니다 — Foundation·Associate·Professional 상시 응시</b>. 결제일부터 90일 안에 원하는 날 온라인으로 응시하고, 모든 등급에서 생성형 AI·검색·번역 도구를 쓸 수 있습니다. 신분증 확인과 카메라는 없습니다. <a href="exam/?src=news" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">접수하기</a> · <a href="notice/2026-1.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">시행 공고</a></span></div>
         <div class="n"><span class="date">2026-12-04</span><span class="cat">공고</span><span><b>모든 등급에서 AI를 켜고 시험을 봅니다 — 「자격의 관리·운영에 관한 규정」(IAPQB-GOV-002) v2.2 확정·시행</b>. 생성형 AI·검색·번역·계산 도구는 모든 등급의 필기·실기·서술형에서 쓸 수 있고, 다른 사람의 도움(답을 묻거나 대신 보게 하는 것)만 안 됩니다(제17조). 2026-11-18부터 12-02까지 의견을 받은 개정안을 그대로 확정했습니다(접수된 의견 없음). 시험시간의 범위 등 등록사항 변경분(제15조 제2항~제5항)은 변경등록증을 받은 날부터 시행합니다. <a href="docs/IAPQB-GOV002-amendment-v2.2.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">확정 공고·신구 대비표</a></span></div>
         <div class="n"><span class="date">2026-12-04</span><span class="cat">공고</span><span><b>「검정기준 및 채점 기준표」(IAPQB-STD-002) v2.3 확정 · 2026-12-18 시행</b>. 모든 등급의 시험에서 AI 도구 사용을 허용하고, 회차별·등급별 응시자 수와 합격자 수를 기록·보존해 법령에 따른 보고에 씁니다. <a href="docs/IAPQB-STD002-amendment-v2.3.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">확정 공고</a></span></div>
         <div class="n"><span class="date">2026-12-04</span><span class="cat">공고</span><span><b>응시 약관(IAPQB-POL-002) v1.9 변경 공고 · 2027-01-03 시행</b>. Professional은 응시 기록을 확인하는 6시간이 지난 뒤 점수와 결과를 함께 표시합니다. 시행일 전에 접수한 응시자에게는 종전 약관에 따라 점수를 바로 표시합니다. <a href="docs/IAPQB-POL-002.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">변경 전후 조문</a></span></div>
@@ -836,5 +839,6 @@
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d625bc684c48c39fdc482134c9a3e3"}'></script>
 <script src="/js/notify.js?v=922a647d65"></script>
 <script src="/js/biz.js?v=c71e60f47e" defer></script>
+<script src="/js/phase.js?v=c63eb7e88b" defer></script>
 </body>
 </html>
