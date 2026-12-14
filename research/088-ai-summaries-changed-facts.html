@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI summaries that changed the facts · IAPQB Report No. 88</title>
+<meta name="description" content="What went wrong with Google&#x27;s AI Overviews and Apple&#x27;s news alert summaries, and how practitioners check a summary against its source. In May 2024, soon after Google launched AI Overviews in the United States, some answers drew on satire and sarcastic forum posts. Google made more than a dozen...">
+<link rel="canonical" href="https://iapqb.org/research/088-ai-summaries-changed-facts.html">
+<link rel="alternate" hreflang="en" href="https://iapqb.org/research/088-ai-summaries-changed-facts.html">
+<link rel="alternate" hreflang="x-default" href="https://iapqb.org/research/088-ai-summaries-changed-facts.html">
+<meta property="og:title" content="AI summaries that changed the facts">
+<meta property="og:description" content="What went wrong with Google&#x27;s AI Overviews and Apple&#x27;s news alert summaries, and how practitioners check a summary against its source. In May 2024, soon after Google launched AI Overviews in the United States, some answers drew on satire and sarcastic forum posts. Google made more than a dozen...">
+<meta property="og:url" content="https://iapqb.org/research/088-ai-summaries-changed-facts.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://iapqb.org/og-research.png">
+<meta name="twitter:image" content="https://iapqb.org/og-research.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="AI summaries that changed the facts: What went wrong with Google&#x27;s AI Overviews and Apple&#x27;s news alert summaries, and how practitioners check a summary against its source">
+<meta name="citation_author" content="IAPQB">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_technical_report_institution" content="International AI Practice Qualification Board">
+<meta name="citation_technical_report_number" content="Report No. 88">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://iapqb.org/research/088-ai-summaries-changed-facts.html">
+<style>
+:root{--ink:#1c1512;--line:#e9e3dc;--line2:#d8ccc0;--accent:#c9530f;--accent2:#f37021;--bg:#fdfbf9;--steel:#5a4a3f;--muted:#8a7f74;}
+:where(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:2px}
+*{box-sizing:border-box}
+body{margin:0;border-top:4px solid var(--accent2);background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+a{color:var(--accent);overflow-wrap:anywhere}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink)}
+.nav a{margin-left:12px}
+h1{font-size:30px;line-height:1.3;margin:28px 0 8px;letter-spacing:-.4px}
+.sub{color:var(--steel);font-size:17px;margin:0 0 6px}
+.updated{color:var(--muted);font-size:13px;margin:0 0 26px}
+h2{font-size:20px;margin:40px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:12px 0}
+ul{padding-left:20px}li{margin:7px 0}
+.key{background:#fff;border:1px solid var(--accent2);border-left:4px solid var(--accent2);padding:12px 18px;margin:20px 0}
+.key p{margin:5px 0}
+ul.key{padding:12px 18px 12px 36px}
+.ref{font-size:14px;color:var(--steel);margin:8px 0;padding-left:2.2em;text-indent:-2.2em}
+.item{border-bottom:1px solid var(--line);padding:14px 0}
+.item h3{margin:4px 0}
+.item .meta{color:var(--muted);font-size:13px;margin:0}
+.item p{margin:4px 0}
+.legal{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.8px;line-height:1.75}
+code{font-size:.92em;background:#f4eee8;padding:1px 4px;border-radius:3px}
+@media(max-width:640px){.wrap{padding:22px 16px 60px}h1{font-size:24px}h2{font-size:18px}.sub{font-size:15.5px}.top{flex-wrap:wrap}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "name": "AI summaries that changed the facts", "headline": "AI summaries that changed the facts", "alternativeHeadline": "What went wrong with Google's AI Overviews and Apple's news alert summaries, and how practitioners check a summary against its source", "reportNumber": "No. 88", "datePublished": "2026-12-14", "inLanguage": "en", "url": "https://iapqb.org/research/088-ai-summaries-changed-facts.html", "author": {"@type": "Organization", "name": "IAPQB", "url": "https://iapqb.org/"}, "publisher": {"@type": "Organization", "name": "IAPQB", "url": "https://iapqb.org/", "sameAs": ["https://x.com/iapqb", "https://www.youtube.com/@iapqb"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@type": "CreativeWorkSeries", "name": "IAPQB Reports", "url": "https://iapqb.org/research/", "identifier": "https://doi.org/10.5281/zenodo.24248199"}, "citation": [{"@type": "CreativeWork", "url": "https://blog.google/products/search/generative-ai-google-search-may-2024/"}, {"@type": "CreativeWork", "url": "https://blog.google/products/search/ai-overviews-update-may-2024/"}, {"@type": "CreativeWork", "url": "https://9to5mac.com/2025/01/03/apple-intelligence-errors-with-news-alerts-keep-piling-up/"}, {"@type": "CreativeWork", "url": "https://appleinsider.com/articles/25/01/03/apple-intelligence-summaries-are-still-screwing-up-headlines"}, {"@type": "CreativeWork", "url": "https://support.apple.com/en-us/121161"}, {"@type": "CreativeWork", "url": "https://support.apple.com/en-us/122066"}, {"@type": "CreativeWork", "url": "https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants"}, {"@type": "CreativeWork", "url": "https://www.ebu.ch/files/live/sites/ebu/files/Publications/Intelligence/open/EBU-Intelligence-BBC_News_Integrity_in_AI_Assistants_Report_2025.pdf"}, {"@type": "CreativeWork", "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"}, {"@type": "CreativeWork", "url": "https://9to5mac.com/2025/01/16/ios-18-3-temporarily-disables-apple-intelligence-notification-summaries-for-select-apps-more/"}, {"@type": "CreativeWork", "url": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary"}, {"@type": "CreativeWork", "url": "https://support.apple.com/en-us/123075"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="/en/">IAPQB</a><nav class="nav" aria-label="Site"><a href="/research/">Research</a><a href="/en/practice/">Free AI work test</a><a href="/en/institutions.html">For universities</a></nav></div>
+<main>
+<article>
+<h1>AI summaries that changed the facts</h1>
+<p class="sub">What went wrong with Google's AI Overviews and Apple's news alert summaries, and how practitioners check a summary against its source</p>
+<p class="updated">IAPQB Report No. 88 · Case file · Published 14 December 2026<br>International AI Practice Qualification Board (IAPQB)</p>
+<h2 id="in-one-minute">In one minute</h2>
+<ul class="key"><li>In May 2024, soon after Google launched AI Overviews in the United States, some answers drew on satire and sarcastic forum posts. Google made more than a dozen changes [1, 2].</li><li>The BBC complained in December 2024 and January 2025 that iPhone summaries had turned its news alerts into false headlines. On 27 January 2025 Apple made summaries for news and entertainment apps temporarily unavailable [3, 4, 5, 6].</li><li>In a study published in October 2025, journalists from 22 public service media organisations found at least one significant issue in 45% of answers about the news from four AI assistants [7, 8].</li><li>Before you repeat or forward an AI summary, open the original and find each name, number, quote and event from the summary in it; if any is missing or different, use the original instead.</li></ul>
+<h2 id="1-a-familiar-situation">1. A familiar situation</h2>
+<p>A press officer checks her phone before a meeting. The lock screen shows an AI summary of alerts from a news app: a famous athlete has made a personal announcement. She copies the line into the team chat. The alert itself said something different. In January 2025 the BBC complained again about false summaries of this kind [3, 4].</p>
+<h2 id="2-why-it-happens">2. Why it happens</h2>
+<p>A summary leaves things out and rewords the rest. Generative AI predicts likely next words, and the result can say something the source never said [9]. The US National Institute of Standards and Technology (NIST) calls this risk confabulation: "confidently stated but erroneous or false content", including outputs that "diverge from the prompts or other input" [9].</p>
+<p>Google gave three usual reasons for wrong AI Overviews: misreading the question, misreading a nuance of language on a web page, and having little good information to draw on [2]. In the 2025 study of AI assistants, sourcing was the biggest cause of significant issues [8]. On a lock screen or a results page, the reader sees the summary first and the source only on opening it.</p>
+<div class="key"><p><b>IAPQB view.</b> In all three cases below, the errors were found outside the companies: by Google users who shared odd answers, by the BBC in summaries of its own alerts, and by journalists who checked AI answers against the cited sources. After these errors were made public, Google further limited where its summaries appear, and Apple paused summaries for news apps and marked the rest more clearly.</p></div>
+<h2 id="3-three-cases">3. Three cases</h2>
+<h3 id="3-1-united-states-2024-answers-built-on-satire-and-forum-jokes">3.1 United States, 2024: answers built on satire and forum jokes</h3>
+<p>On 14 May 2024 Google began rolling out AI Overviews, AI-written answers shown in Google Search, to everyone in the United States [1]. On 30 May Google's vice president for Search wrote that social media users had shared "odd and erroneous overviews", along with many faked screenshots [2].</p>
+<p>Google explained two of the real errors. Almost no one had asked "How many rocks should I eat?" before the screenshots spread, and the AI Overview for it linked to satire republished on a geological software provider's website. Google called this a data void [2]. Forum content, it said, can lead to poor advice "like using glue to get cheese to stick to pizza" [2].</p>
+<p>Google said AI Overviews "generally don't 'hallucinate'" because they are built to show only information backed up by top web results. It reported a content policy violation on fewer than one in 7 million unique queries with an AI Overview, and gave no figure for factual errors. It then made more than a dozen technical improvements [2].</p>
+<h3 id="3-2-united-kingdom-2025-phone-summaries-that-misreported-the-news">3.2 United Kingdom, 2025: phone summaries that misreported the news</h3>
+<p>On recent iPhones, Apple Intelligence could summarise app notifications, including news alerts [5]. The BBC complained publicly about these summaries in December 2024, and again on 3 January 2025 after more false summaries of its alerts [3, 4]. One falsely told some BBC Sport app users that the tennis player Rafael Nadal had come out as gay [3, 4].</p>
+<p>Apple released iOS 18.3 on 27 January 2025 [6]. Its notes state that "Notification summaries for News &amp; Entertainment apps are temporarily unavailable", and summaries were set in italic text with a glyph [5]. 9to5Mac reported that the changes followed complaints from news outlets such as the BBC [10]. In June 2025 the Reuters Institute for the Study of Journalism wrote that the AI summaries of news alerts had to be withdrawn "after well-publicised inaccuracies" [11].</p>
+<h3 id="3-3-eighteen-countries-2025-journalists-check-ai-answers-about-the-news">3.3 Eighteen countries, 2025: journalists check AI answers about the news</h3>
+<p>The European Broadcasting Union (EBU) and the BBC published a study in October 2025. Journalists from 22 public service media organisations in 18 countries assessed more than 3,000 answers from ChatGPT, Copilot, Gemini and Perplexity, in 14 languages [7].</p>
+<p>Overall, 45% of answers had at least one significant issue; 31% had significant sourcing problems and 20% significant accuracy problems. Gemini had significant issues in 76% of its answers. Using the BBC's data only, the share of answers with significant issues fell from 51% in the February 2025 study to 37% [8]. In May 2025 ChatGPT said Pope Francis was the current leader of the Catholic Church, after he had died and Leo XIV had succeeded him. A Perplexity answer about a strike in Birmingham included invented quotes and an altered quote from a trade union leader [8].</p>
+<h2 id="4-how-practitioners-handle-it-now">4. How practitioners handle it now</h2>
+<p><b>Summaries are kept away from news and some health topics.</b> Google said it aims not to show AI Overviews for hard news topics, and it added further limits for health questions [2]. Apple made summaries for news and entertainment apps temporarily unavailable in iOS 18.3 [5].</p>
+<p><b>Summaries are marked so that readers can tell them from the source.</b> In iOS 18.3, Apple began showing summaries in italic text, alongside the glyph, to set them apart from other notifications [5]. The EBU and BBC asked AI companies to make their tools' limits clearer and to warn users about likely errors [8].</p>
+<p><b>The material a summary may draw on is narrowed.</b> After the May 2024 errors, Google improved its detection of nonsensical queries, limited satire and humour, and limited user-generated content in answers that could give misleading advice [2].</p>
+<p><b>Summaries are checked against their sources with set questions.</b> The EBU and BBC journalists asked whether each answer's claims were supported by the source it gave, and whether its direct quotes matched that source [8]. The EBU has published a toolkit with a checklist and a list of error types [7, 8]. NIST suggests verifying sources and citations in AI output, before deployment and in ongoing monitoring, and comparing output with known correct data (actions MS-2.5-003 and MP-2.3-001) [9].</p>
+<p><b>Readers are pointed back to the original.</b> The EBU and BBC asked for clearer attribution and prominent links to original content [8]. Google, noting many faked screenshots, advised people to run the search themselves to check [2].</p>
+<h2 id="5-what-to-take-from-this">5. What to take from this</h2>
+<p><b>For people who use AI at work.</b> When an AI summary reports an event, a figure or a quote, open the original item and find the same fact there before you repeat or forward it. If the original says something different or cannot be found, pass on the original or nothing. The false summary about Rafael Nadal fails this check [3, 4].</p>
+<p><b>For managers.</b> For any regular digest built from AI summaries, such as press monitoring, require a link to the original beside every item, and name one editor who compares each name, number and quote with that original before the digest is sent. The editor checks every item: in the study in 3.3, 45% of answers had a significant issue [8].</p>
+<p><b>For schools, training providers and employers.</b> Using the EBU and BBC questions as a marking sheet, give learners an AI answer and the article it cites, and have them mark each claim and quote as supported, changed or missing [8]. The trainer signs off only when the learner has found every changed or missing item. Include a dated fact, such as who holds an office, since the journalists found outdated answers [8].</p>
+<h2 id="6-limits-of-this-report">6. Limits of this report</h2>
+<p>The BBC's complaints are described as two trade publications reported them, and details found in only one of them are left out [3, 4]. Google's account of its errors is its own [2]. The study tested four assistants in late May and early June 2025, and they may have changed since [8]. Apple's iOS 18 and 26 update notes, read on 22 November 2026, do not say whether summaries for news apps have returned [5, 12]. NIST's profile is cited in its July 2024 version [9]. This report does not test any AI tool.</p>
+<h2 id="references">References</h2>
+<p class="ref" id="ref-1">[1] Reid, E. (14 May 2024). Generative AI in Search: Let Google do the searching for you. Google. <a href="https://blog.google/products/search/generative-ai-google-search-may-2024/">https://blog.google/products/search/generative-ai-google-search-may-2024/</a></p>
+<p class="ref" id="ref-2">[2] Reid, E. (30 May 2024). AI Overviews: About last week. Google. <a href="https://blog.google/products/search/ai-overviews-update-may-2024/">https://blog.google/products/search/ai-overviews-update-may-2024/</a></p>
+<p class="ref" id="ref-3">[3] Christoffel, R. (3 January 2025). Apple Intelligence errors with news alerts keep piling up, here's the latest. 9to5Mac. <a href="https://9to5mac.com/2025/01/03/apple-intelligence-errors-with-news-alerts-keep-piling-up/">https://9to5mac.com/2025/01/03/apple-intelligence-errors-with-news-alerts-keep-piling-up/</a></p>
+<p class="ref" id="ref-4">[4] AppleInsider (3 January 2025, date taken from the web address). [Report on the BBC's further complaint about Apple Intelligence notification summaries; the headline could not be read]. <a href="https://appleinsider.com/articles/25/01/03/apple-intelligence-summaries-are-still-screwing-up-headlines">https://appleinsider.com/articles/25/01/03/apple-intelligence-summaries-are-still-screwing-up-headlines</a></p>
+<p class="ref" id="ref-5">[5] Apple. About iOS 18 Updates. Apple Support (page dated 9 November 2026). <a href="https://support.apple.com/en-us/121161">https://support.apple.com/en-us/121161</a> (accessed 2026-11-22)</p>
+<p class="ref" id="ref-6">[6] Apple. About the security content of iOS 18.3 and iPadOS 18.3. Apple Support (page dated 16 January 2026). <a href="https://support.apple.com/en-us/122066">https://support.apple.com/en-us/122066</a> (accessed 2026-11-22)</p>
+<p class="ref" id="ref-7">[7] European Broadcasting Union (21 October 2025). News Integrity in AI Assistants [report page]. <a href="https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants">https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants</a></p>
+<p class="ref" id="ref-8">[8] BBC and European Broadcasting Union (October 2025). News Integrity in AI Assistants: An international PSM study. <a href="https://www.ebu.ch/files/live/sites/ebu/files/Publications/Intelligence/open/EBU-Intelligence-BBC_News_Integrity_in_AI_Assistants_Report_2025.pdf">https://www.ebu.ch/files/live/sites/ebu/files/Publications/Intelligence/open/EBU-Intelligence-BBC_News_Integrity_in_AI_Assistants_Report_2025.pdf</a></p>
+<p class="ref" id="ref-9">[9] National Institute of Standards and Technology (July 2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1). <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf</a></p>
+<p class="ref" id="ref-10">[10] Miller, C. (16 January 2025). iOS 18.3 temporarily disables Apple Intelligence notification summaries for select apps, more. 9to5Mac. <a href="https://9to5mac.com/2025/01/16/ios-18-3-temporarily-disables-apple-intelligence-notification-summaries-for-select-apps-more/">https://9to5mac.com/2025/01/16/ios-18-3-temporarily-disables-apple-intelligence-notification-summaries-for-select-apps-more/</a></p>
+<p class="ref" id="ref-11">[11] Newman, N. (17 June 2025). Overview and key findings of the 2025 Digital News Report. Reuters Institute for the Study of Journalism. <a href="https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary">https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary</a></p>
+<p class="ref" id="ref-12">[12] Apple. About iOS 26 Updates. Apple Support (page dated 9 November 2026). <a href="https://support.apple.com/en-us/123075">https://support.apple.com/en-us/123075</a> (accessed 2026-11-22)</p>
+<h2 id="how-to-cite">How to cite</h2>
+<p>IAPQB (2026). AI summaries that changed the facts: what went wrong with Google's AI Overviews and Apple's news alert summaries, and how practitioners check a summary against its source. IAPQB Report No. 88. International AI Practice Qualification Board. <a href="https://iapqb.org/research/088-ai-summaries-changed-facts.html">https://iapqb.org/research/088-ai-summaries-changed-facts.html</a></p>
+<h2 id="about-this-report">About this report</h2>
+<p>Prepared by IAPQB. Each fact comes from the sources listed, and each source was opened and checked on 22 November 2026; anything that could not be checked was left out. AI tools were used to search and to draft, and IAPQB checked every claim against its source and is responsible for the text. IAPQB runs an AI work qualification; this report does not promote it. Corrections: contact@iapqb.org or an issue at github.com/iapqb/iapqb.github.io. Licence: CC BY 4.0.</p>
+<p class="updated">Archived with the series on Zenodo: <a href="https://doi.org/10.5281/zenodo.24248199">doi.org/10.5281/zenodo.24248199</a> · Markdown sources: <a href="https://github.com/iapqb/research">github.com/iapqb/research</a> · <a href="/research/method.html">How these reports are made</a> (AI-drafted, source-checked)</p>
+</article>
+<div class="legal" id="legal"><b>IAPQB</b> (국제AI실무자격검정원, International AI Practice Qualification Board) · Republic of Korea · Business registration No. 743-22-02693 · contact@iapqb.org · telephone +82-70-8065-3693<br>IAPQB runs <a href="/en/">IAPQBCertifiedAppliedAI</a>, a private qualification registered under the Framework Act on Qualifications of the Republic of Korea (registration No. 2026-008253). It is not a national qualification or a government-accredited private qualification. Fees: KRW 44,000 to 176,000 by grade, certificate included, no other charges; full refund before the exam starts (<a href="/en/#grades">details</a>).<br>Reports are published in English. Report text is licensed under CC BY 4.0; quoted material stays with its owners. Web analytics: Cloudflare Web Analytics, without cookies or individual tracking. © 2026 IAPQB.</div>
+</main>
+</div>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d625bc684c48c39fdc482134c9a3e3"}'></script>
+</body></html>

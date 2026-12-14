@@ -111,7 +111,7 @@
   <url><loc>https://iapqb.org/en/institutions/kit/IAPQB-INS-014_Fees-and-Refunds_Rev1.0.pdf</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://iapqb.org/en/institutions/kit/IAPQB-INS-015_Evidence-Pack-Template_Rev1.0.pdf</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://iapqb.org/en/institutions/kit/IAPQB-INS-000_Document-Register_Rev1.2.pdf</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://iapqb.org/research/</loc><lastmod>2026-12-05</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://iapqb.org/research/</loc><lastmod>2026-12-14</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/research/002-fabricated-citations.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/003-company-data-in-chatbots.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/004-where-ai-helps-at-work.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -210,4 +210,21 @@
   <url><loc>https://iapqb.org/research/077-cruise-crash-report.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/078-colorado-ai-act.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/079-japan-ai-promotion-act.html</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/080-india-ai-content-labels.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/081-india-courts-invented-judgments.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/082-digital-arrest-scams.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/083-india-court-judgment-translation.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/084-icmr-ai-healthcare-guidelines.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/085-cert-in-ai-bill-of-materials.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/086-india-dpiit-ai-copyright.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/087-invented-sources-public-reports.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/088-ai-summaries-changed-facts.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/089-hiring-chatbot-exposed-records.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/090-ai-chat-integration-breach.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/091-post-office-horizon.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/092-ico-serco-facial-recognition.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/093-chatbot-invents-crime.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/094-ai-written-guidebooks.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/095-vendor-ai-terms.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/research/096-proposed-rule-707-machine-evidence.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
