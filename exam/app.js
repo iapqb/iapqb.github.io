@@ -58,7 +58,8 @@
     found: 'Verified — IAPQB issued this certificate and it is valid.', expired: 'IAPQB issued this certificate, but it has expired.', revoked: 'This certificate has been revoked.',
     none: 'Not verified. Check that you entered the certificate number and the issue date exactly as printed. If it still does not match, email contact@iapqb.org.',
     bad: 'Please enter the certificate number (for example CF2612-ABCDEF) and the issue date.', rate: 'Too many requests. Please try again in a minute.', err: 'We could not check this right now. Please try again.',
-    rows: { status: 'Status', qual: 'Qualification', name: 'Name', id: 'Certificate No.', issued: 'Issued', expires: 'Valid until', lang: 'Exam language', revoked: 'Revoked on', why: 'Reason' },
+    rows: { status: 'Status', qual: 'Qualification', name: 'Name', id: 'Certificate No.', issued: 'Issued', expires: 'Valid until', lang: 'Exam language', revoked: 'Revoked on', why: 'Reason', cohort: 'Cohort' },
+    founding: 'Founding cohort: certified between 19 December 2026 and 31 March 2027',
     langs: { ko: 'Korean', en: 'English' }, until: '', copied: 'Copied', org: 'International AI Practice Qualification Board (IAPQB)',
     line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' — IAPQB (registered private qualification, Republic of Korea, No. 2026-008253) · Certificate No. ' + c.id + ' · issued ' + c.issued + ' · verify: ' + u; },
     share: function (c) { return 'I earned IAPQBCertifiedAppliedAI ' + c.grade_name + ', an AI practice qualification. Anyone can verify it here:'; }, snipAlt: 'verify',
@@ -73,7 +74,8 @@
     found: '확인되었습니다 — 본원이 발급한 자격증이며 지금 유효합니다.', expired: '본원이 발급한 자격증이지만 유효기간이 지났습니다.', revoked: '취소된 자격증입니다.',
     none: '확인되지 않았습니다. 자격증에 적힌 번호와 발급일을 그대로 넣었는지 확인해 주세요. 그래도 맞지 않으면 contact@iapqb.org로 문의해 주세요.',
     bad: '자격번호(예: CF2612-ABCDEF)와 발급일을 넣어 주세요.', rate: '요청이 많습니다. 1분 뒤 다시 해 주세요.', err: '지금 확인하지 못했습니다. 다시 해 주세요.',
-    rows: { status: '상태', qual: '자격', name: '성명', id: '자격번호', issued: '발급일', expires: '유효기간', lang: '시험 언어', revoked: '취소일', why: '취소 사유' },
+    rows: { status: '상태', qual: '자격', name: '성명', id: '자격번호', issued: '발급일', expires: '유효기간', lang: '시험 언어', revoked: '취소일', why: '취소 사유', cohort: '기수' },
+    founding: '창립 기수: 2026년 12월 19일부터 2027년 3월 31일 사이에 취득',
     langs: { ko: '한국어', en: '영어' }, until: '까지', copied: '복사했습니다', org: '국제AI실무자격검정원(IAPQB)',
     line: function (c, u) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' (등록민간자격 2026-008253, 국제AI실무자격검정원) · 자격번호 ' + c.id + ' · ' + c.issued + ' 발급 · 확인 ' + u; },
     share: function (c) { return 'IAPQBCertifiedAppliedAI ' + c.grade_name + ' 자격을 취득했습니다(AI 실무 자격). 진위는 여기서 확인할 수 있습니다:'; }, snipAlt: '자격 확인',
@@ -286,7 +288,7 @@
         } else {
           msg(vMsg, (c.test ? V.test + ' ' : '') + (c.status === 'valid' ? V.found : V.expired), c.status !== 'valid' || !!c.test);
           row('status', V.st[c.status] || c.status); row('qual', qual); row('name', c.name || '—'); row('id', c.id);
-          row('issued', c.issued); row('expires', c.expires + V.until); row('lang', V.langs[c.lang] || c.lang);
+          row('issued', c.issued); if (!c.test && c.issued >= '2026-12-19' && c.issued <= '2027-03-31') row('cohort', V.founding); row('expires', c.expires + V.until); row('lang', V.langs[c.lang] || c.lang);
           if (c.status === 'valid' && (c.grade === 'F' || c.grade === 'A')) rcOffer(c.id, c.issued);
         }
         vOut.hidden = false;
