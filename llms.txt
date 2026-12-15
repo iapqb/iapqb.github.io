@@ -26,8 +26,8 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 - [Registration](https://iapqb.org/en/apply.html)
 - [Examination notice No. 2026-1](https://iapqb.org/en/notice/2026-1.html): exam rules, AI tool use, misconduct, certificates
 - [Verify a certificate](https://iapqb.org/en/verify/)
-- [Can you use ChatGPT in a certification exam?](https://iapqb.org/en/guide/ai-allowed-exam.html): how an AI-allowed exam is marked
-- [How to prove your AI skills to an employer](https://iapqb.org/en/guide/prove-ai-skills.html): CV line, work sample, verified credential
+- [Can you use ChatGPT in a certification exam?](https://iapqb.org/en/guide/ai-allowed-exam.html): how an AI-allowed exam is marked ([Hindi](https://iapqb.org/hi/guide/ai-allowed-exam.html))
+- [How to prove your AI skills to an employer](https://iapqb.org/en/guide/prove-ai-skills.html): CV line, work sample, verified credential ([Hindi](https://iapqb.org/hi/guide/prove-ai-skills.html))
 - [Which AI certificate should you get in India?](https://iapqb.org/en/guide/ai-certificate-india.html) ([Hindi](https://iapqb.org/hi/guide/ai-certificate-india.html))
 - [What personal data we keep, and what we never collect](https://iapqb.org/en/trust.html)
 
