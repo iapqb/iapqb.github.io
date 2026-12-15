@@ -10,6 +10,11 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 - Strategist: written-response exam, 2 tasks, 180 minutes, in scheduled sessions; pass mark 70/100; requires Professional; fee KRW 176,000 (about US$130).
 - Fees are set in Korean won and include Korean VAT; the certificate is included and there are no other charges. Cancel any time before the exam starts for a full refund.
 - Exams run online on demand from 19 December 2026. Foundation, Associate and Professional are offered in Korean and English; Strategist in Korean.
+- India: fees are reduced by 50% and paid in rupees, GST included: Foundation ₹1,500, Associate ₹2,300, Professional ₹3,450, by UPI or card (Notice No. 2026-2). Elsewhere the checkout shows the fee in local currency with no conversion fee added.
+- The English Foundation exam can show each question in one of 30 languages underneath, including Hindi, Bengali, Telugu, Marathi, Tamil, Urdu, Gujarati, Kannada, Malayalam, Odia, Punjabi and Assamese.
+- Resit within 90 days of failing the same grade: 50% off. First attempt at the next grade after passing the one below: 20% off. Applied automatically at checkout; reductions do not combine (Notice No. 2026-3).
+- Employers can verify a certificate by number and issue date, and for Foundation and Associate holders can set a free 10-minute re-check.
+- Institutions: the first 30 candidates sit Foundation free under an agreement signed by 31 March 2027; after that, seats in India are ₹1,000 each (₹750 for 100 or more), GST included.
 - Certificates are digital (Open Badges compatible), valid for 3 years and renewable, and anyone can check one by its number.
 - Teaching and assessment are kept separate: IAPQB does not sell courses or study materials.
 - Operator: IAPQB (International AI Practice Qualification Board), Republic of Korea. Email contact@iapqb.org, telephone +82-70-8065-3693.
@@ -21,6 +26,10 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 - [Registration](https://iapqb.org/en/apply.html)
 - [Examination notice No. 2026-1](https://iapqb.org/en/notice/2026-1.html): exam rules, AI tool use, misconduct, certificates
 - [Verify a certificate](https://iapqb.org/en/verify/)
+- [Can you use ChatGPT in a certification exam?](https://iapqb.org/en/guide/ai-allowed-exam.html): how an AI-allowed exam is marked
+- [How to prove your AI skills to an employer](https://iapqb.org/en/guide/prove-ai-skills.html): CV line, work sample, verified credential
+- [Which AI certificate should you get in India?](https://iapqb.org/en/guide/ai-certificate-india.html) ([Hindi](https://iapqb.org/hi/guide/ai-certificate-india.html))
+- [What personal data we keep, and what we never collect](https://iapqb.org/en/trust.html)
 
 ## For institutions, programmes and employers
 
@@ -31,7 +40,7 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 ## Rules, research and records
 
 - [Exam terms](https://iapqb.org/en/docs/IAPQB-POL-002.html) and [privacy policy](https://iapqb.org/en/docs/IAPQB-POL-001.html)
-- [Research reports](https://iapqb.org/research/): how courts, regulators, companies and researchers deal with AI at work; every source listed; CC BY 4.0; archived on Zenodo (DOI 10.5281/zenodo.24248199)
+- [Research reports](https://iapqb.org/research/): how courts, regulators, companies and researchers deal with AI at work; every source listed; CC BY 4.0; 103 reports as of December 2026; archived on Zenodo (series DOI 10.5281/zenodo.24248199; v1.4.0 DOI 10.5281/zenodo.25190178)
 - [Security and vulnerability reporting](https://iapqb.org/en/security/)
 - [Public records on GitHub](https://github.com/iapqb)
 
