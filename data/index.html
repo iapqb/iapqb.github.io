@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://chk.iapqb.workers.dev https://cloudflareinsights.com; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>AI-related private qualifications in South Korea: 2024 examination records · IAPQB open data</title>
+<meta name="description" content="Open data: 2024 candidates and pass counts for 107 AI-related private qualifications in South Korea, from the official KRIVET release. 50 held an exam; 25,416 candidates. CSV and script.">
+<link rel="canonical" href="https://iapqb.org/data/">
+<meta property="og:title" content="AI-related private qualifications in South Korea: 2024 examination records · IAPQB open data">
+<meta property="og:description" content="Open data: 2024 candidates and pass counts for 107 AI-related private qualifications in South Korea, from the official KRIVET release. 50 held an exam; 25,416 candidates. CSV and script.">
+<meta property="og:url" content="https://iapqb.org/data/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://iapqb.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1c1512;--line:#e9e3dc;--line2:#d8ccc0;--accent:#c9530f;--accent2:#f37021;--bg:#fdfbf9;--steel:#5a4a3f;--muted:#8a7f74;}
+:where(a,button,summary,[tabindex]):focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:2px}
+*{box-sizing:border-box}
+body{margin:0;border-top:4px solid var(--accent2);background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 22px 80px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.brand{font-weight:700;text-decoration:none;color:var(--ink)}
+.lang a,.lang b{margin-left:10px}
+h1{font-size:30px;line-height:1.3;margin:28px 0 8px;letter-spacing:-.4px}
+.sub{color:var(--steel);font-size:15px;margin:0 0 4px}
+.updated{color:var(--muted);font-size:13px;margin:0 0 26px}
+h2{font-size:20px;margin:42px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+p{margin:12px 0}
+ul{padding-left:20px}li{margin:7px 0}
+.key{background:#fff;border:1px solid var(--accent2);border-left:4px solid var(--accent2);padding:14px 18px;margin:20px 0}
+.key p{margin:5px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:#faf5ee;border-bottom:2px solid var(--line2);font-weight:700;font-size:13.5px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num b{color:var(--accent2)}
+.tw{overflow-x:auto}
+.legal{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.8px;line-height:1.75}
+@media(max-width:640px){.wrap{padding:22px 16px 60px}h1{font-size:24px}h2{font-size:18px}table{font-size:12.5px}th,td{padding:7px 5px}td.num,th.num{white-space:normal}.top{flex-wrap:wrap}}
+.faq details{border-bottom:1px solid var(--line);padding:11px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;position:relative;padding-left:1.4em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";position:absolute;left:0;color:var(--accent2);font-weight:700}
+.faq details[open]>summary::before{content:"\2212"}
+.faq .a{margin:8px 0 2px 1.4em}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:2.2em;margin:12px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.1em;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent2);color:#fff;font-weight:700;font-size:.85em;display:flex;align-items:center;justify-content:center}
+.cta{display:inline-block;background:var(--accent2);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:6px;margin:6px 8px 6px 0}
+.cta.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent2)}
+.src{color:var(--muted);font-size:13px}
+h3{font-size:17px;margin:24px 0 4px}code{font-size:.92em;background:#f4eee8;padding:1px 4px;border-radius:3px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "AI-related private qualifications in South Korea: 2024 examination records", "alternateName": "IAPQB Open Data Release 01", "description": "Candidate and pass counts for AI-related private qualifications in South Korea in 2024, aggregated per qualification from the official KRIVET release (183,147 rows, 23,068 registration numbers). Of 107 qualifications matched on name, 50 held an examination with at least one candidate, 5 filed a nil return and 52 filed nothing. Across the 50 there were 25,416 candidates and 15,708 passers. The aggregation script is included so that every figure can be reproduced from the public source.", "url": "https://iapqb.org/data/", "sameAs": "https://github.com/iapqb/iapqb.github.io/tree/main/data", "identifier": "IAPQB Open Data Release 01", "keywords": ["AI certification", "AI qualification", "private qualification", "South Korea", "pass rate", "open data", "AI 자격증"], "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "International AI Practice Qualification Board", "alternateName": ["IAPQB", "국제AI실무자격검정원"], "url": "https://iapqb.org", "sameAs": ["https://www.wikidata.org/wiki/Q142312140", "https://github.com/iapqb"]}, "publisher": {"@type": "Organization", "name": "International AI Practice Qualification Board", "alternateName": ["IAPQB", "국제AI실무자격검정원"], "url": "https://iapqb.org", "sameAs": ["https://www.wikidata.org/wiki/Q142312140", "https://github.com/iapqb"]}, "datePublished": "2026-08-12", "dateModified": "2026-12-18", "temporalCoverage": "2024", "spatialCoverage": {"@type": "Place", "name": "South Korea"}, "inLanguage": ["en", "ko"], "measurementTechnique": "Name matching on registered qualification names, then per-registration-number sums of 2024 rows", "variableMeasured": ["candidates_2024", "passers_2024", "pass_rate_pct", "status"], "isBasedOn": {"@type": "Dataset", "name": "한국직업능력연구원_민간자격취득현황_20250908", "publisher": {"@type": "Organization", "name": "Korea Research Institute for Vocational Education and Training (KRIVET)"}, "url": "https://www.data.go.kr/"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://iapqb.org/data/ai_qualifications_2024.csv"}, {"@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": "https://iapqb.org/data/summary.txt"}]}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="/en/">IAPQB</a><nav class="lang" aria-label="Site"><a href="/en/practice/">Free AI quiz</a><a href="/research/">Research</a><a href="/guide/ai-cert-compare.html" hreflang="ko" lang="ko">한국어 해설</a></nav></div>
+<main>
+<h1>AI-related private qualifications in South Korea: 2024 examination records</h1>
+<p><b>IAPQB Open Data Release 01</b> · compiled 2026-08-12 · updated 2026-12-18 · Licence CC BY 4.0 · Download: <a href="ai_qualifications_2024.csv">CSV</a> · <a href="summary.txt">summary</a> · <a href="https://github.com/iapqb/iapqb.github.io/tree/main/data">GitHub</a></p>
+<p>This dataset reports how many people actually sat and passed examinations for AI-related private qualifications in South Korea in 2024, aggregated from the official government release at the level of individual qualifications.</p>
+<hr />
+<h2>Source</h2>
+<p>Korea Research Institute for Vocational Education and Training (KRIVET), <em>Private Qualification Acquisition Status</em> (한국직업능력연구원_민간자격취득현황_20250908), released 2025-09-08. Downloaded from the Korean public data portal (data.go.kr) on 2026-08-12. The file contains 183,147 rows covering 23,068 registration numbers.</p>
+<p>The raw file is not redistributed here. It is publicly downloadable without login from the portal. Only derived tables and the script that produces them are included, so that the numbers can be checked against the original.</p>
+<hr />
+<h2>Method</h2>
+<p>A qualification was counted as AI-related when its registered name matches any of: 인공지능, AI, A.I, 생성형, 챗지피티, 챗GPT, ChatGPT, 프롬프트, 머신러닝, 딥러닝 (case-insensitive). Matching is on the qualification name only. Duplicates were removed by registration number. This yields <strong>107 qualifications</strong>.</p>
+<p>Rows with 검정연도 = 2024 were summed per registration number. Where a qualification has multiple grades, grade-level rows were added together, so the pass rate reported here is recomputed at qualification level rather than copied from the grade-level 합격률 column.</p>
+<p><strong>Three states are kept separate, and this distinction matters.</strong> A qualification may have a 2024 row with candidates above zero (it held an examination), a 2024 row reporting zero (the body filed a nil return), or no 2024 row at all (nothing was filed). The portal itself warns that the presence or absence of data does not indicate whether a qualification is actually operating. Collapsing "reported zero" and "no record" into a single "zero candidates" figure produces a materially wrong picture, and an earlier draft of our own report made exactly that error before this dataset was built.</p>
+<hr />
+<h2>Headline figures</h2>
+<p>Of 107 AI-related qualifications, <strong>50 held an examination with at least one candidate</strong> in 2024, 5 filed a nil return, and 52 filed nothing.</p>
+<p>Across the 50 that examined, there were <strong>25,416 candidates</strong>. The three largest account for 78.0% of all candidates. <strong>34 of the 50 had fewer than 100 candidates.</strong></p>
+<hr />
+<h2>Files</h2>
+<p><a href="https://github.com/iapqb/iapqb.github.io/blob/main/data/aggregate.py"><code>aggregate.py</code></a> reproduces everything. Run <code>python3 aggregate.py &lt;source.csv&gt; 2024</code>.</p>
+<p><a href="ai_qualifications_2024.csv"><code>ai_qualifications_2024.csv</code></a> gives one row per qualification: registration number, name, issuing body, candidates, passers, pass rate, and which of the three states it falls into.</p>
+<p><a href="summary.txt"><code>summary.txt</code></a> gives the counts quoted above in machine-readable form.</p>
+<hr />
+<h2>Limits</h2>
+<p><strong>The keyword list is our operational definition of "AI-related", not an official one.</strong> A different list produces a different count. Qualifications whose names do not contain these words but whose content is AI-related are excluded; qualifications named for AI whose content is not are included.</p>
+<p><strong>The underlying figures are self-reported by issuing bodies.</strong> Non-filing and misfiling are both possible and cannot be distinguished from the file alone.</p>
+<p><strong>Pass rate is passers divided by candidates within a single calendar year.</strong> Candidates who sat in December and passed in January are not tracked across the boundary.</p>
+<p><strong>2025 is excluded.</strong> The file was released in September 2025 and the 2025 rows are largely empty, since results are typically filed in the following year.</p>
+<hr />
+<h2>Conflict of interest</h2>
+<p>IAPQB runs its own AI qualification, IAPQBCertifiedAppliedAI (registered on 5 November 2026, No. 2026-008253). It was registered after the period covered here, so it does not appear in this table. This dataset was compiled by an interested party and should be read as such. Every figure is reproducible from the public source with the script provided, which is the reason the script is included.</p>
+<hr />
+<h2>How to cite</h2>
+<blockquote>
+<p>International AI Practice Qualification Board (2026). <em>AI-related private qualifications in South Korea: 2024 examination records.</em> IAPQB Open Data Release 01.</p>
+</blockquote>
+<hr />
+<h2>Licence</h2>
+<p>Derived tables and the script may be reused and redistributed with attribution. The source file remains under the terms of the Korean public data portal. Corrections are accepted at contact@iapqb.org and will be published with the correction history.</p>
+<hr />
+<h2>Changes</h2>
+<p>2026-12-18: the conflict-of-interest note was updated after IAPQBCertifiedAppliedAI was registered. No figure changed.</p>
+<p>A Korean-language guide built on this table: <a href="/guide/ai-cert-compare.html" lang="ko">AI 자격증 추천·비교 (2026)</a>.</p>
+<div class="legal" id="legal">
+<b>IAPQBCertifiedAppliedAI is a private qualification registered under the Framework Act on Qualifications of the Republic of Korea (registration No. 2026-008253). It is not a national qualification or a government-accredited private qualification.</b><br>
+Qualification: IAPQBCertifiedAppliedAI (Foundation · Associate · Professional · Strategist) · Type: registered private qualification · Registration No. 2026-008253 · Total cost: the fee of the grade you sit, certificate included, no other charges · Fees and refunds: <a href="/en/exam/">registration page</a> and <a href="/en/notice/2026-1.html">Notice No. 2026-1</a>.<br>
+Trade name: 국제AI실무자격검정원 (International AI Practice Qualification Board) · Representative: Lee Seung-won · Business registration No. 743-22-02693 · Address: Cheongju-si, Chungcheongbuk-do, Republic of Korea · Phone +82-70-8065-3693 · Email contact@iapqb.org · Hosting: GitHub, Inc. (site), Cloudflare, Inc. (notification server)<br>
+Grievance officer: Lee Seung-won (Representative), contact@iapqb.org. We acknowledge every complaint within 48 hours and resolve it within one month.<br>
+Web analytics: Cloudflare Web Analytics, without cookies or individual tracking. English pages are translations; if a translation differs from the Korean original, the Korean original prevails. © 2026 IAPQB.
+</div>
+</main>
+</div>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d625bc684c48c39fdc482134c9a3e3"}'></script>
+</body></html>

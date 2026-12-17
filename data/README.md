@@ -59,7 +59,7 @@ Across the 50 that examined, there were **25,416 candidates**. The three largest
 
 ## Conflict of interest
 
-IAPQB is preparing to enter this market as an examining body. It has held no examination and has no candidates. This dataset was compiled by an interested party and should be read as such. Every figure is reproducible from the public source with the script provided, which is the reason the script is included.
+IAPQB runs its own AI qualification, IAPQBCertifiedAppliedAI (registered on 5 November 2026, No. 2026-008253). It was registered after the period covered here, so it does not appear in this table. This dataset was compiled by an interested party and should be read as such. Every figure is reproducible from the public source with the script provided, which is the reason the script is included.
 
 ---
 
@@ -72,3 +72,9 @@ IAPQB is preparing to enter this market as an examining body. It has held no exa
 ## Licence
 
 Derived tables and the script may be reused and redistributed with attribution. The source file remains under the terms of the Korean public data portal. Corrections are accepted at contact@iapqb.org and will be published with the correction history.
+
+---
+
+## Changes
+
+2026-12-18: the conflict-of-interest note was updated after IAPQBCertifiedAppliedAI was registered. No figure changed.
