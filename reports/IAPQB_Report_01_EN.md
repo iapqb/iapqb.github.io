@@ -1,6 +1,8 @@
 # Mandated but unmeasured: AI literacy obligations and the evidence available to satisfy them
 
-**IAPQB Report 01** · International AI Practice Qualification Board · 12 August 2026 · updated 15 November 2026
+**IAPQB Report 01** · International AI Practice Qualification Board · 12 August 2026 · updated 18 December 2026
+
+> **Update, 18 December 2026.** Regulation (EU) 2026/1744 (the Digital Omnibus on AI), in force since 27 July 2026, amended Article 4 of the AI Act. Providers and deployers must now take measures to support the AI literacy of their staff, with no set level, and the European Commission says no certificate is needed: an internal record of training is enough. National authorities have supervised and enforced the duty since 2 August 2026. The Background paragraph below describes Article 4 as it stood before the amendment. For the current text and what supervisors advise organisations to keep on file, see [IAPQB Report No. 34](https://iapqb.org/research/034-proving-ai-literacy.html).
 
 *This is a working report. It has not been peer reviewed. All underlying data and the aggregation script are published alongside it.*
 
