@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://iapqb.org/sitemap.xml
+Sitemap: https://iapqb.org/feed.xml
+
+#DaumWebMasterTool:721499d51712dd364769d469e15426696602a0d81f3270e47764b5e383caafe8:NL+/hHI9BCi+CkEzk7qTug==
