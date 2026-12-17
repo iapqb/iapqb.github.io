@@ -1,4 +1,7 @@
+# Content signals (contentsignals.org): search = search indexes and results;
+# ai-input = using pages to ground AI answers; ai-train = training AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://iapqb.org/sitemap.xml
