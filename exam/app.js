@@ -130,7 +130,7 @@
       ev.preventDefault();
       var m = $('regMsg'), btn = $('regBtn'); btn.disabled = true; msg(m, T.sending);
       var g = form.querySelector('input[name=grade]:checked'), l = form.querySelector('input[name=lang]:checked');
-      call('/api/reg', { name: $('name').value, birth: birth.value, phone: $('phone').value, email: $('email').value, grade: g ? g.value : '', lang: l ? l.value : (EN ? 'en' : 'ko'), k: q.get('k') || '', org: orgIn ? orgIn.value.trim().toLowerCase() : '',
+      call('/api/reg', { name: $('name').value, birth: birth.value, phone: $('phone').value, email: $('email').value, grade: g ? g.value : '', lang: l ? l.value : (EN ? 'en' : 'ko'), k: q.get('k') || '', org: orgIn ? orgIn.value.trim().toLowerCase() : '', src: (q.get('src') || '').slice(0, 24),
         consent: { terms: $('cTerms').checked, privacy: $('cPriv').checked, guardian: $('cGuard').checked, org: $('cOrg') ? $('cOrg').checked : false } })
         .then(function (j) { btn.disabled = false; if (j.ok) { form.reset(); guard.hidden = true; msg(m, T.sent); } else msg(m, errText(j), true); })
         .catch(function () { btn.disabled = false; msg(m, T.err.bad_request, true); });
