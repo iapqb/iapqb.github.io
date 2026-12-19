@@ -58,6 +58,6 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 ## 한국어
 
 - [홈](https://iapqb.org/): 등급·응시료·환불·자격 표시사항
-- [취업 준비생](https://iapqb.org/jobseekers.html) · [AI 활용 역량검사, 무엇을 보나](https://iapqb.org/guide/ai-skills-test-hiring.html) · [AI 자격증 비교](https://iapqb.org/guide/ai-cert-compare.html)
+- [취업 준비생](https://iapqb.org/jobseekers.html) · [AI 활용 역량검사, 무엇을 보나](https://iapqb.org/guide/ai-skills-test-hiring.html) · [바이브 워킹·안목자본과 취업 준비](https://iapqb.org/guide/vibe-working-ai-ganmok.html) · [AI 자격증 비교](https://iapqb.org/guide/ai-cert-compare.html)
 - [공고 제2026-1호](https://iapqb.org/notice/2026-1.html) · [AI 켜 놓고 푸는 무료 연습](https://iapqb.org/practice/)
 - 요약: AI를 써서 일하고 그 결과를 스스로 검증하는 능력을 재는 등록민간자격(등록번호 2026-008253, 공인자격 아님). 응시료 외 비용 없음, 응시 시작 전 전액 환불, 전화 070-8065-3693.
