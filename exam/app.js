@@ -95,6 +95,7 @@
       else V[k] = a != null ? a : b; });
     if (UIX.v.copy) V.copy = UIX.v.copy;
   }
+  function NAVER(u, t) { return 'https://share.naver.com/web/shareView?url=' + encodeURIComponent(u) + '&title=' + encodeURIComponent(t); }
   function verifyUrl(c) { return SITE + (EN ? '/en/verify/' : '/verify/') + '?id=' + encodeURIComponent(c.id) + '&d=' + encodeURIComponent(c.issued); }
   function liUrl(c, u) {  // 링크드인 Add to Profile(자격증): 회사 페이지가 없으므로 organizationName
     var p = [['startTask', 'CERTIFICATION_NAME'], ['name', 'IAPQBCertifiedAppliedAI ' + c.grade_name], ['organizationName', V.org],
@@ -177,6 +178,7 @@
     var shareCert = function (c, u) {
       var t = V.share(c), gt = 'IAPQBCertifiedAppliedAI ' + c.grade_name;
       if ($('shLi')) { $('shLi').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u); $('shX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u); $('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(t + ' ' + u); }
+      if ($('shNb')) $('shNb').href = NAVER(u, t);  // 12-21 D-525 한국어 화면만(요소가 있을 때)
       var nb = $('certNative'); if (nb && navigator.share) { nb.hidden = false; nb.onclick = function () { navigator.share({ title: gt, text: t, url: u }).catch(function () {}); }; }
       if ($('certQr') && window.qrcode) { try { var qr = qrcode(0, 'M'); qr.addData(u); qr.make(); $('certQr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); $('certQrSave').href = qr.createDataURL(6, 8); } catch (e) { $('certQr').textContent = ''; } }
       if ($('certSnip')) $('certSnip').textContent = '<a href="' + u.replace(/&/g, '&amp;') + '"><img src="' + SITE + '/ob/badge-' + c.grade + '.png" alt="' + gt + ' — ' + V.snipAlt + '" width="120" height="120"></a>';
@@ -273,7 +275,7 @@
     };
     var check = function () {
       var id = (vId.value || '').replace(/\s+/g, '').toUpperCase(), d = vDate.value || '';
-      vOut.hidden = true; vT.textContent = ''; var ob = $('rcBox'); if (ob) ob.parentNode.removeChild(ob);
+      vOut.hidden = true; vT.textContent = ''; if ($('vShare')) $('vShare').hidden = true; var ob = $('rcBox'); if (ob) ob.parentNode.removeChild(ob);
       if (!/^C[FAP]\d{4}-[A-Z2-9]{6}$/.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(d)) { msg(vMsg, V.bad, true); return; }
       vId.value = id;
       try { history.replaceState(null, '', location.pathname + '?id=' + encodeURIComponent(id) + '&d=' + encodeURIComponent(d)); } catch (e) { /* 주소만 못 바꿈 */ }
@@ -290,6 +292,7 @@
           row('status', V.st[c.status] || c.status); row('qual', qual); row('name', c.name || '—'); row('id', c.id);
           row('issued', c.issued); if (!c.test && c.issued >= '2026-12-19' && c.issued <= '2027-03-31') row('cohort', V.founding); row('expires', c.expires + V.until); row('lang', V.langs[c.lang] || c.lang);
           if (c.status === 'valid' && (c.grade === 'F' || c.grade === 'A')) rcOffer(c.id, c.issued);
+          if ($('vShare') && c.status === 'valid' && !c.test) { $('vNb').href = NAVER(verifyUrl(c), qual + ' 자격 확인'); $('vShare').hidden = false; }
         }
         vOut.hidden = false;
       }).catch(function () { msg(vMsg, V.err, true); });
