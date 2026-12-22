@@ -20,7 +20,7 @@
   <url><loc>https://iapqb.org/standards/IAPQB-STD-001_v0.9.md</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/guide/vibe-working-ai-ganmok.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/guide/ai-cert-compare.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://iapqb.org/docs/IAPQB-POL-001.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://iapqb.org/docs/IAPQB-POL-001.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/docs/IAPQB-POL-002.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/guide/iapqb-certified-applied-ai.html</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://iapqb.org/standards/IAPQB-STD-001_v1.1.md</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -32,10 +32,10 @@
   <url><loc>https://iapqb.org/reports/IAPQB_Report_01_EN.md</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/standards/IAPQB-STD-001_v1.0.md</loc><lastmod>2026-11-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://iapqb.org/docs/IAPQB-GOV002-amendment-v2.1.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://iapqb.org/apply.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://iapqb.org/apply.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://iapqb.org/en/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://iapqb.org/en/apply.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://iapqb.org/en/docs/IAPQB-POL-001.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://iapqb.org/en/apply.html</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://iapqb.org/en/docs/IAPQB-POL-001.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://iapqb.org/en/docs/IAPQB-POL-002.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://iapqb.org/am/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/ar/</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -150,8 +150,8 @@
   <url><loc>https://iapqb.org/docs/IAPQB-GOV-002.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/docs/IAPQB-GOV002-amendment-v2.2.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://iapqb.org/docs/IAPQB-STD002-amendment-v2.3.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://iapqb.org/notice/2026-1.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://iapqb.org/en/notice/2026-1.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://iapqb.org/notice/2026-1.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://iapqb.org/en/notice/2026-1.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/notice/2026-2.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/en/notice/2026-2.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/research/030-authorised-to-operate.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -236,8 +236,8 @@
   <url><loc>https://iapqb.org/research/102-clinicians-over-reliance-ai.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/103-developers-ai-tools-trial.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://iapqb.org/research/104-pulling-back-ai-pilots.html</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://iapqb.org/trust.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://iapqb.org/en/trust.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://iapqb.org/trust.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://iapqb.org/en/trust.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://iapqb.org/notice/2026-4.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/en/notice/2026-4.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://iapqb.org/notice/2026-3.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
