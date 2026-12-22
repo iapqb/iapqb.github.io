@@ -12,7 +12,7 @@
     st: { email: 'Waiting for email confirmation', elig: 'Waiting for the eligibility check (send your documents to contact@iapqb.org with your registration number)', ready: 'Ready to pay', paid: 'Paid — you can start the exam', started: 'Exam in progress', done: 'Finished', expired: 'Deadline passed', refunded: 'Refunded', void: 'Cancelled', cancel_req: 'Cancellation requested — refund in progress' },
     cBtnReady: 'Cancel registration', cBtnPaid: 'Cancel and get a full refund', cAskReady: 'Cancel this registration? This cannot be undone.',
     cAskPaid: 'Cancel this registration? We will refund the full fee to your payment method within 3 working days. This cannot be undone.', cYes: 'Cancel registration', cNo: 'Go back', cDone: 'Your cancellation has been received.',
-    pay: 'Pay', paying: 'Opening the payment page…', ext: 'Extend once by 90 days', checking: 'Checking your payment…', none: 'No registration is saved on this device. Open the link from your email, or enter your registration number and access code below.', forget: 'Remove from this device', deadline: 'Start by', krw: ' KRW',
+    pay: 'Pay', payIntl: 'Pay with a card or method from outside Korea', payFail: 'The payment was not completed. No money was taken. You can try again.', payStore: 'This browser does not allow the storage the Korean payment page needs. Please open this page in another browser.', paying: 'Opening the payment page…', ext: 'Extend once by 90 days', checking: 'Checking your payment…', none: 'No registration is saved on this device. Open the link from your email, or enter your registration number and access code below.', forget: 'Remove from this device', deadline: 'Start by', krw: ' KRW',
     part: { W: 'Written exam', R: 'Practical exam' }, qs: ' questions', tks: ' tasks', mins: ' min',
     pStart: 'Start the exam', pResume: 'Continue the exam', pLeft: function (m) { return 'About ' + m + ' min left'; },
     pOpenAt: 'You can start from 19 December 2026, 10:00 Korea time.', pNotReady: 'The practical exam screen is being prepared. It opens before exams begin on 19 December.',
@@ -29,7 +29,7 @@
     st: { email: '전자우편 확인 대기', elig: '응시자격 서류 확인 대기(접수 번호를 적어 contact@iapqb.org로 서류를 보내 주세요)', ready: '결제 대기', paid: '결제 완료 — 응시할 수 있습니다', started: '응시 중', done: '응시 끝', expired: '응시 기한 지남', refunded: '환불됨', void: '취소됨', cancel_req: '취소 요청 — 환불 처리 중' },
     cBtnReady: '접수 취소', cBtnPaid: '응시 취소(전액 환불)', cAskReady: '접수를 취소할까요? 취소하면 되돌릴 수 없습니다.',
     cAskPaid: '응시를 취소할까요? 낸 응시료 전액을 3영업일 안에 결제한 수단으로 돌려드립니다. 취소하면 되돌릴 수 없습니다.', cYes: '취소하기', cNo: '돌아가기', cDone: '취소 요청을 받았습니다.',
-    pay: '결제하기', paying: '결제 화면을 여는 중…', ext: '한 번 90일 연장', checking: '결제를 확인하는 중…', none: '이 기기에 저장된 접수가 없습니다. 메일의 링크를 열거나, 아래에 접수 번호와 접속 코드를 넣어 주세요.', forget: '이 기기에서 지우기', deadline: '응시 기한', krw: '원',
+    pay: '결제하기', payIntl: '해외 발급 카드로 결제', payFail: '결제가 끝나지 않았습니다. 돈은 나가지 않았으니 다시 시도해 주세요.', payStore: '이 브라우저에서는 국내 결제창에 필요한 저장 공간을 쓸 수 없습니다. 다른 브라우저로 이 화면을 열어 주세요.', paying: '결제 화면을 여는 중…', ext: '한 번 90일 연장', checking: '결제를 확인하는 중…', none: '이 기기에 저장된 접수가 없습니다. 메일의 링크를 열거나, 아래에 접수 번호와 접속 코드를 넣어 주세요.', forget: '이 기기에서 지우기', deadline: '응시 기한', krw: '원',
     part: { W: '필기', R: '실기' }, qs: '문항', tks: '과제', mins: '분',
     pStart: '시험 시작', pResume: '이어서 풀기', pLeft: function (m) { return '남은 시간 약 ' + m + '분'; },
     pOpenAt: '2026년 12월 19일 10:00(한국 시각)부터 시작할 수 있습니다.', pNotReady: '실기 시험 화면은 준비 중입니다. 12월 19일 응시 개시 전에 엽니다.',
@@ -200,6 +200,8 @@
       $('myPrice').textContent = r.org ? T.orgPrice : r.price.toLocaleString('ko-KR') + T.krw + (r.red && T.red && T.red[r.red] ? ' · ' + T.red[r.red] : '');
       $('myDeadline').textContent = r.deadline_kst ? r.deadline_kst + (r.extended ? (EN ? ' (extended)' : ' (연장함)') : '') : '—';
       $('payBox').hidden = !r.can_pay; $('payBtn').disabled = !agree.checked;
+      var kb = $('payKrBtn'), kr = !!(r.can_pay && r.kr);  // 국내 결제(엑심베이, 12-22) — 서버에 키가 들어 있을 때만
+      if (kb) { kb.disabled = !agree.checked; $('payKrRow').hidden = !kr; $('payIntlNote').hidden = !kr; $('payBtn').textContent = kr ? T.payIntl : T.pay; if (!EN) $('payBtn').classList.toggle('ghost', kr); }
       $('prepNote').hidden = !r.not_ready; $('prepNote').textContent = r.not_ready ? T.err.not_ready : '';
       $('extBtn').hidden = !r.can_extend; $('startNote').hidden = !(r.status === 'paid' || r.status === 'started');
       renderParts(r);
@@ -208,12 +210,14 @@
       $('cancelBtn').textContent = r.status === 'paid' ? (r.org ? T.cBtnOrg : T.cBtnPaid) : T.cBtnReady; $('cancelText').textContent = r.status === 'paid' ? (r.org ? T.cAskOrg : T.cAskPaid) : T.cAskReady;
       box.hidden = false;
     };
-    agree.addEventListener('change', function () { $('payBtn').disabled = !agree.checked; });
+    agree.addEventListener('change', function () { $('payBtn').disabled = !agree.checked; if ($('payKrBtn')) $('payKrBtn').disabled = !agree.checked; });
     var refresh = function (tries) {
       if (!sess) { msg(m, T.none, true); showLook(true); return; }
       call('/api/me', {}, sess).then(function (j) {
         if (!j.ok) { msg(m, errText(j), true); if (j.error === 'auth') { store('iapqb_exam', null); showLook(true); } return; }
         render(j.reg); showLook(false);
+        if (q.get('paid') === 'fail' && j.reg.status === 'ready' && tries === 10) msg(m, T.payFail, true);
+        if (q.get('via') === 'kr' && q.get('paid') === '1' && j.reg.status === 'ready' && (tries === 8 || tries === 5 || tries === 2)) call('/api/pay_kr/check', {}, sess);  // 알림이 늦으면 서버가 엑심베이에 직접 조회
         if (q.get('paid') === '1' && j.reg.status === 'ready' && tries > 0) { msg(m, T.checking); setTimeout(function () { refresh(tries - 1); }, 3000); } else if (m.textContent === T.checking) m.hidden = true;
       });
     };
@@ -222,6 +226,16 @@
       var b = this; if (!agree.checked) { msg(m, T.err.agree, true); return; }
       b.disabled = true; msg(m, T.paying);
       call('/api/checkout', { agree: true }, sess).then(function (j) { b.disabled = false; if (j.ok && /^https:\/\//.test(j.checkout_url)) location.href = j.checkout_url; else msg(m, errText(j), true); });
+    });
+    if ($('payKrBtn')) $('payKrBtn').addEventListener('click', function () {
+      var b = this; if (!agree.checked) { msg(m, T.err.agree, true); return; }
+      b.disabled = true; msg(m, T.paying);
+      call('/api/pay_kr', { agree: true, mobile: /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) }, sess).then(function (j) {
+        b.disabled = !agree.checked;
+        if (!j.ok || !j.cfg || !/^https:\/\/api(-test)?\.eximbay\.com\/v3\/javascriptSDK\.js$/.test(j.sdk || '')) { msg(m, errText(j), true); return; }
+        try { sessionStorage.setItem('iapqb_pay', JSON.stringify({ sdk: j.sdk, cfg: j.cfg, ts: Date.now() })); } catch (e) { msg(m, T.payStore, true); return; }
+        location.href = '/exam/pay.html';
+      });
     });
     $('extBtn').addEventListener('click', function () {
       call('/api/extend', {}, sess).then(function (j) { if (j.ok) render(j.reg); else msg(m, errText(j), true); });

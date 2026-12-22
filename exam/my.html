@@ -58,7 +58,7 @@ h2.sec{font-size:17px;margin:26px 0 8px;padding-top:8px;border-top:2px solid var
 <h1>내 응시</h1>
 <p id="myMsg" class="msg" hidden role="status"></p>
 <div id="myBox" hidden><table><tr><th>접수 번호</th><td class="v" id="myId"></td></tr><tr><th>등급</th><td class="v" id="myGrade"></td></tr><tr><th>상태</th><td class="v" id="myStatus"></td></tr><tr><th>응시료</th><td class="v" id="myPrice"></td></tr><tr><th>응시 기한</th><td class="v" id="myDeadline"></td></tr></table>
-<div id="payBox" hidden><label class="opt"><input type="checkbox" id="payAgree"> <span>결제 전에 확인했습니다 — 응시 기한은 결제일부터 90일이고, 기한 전에 요청하면 1회 90일 연장합니다. 기한이 지나도록 시작하지 않으면 응시 등록이 없어지고 환불하지 않습니다(기한 7일 전·1일 전 알림). 시험을 시작하기 전(첫 문항이 화면에 뜨기 전)에는 기한 안에서 언제든 취소하고 전액 돌려받을 수 있고, 시작한 뒤에는 중간에 그만두어도 환불하지 않습니다(<a href="../notice/2026-1.html">시행 공고 제2026-1호</a> 4.·6.). 등급별 표본 문항은 <a href="../apply.html#sample">응시 신청 안내</a>에 있습니다.</span></label><p><button id="payBtn" disabled>결제하기</button></p></div>
+<div id="payBox" hidden><label class="opt"><input type="checkbox" id="payAgree"> <span>결제 전에 확인했습니다 — 응시 기한은 결제일부터 90일이고, 기한 전에 요청하면 1회 90일 연장합니다. 기한이 지나도록 시작하지 않으면 응시 등록이 없어지고 환불하지 않습니다(기한 7일 전·1일 전 알림). 시험을 시작하기 전(첫 문항이 화면에 뜨기 전)에는 기한 안에서 언제든 취소하고 전액 돌려받을 수 있고, 시작한 뒤에는 중간에 그만두어도 환불하지 않습니다(<a href="../notice/2026-1.html">시행 공고 제2026-1호</a> 4.·6.). 등급별 표본 문항은 <a href="../apply.html#sample">응시 신청 안내</a>에 있습니다.</span></label><div id="payKrRow" hidden><p><button id="payKrBtn" disabled>국내 카드·간편결제로 결제</button></p><p class="muted">국내에서 발급한 신용·체크카드, 카카오페이, 네이버페이, 토스, 페이코로 냅니다. 결제는 (주)엑심베이가 처리하고, 엑심베이에는 접수 번호와 본원 전자우편 주소만 전달합니다.</p></div><p><button id="payBtn" disabled>결제하기</button></p><p id="payIntlNote" class="muted" hidden>해외에서 발급한 카드나 해외 결제 수단으로 냅니다. 결제는 판매 대행사 Dodo Payments가 처리합니다.</p></div>
 <p id="prepNote" class="msg" hidden></p>
 <p><button id="extBtn" class="ghost" hidden>한 번 90일 연장</button></p>
 <div id="parts" hidden></div>
@@ -72,6 +72,6 @@ h2.sec{font-size:17px;margin:26px 0 8px;padding-top:8px;border-top:2px solid var
 </div>
 <script src="../js/qrcode.js?v=18ae399f81" defer></script>
 <script src="../js/biz.js?v=c71e60f47e" defer></script>
-<script src="app.js?v=d7574a87ff" defer></script>
+<script src="app.js?v=71cb10a18f" defer></script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "26d625bc684c48c39fdc482134c9a3e3"}'></script>
 </body></html>
