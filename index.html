@@ -152,6 +152,7 @@
   /* hero */
   .hero{background:linear-gradient(180deg,#fffcf9 0%,#fdf6ef 100%);border-bottom:1px solid var(--line-2);padding:96px 0 88px}
   .hero .grid{display:grid;grid-template-columns:1.45fr .95fr;gap:68px;align-items:center}
+  @media(max-width:640px){.hero{padding:34px 0 44px}.hero .btns{margin-top:22px}.hero .quick{margin-top:26px;gap:18px 26px}}
   @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero .sealcol{display:grid;margin-top:30px}.chk{max-width:420px}}
   .chip{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--orange);color:var(--orange-2);
     background:#fff;border-radius:2px;padding:7px 14px;font-size:12.5px;font-weight:700;letter-spacing:.05em}
@@ -163,6 +164,7 @@
   .btn.ghost{border-color:var(--line-2);color:var(--dark);background:#fff}
   .btn.ghost:hover{border-color:var(--dark);background:var(--paper-2)}
   .btn.primary{background:var(--dark);color:#fff}.btn.primary:hover{background:var(--dark-2)}
+  .btn.go{background:var(--orange-2);color:#fff}.btn.go:hover{background:var(--dark)}
   .btn.accent{background:#fff;border-color:var(--orange);color:var(--orange-2)}.btn.accent:hover{background:var(--orange-pale)}
   .hero .quick{display:flex;gap:34px;margin-top:42px;flex-wrap:wrap;border-top:1px solid var(--line-2);padding-top:22px}
   .hero .quick div{font-size:13px;color:var(--muted)}
@@ -449,19 +451,18 @@
   <div class="hero">
     <div class="wrap grid">
       <div>
-        <span class="chip">AI를 켜고 보는 자격시험 · 2026년 12월 19일 응시 시작</span>
-        <h1>AI를 쓸 줄 아는 것과<br>업무에 책임지고 쓰는 것은 다릅니다.</h1>
-<p class="hook">회사에서는 AI 쓰잖아요. 이 시험도 그렇게 봅니다.</p>
-        <p class="sub">평가 기준과 채점 루브릭을 먼저 공개하고, 공개된 기준 밖으로는 평가하지 않는다는 원칙 위에 표준을 씁니다. <b>이 기준으로 검정하는 IAPQBCertifiedAppliedAI는 「자격기본법」에 따라 등록한 민간자격(등록번호 2026-008253)입니다. 상시 검정 시행 공고(제2026-1호)를 냈습니다. 2026년 12월 19일부터 응시할 수 있고, 모든 등급에서 생성형 AI를 켜고 시험을 봅니다(IAPQB-GOV-002 제17조).</b></p>
+        <span class="chip">AI를 켜고 보는 자격시험 · 상시 접수 중</span>
+        <h1>회사에서는 AI 쓰잖아요.<br>이 시험도 그렇게 봅니다.</h1>
+        <p class="sub">ChatGPT 같은 AI를 켜 놓고 온라인으로 보는 시험입니다. AI가 낸 답에서 틀린 곳을 찾아 고칠 수 있는지를 봅니다. 시험일이 따로 없어서, 결제하고 바로 시작하거나 90일 안에 원하는 날 보면 됩니다.</p>
         <div class="btns">
-          <a class="btn primary" href="#framework">프레임워크 v0.9 보기</a>
-          <a class="btn accent" href="/exam/?src=home-hero">공식 시험 접수하기 →</a>
-          <a class="btn ghost" href="practice/">AI 켜 놓고 푸는 모의 검정 · 10문항</a>
+          <a class="btn go" href="/exam/?src=home-hero">공식 시험 접수하기 →</a>
+          <a class="btn ghost" href="practice/">무료 모의 검정 10문항</a>
         </div>
         <div class="quick">
-          <div><b>공개 기준</b>검정기준·루브릭 선공개</div>
-          <div><b>실기 중심</b>산출물로 평가</div>
-          <div><b>산업 트랙</b>공통 코어 + 산업별 모듈</div>
+          <div><b>30문항 50분</b>Foundation 기준</div>
+          <div><b>44,000원</b>자격증 포함, 시작 전 전액 환불</div>
+          <div><b>점수 바로 확인</b>끝나면 화면에 표시</div>
+          <div><b>번호로 진위 확인</b>채용 담당자도 로그인 없이</div>
         </div>
 <div class="quick auth"><a href="research/"><b>100편+</b>연구 보고서</a><div><b>30개 언어</b>Foundation 번역 보조</div><a href="languages.html"><b>60개 언어</b>사이트</a><div><b>150개국+</b>온라인 응시</div></div>
       </div>
@@ -489,10 +490,10 @@
   <!-- PILLARS -->
   <div class="pillars">
     <div class="wrap">
-      <div class="p"><b><em>I.</em>공개 기준</b><span>검정기준·루브릭·수수료를 문서번호로 공개하고 그 기준으로만 평가</span></div>
-      <div class="p"><b><em>II.</em>실기 검정</b><span>AI가 만든 산출물을 주고 틀린 곳을 찾아 고치는지 본다. 답은 선택·순서·오류 지적·수치 입력으로 받아 자동 채점한다</span></div>
-      <div class="p"><b><em>III.</em>자격 표시</b><span>민간자격이라는 사실을 모든 지면에 적는다. 효력을 부풀리는 표현을 쓰지 않는다</span></div>
-      <div class="p"><b><em>IV.</em>공정 운영</b><span>ISO/IEC 17024(자격인증기관 요구사항) 원칙을 참조해 이의신청·공정성 절차 설계(ISO 인증을 받은 기관은 아님)</span></div>
+      <div class="p"><b><em>I.</em>공개 기준</b><span>채점 기준표와 표본 문항을 응시 전에 공개하고, 공개한 기준으로만 채점합니다</span></div>
+      <div class="p"><b><em>II.</em>실기 검정</b><span>AI가 만든 결과물에서 틀린 곳을 찾아 고칩니다. Professional까지는 자동으로 채점해 채점자에 따라 점수가 달라지지 않습니다</span></div>
+      <div class="p"><b><em>III.</em>진위 확인</b><span>자격번호와 발급일을 넣으면 유효한 자격인지 바로 나옵니다. 로그인은 필요 없습니다</span></div>
+      <div class="p"><b><em>IV.</em>이의신청</b><span>결과 발표일부터 14일 안에 수수료 없이 신청합니다. 재채점으로 점수가 낮아지더라도 처음 점수를 적용합니다</span></div>
     </div>
   </div>
 
@@ -743,7 +744,7 @@
       <div class="notice-list">
         <div class="n"><span class="date">2026-12-19</span><span class="cat">접수</span><span><b>1회차 접수를 시작했습니다 — Foundation·Associate·Professional 상시 응시</b>. 결제일부터 90일 안에 원하는 날 온라인으로 응시하고, 모든 등급에서 생성형 AI·검색·번역 도구를 쓸 수 있습니다. 신분증 확인과 카메라는 없습니다. <a href="exam/?src=news" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">접수하기</a> · <a href="notice/2026-1.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">시행 공고</a></span></div>
         <div class="n"><span class="date">2026-12-18</span><span class="cat">자료</span><span><b>AI 관련 민간자격 107개, 2024년에 실제로 시험을 연 곳은 50개</b>. 시험을 연 50개 중 34개는 응시자 100명 미만, 20개는 합격률 100%였습니다. 한국직업능력연구원 공개 자료를 자격별로 다시 집계했습니다. <a href="press/2026-12-18-ai-qualifications-2024.html">보도자료</a> · <a href="data/">집계표</a></span></div>
-        <div class="n"><span class="date">2026-12-04</span><span class="cat">공고</span><span><b>모든 등급에서 AI를 켜고 시험을 봅니다 — 「자격의 관리·운영에 관한 규정」(IAPQB-GOV-002) v2.2 확정·시행</b>. 생성형 AI·검색·번역·계산 도구는 모든 등급의 필기·실기·서술형에서 쓸 수 있고, 다른 사람의 도움(답을 묻거나 대신 보게 하는 것)만 안 됩니다(제17조). 2026-11-18부터 12-02까지 의견을 받은 개정안을 그대로 확정했습니다(접수된 의견 없음). 시험시간의 범위 등 등록사항 변경분(제15조 제2항~제5항)은 변경등록증을 받은 날부터 시행합니다. <a href="docs/IAPQB-GOV002-amendment-v2.2.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">확정 공고·신구 대비표</a></span></div>
+        <div class="n"><span class="date">2026-12-04</span><span class="cat">공고</span><span><b>모든 등급에서 AI를 켜고 시험을 봅니다 — 「자격의 관리·운영에 관한 규정」(IAPQB-GOV-002) v2.2 확정·시행</b>. 생성형 AI·검색·번역·계산 도구는 모든 등급의 필기·실기·서술형에서 쓸 수 있고, 다른 사람의 도움(답을 묻거나 대신 보게 하는 것)만 안 됩니다(제17조). 2026-11-18부터 12-02까지 의견을 받은 개정안을 그대로 확정했습니다. 시험시간의 범위 등 등록사항 변경분(제15조 제2항~제5항)은 변경등록증을 받은 날부터 시행합니다. <a href="docs/IAPQB-GOV002-amendment-v2.2.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">확정 공고·신구 대비표</a></span></div>
         <div class="n"><span class="date">2026-12-04</span><span class="cat">공고</span><span><b>「검정기준 및 채점 기준표」(IAPQB-STD-002) v2.3 확정 · 2026-12-18 시행</b>. 모든 등급의 시험에서 AI 도구 사용을 허용하고, 회차별·등급별 응시자 수와 합격자 수를 기록·보존해 법령에 따른 보고에 씁니다. <a href="docs/IAPQB-STD002-amendment-v2.3.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">확정 공고</a></span></div>
         <div class="n"><span class="date">2026-12-04</span><span class="cat">공고</span><span><b>응시 약관(IAPQB-POL-002) v1.9 변경 공고 · 2027-01-03 시행</b>. Professional은 응시 기록을 확인하는 6시간이 지난 뒤 점수와 결과를 함께 표시합니다. 시행일 전에 접수한 응시자에게는 종전 약관에 따라 점수를 바로 표시합니다. <a href="docs/IAPQB-POL-002.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">변경 전후 조문</a></span></div>
         <div class="n"><span class="date">2026-11-19</span><span class="cat">공고</span><span><b>IAPQBCertifiedAppliedAI 상시 검정 시행 공고(제2026-1호)</b>. Foundation·Associate·Professional은 2026년 12월 19일(토)부터 상시로 응시할 수 있습니다. 접수는 12월 18일(금) 10:00에 1회차 알림 신청자에게, 12월 19일(토) 10:00에 누구에게나 엽니다. <a href="notice/2026-1.html" style="color:var(--orange-2);border-bottom:1px solid var(--orange)">공고 보기</a></span></div>
