@@ -2,15 +2,16 @@
 
 **What happened when one employer let go trainees who failed its tests, and another cut staff it said it could not place**
 
-IAPQB Report No. 106 · Case file · Published 25 December 2026
+IAPQB Report No. 106 · Case file · Published 25 December 2026 · Updated 26 December 2026
 International AI Practice Qualification Board (IAPQB)
 
 ## In one minute
 
-- Infosys made campus offers in 2022 and brought many of those graduates in as trainees in 2024. In February 2025 it let go several hundred trainees at its Mysuru campus who had not passed its internal assessment in three attempts, and more groups left in March and April. Business Today put the total at almost 800 by 29 April 2025 [1, 2, 5, 14, 15].
-- Business Standard reported that the pass mark for the 2024 batch had gone up from 50% to 65% per section. Karnataka's labour department was reported to have found no breach of labour law, on the ground that the trainees, who were paid a stipend, had no employer-employee relationship with the company [2, 4].
+- Infosys made campus offers in 2022 and brought many of those graduates in as trainees in 2024. In February 2025 it let go several hundred trainees at its Mysuru campus who had not passed an internal test in three attempts. More left in March and April, and Business Today put the total at almost 800 by 29 April 2025 [1, 2, 5, 14, 15].
+- Business Standard reported that the pass mark for the 2024 batch had gone up from 50% to 65% per section. Karnataka's labour department reportedly found no breach of labour law: the trainees were paid a stipend and, in its view, had no employer-employee relationship with the company [2, 4].
 - In July 2025 TCS said it would cut about 2% of its workforce, about 12,200 people, mostly in middle and senior roles. Its chief executive said the cuts were "driven by where there is a skill mismatch" and were not caused by productivity gains from AI [6, 7].
-- If an internal test or a placement rule can end someone's job, write the rules down before the person joins and publish pass rates by attempt for each batch [2, 5].
+- For employers: if an internal test or a placement rule can end someone's job, write the rules down before the person joins and publish pass rates by attempt for each batch [2, 5].
+- For trainees: before you join, ask in writing for the pass mark, the number of attempts, and whether you will be an employee, a trainee or an apprentice [2, 4].
 
 ## 1. A familiar situation
 
@@ -32,11 +33,20 @@ Legal status decides which rules apply. According to a news report, Karnataka's 
 
 Infosys issued offer letters in 2022. Many of those graduates joined as trainees in 2024, after legal intervention by the IT employees' group NITES [1]. One trainee who joined on 21 October 2024 said they had waited nearly two years [5].
 
-On 7 February 2025, nearly 400 trainees at the Mysuru campus were let go after failing the internal assessment; other reports gave about 350 or more than 300 [1, 2, 3, 14]. Infosys said that all freshers get three attempts to pass and that those who fail "cannot continue with the organisation, as outlined in their contracts", and that the process had been in place for more than two decades [2]. Business Standard reported that the pass mark for the 2024 batch had risen from 50% to 65% per section, and that of 930 trainees who joined on 7 October, 160 passed at the first attempt, about 140 at the second, and more than 630 had failed by 1 January 2025 [2].
+Trainees let go in 2025, as the press reported it:
+
+- 7 February: nearly 400; other reports say about 350 or more than 300 [1, 2, 3, 14]
+- March: 30 to 45 [14]
+- 18 April: 240 according to Business Today, 370 according to The News Minute [5, 14]
+- 29 April: 195, which Business Today said brought the total since February to almost 800 [15]
+
+These figures add up to about 770 to 880 if 240 trainees left on 18 April, and to about 900 to 1,010 if 370 did. The reported total of almost 800 fits the figure of 240 (our own sum).
+
+The first group, at the Mysuru campus, had failed the internal assessment [1, 2]. Infosys said that all freshers get three attempts to pass and that those who fail "cannot continue with the organisation, as outlined in their contracts", and that the process had been in place for more than two decades [2]. Business Standard reported that the pass mark for the 2024 batch had risen from 50% to 65% per section, and that of 930 trainees who joined on 7 October, 160 passed at the first attempt, about 140 at the second, and more than 630 had failed by 1 January 2025 [2].
 
 Infosys offered the trainees one month's salary, about Rs 25,000. Infosys said they had signed separation agreements voluntarily; NITES said there had been no prior notice or severance package [1]. NITES wrote to the Union Labour Minister on 8 February, and on 13 February the ministry asked the Karnataka Labour Department to take "urgent necessary actions to resolve the dispute" [1]. On 24 February Infosys postponed the third attempt of an assessment due that day and told trainees it would "soon convey the revised dates" [3]. At the end of February the state labour department was reported as saying it had found no violation of labour laws, because the trainees, paid a stipend in an apprenticeship programme and without appointment letters, had no employer-employee relationship with the company [4].
 
-A group of 30 to 45 trainees followed in March [14]. On 18 April 2025 Infosys let go another group: 240 trainees according to Business Today, which cited Moneycontrol, and 370 according to The News Minute [5, 14]. Its email said they had not met the qualifying criteria despite additional preparation time, doubt-clearing sessions, several mock assessments and three attempts. It offered one month's salary, outplacement support, a 24-week IT fundamentals programme and external training for business process management roles, with transport and accommodation until departure [5]. NITES then complained to the Ministry of Skill Development and Entrepreneurship and asked for reinstatement and penalties under the Apprentices Act, 1961 [5]. Infosys's chief executive described the process as rigorous and unchanged for more than two decades [5]. On 29 April, Business Today, again citing Moneycontrol, reported that 195 more trainees had been let go and put the total since February at almost 800 [15].
+In its email to the group let go on 18 April, Infosys said they had not met the qualifying criteria despite additional preparation time, doubt-clearing sessions, several mock assessments and three attempts. It offered one month's salary, outplacement support, a 24-week IT fundamentals programme and external training for business process management roles, with transport and accommodation until departure [5]. NITES then complained to the Ministry of Skill Development and Entrepreneurship and asked for reinstatement and penalties under the Apprentices Act, 1961 [5]. Infosys's chief executive described the process as rigorous and unchanged for more than two decades [5].
 
 ### 3.2 TCS, 2025 to 2026: cuts linked to skills, and a deployment rule
 
@@ -64,11 +74,20 @@ Honouring delayed offers. After the ministry meeting, TCS said it would onboard 
 
 ## 5. What to take from this
 
+### If you run the assessment
+
 - Write the assessment rules down before the person joins: what is tested, the pass mark, the number of attempts, the time between attempts and what happens after the last one. If the pass mark changes, apply the change to the next batch [2].
 - Publish pass rates by attempt for each batch. In the Infosys case the pass figures in public came from press reporting [2].
 - Put the alternative in the same letter as the decision. Infosys's April letters listed outplacement and other training; reports on the February exits mention one month's salary [1, 5].
 - When "skill mismatch" is the reason for an exit, record for each person the skill that was needed, the training offered and the date of the decision. Labour authorities looked into both companies' decisions in 2025 [1, 11].
 - Check the legal status of trainees and apprentices before relying on it. In Karnataka that status decided which law applied [4, 5].
+
+### If you hold an offer letter
+
+- Ask for the pass mark and the number of attempts for your own batch, in writing. The pass mark reported for the 2024 batch was higher than before [2].
+- See what the letter calls you: employee, trainee or apprentice. In Karnataka that decided which law applied [4, 5].
+- Ask what you would receive if you do not pass. Reports on the February exits mention one month's salary; the April letters also listed outplacement and further training [1, 5].
+- If you are handed a separation agreement, ask for time to read it before you sign. In February Infosys said the trainees had signed voluntarily, and NITES said they had been given no prior notice [1].
 
 ## 6. Limits of this report
 
