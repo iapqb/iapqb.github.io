@@ -155,6 +155,10 @@ def site(only=None):
                     refs.setdefault(w, set()).add(u)
                     if f: frag.setdefault((w, f), set()).add(u)
                     if w not in pages and w not in got: nxt.add(w)
+                if u.endswith('.md'):
+                    for v in re.findall(r'https?://[^\s<>"\')\]|]+', t):
+                        v = urldefrag(v.rstrip('.,;:*`'))[0]
+                        if not is_ours(v): outs.setdefault(v, set()).add(u)
             elif 'pdf' in ct:
                 for v in pdf_links(b):
                     if not v.startswith('http'): continue
@@ -184,7 +188,7 @@ def site(only=None):
         elif unquote(f) not in parse(w, dom)[1]: R.B('이름표 #%s가 도착한 쪽에 없음' % f, w + '#' + f, src)
     if not only:
         for u in sorted(smset):
-            if u != BASE and not (refs.get(u, set()) - {u, BASE + 'sitemap.xml', BASE + 'feed.xml', BASE + 'llms.txt'}): R.W('들어갈 길이 없는 쪽', u, '사이트맵에만 있음')
+            if u != BASE and not u.endswith('.md') and not (refs.get(u, set()) - {u, BASE + 'sitemap.xml', BASE + 'feed.xml', BASE + 'llms.txt'}): R.W('들어갈 길이 없는 쪽', u, '사이트맵에만 있음')
     print('   본 주소 %d · 쪽 %d · 바깥 링크 %d · %.0f초' % (len(pages), len(P), len(outs), time.time() - t0))
     save('last_out_links.json', {u: sorted(w) for u, w in outs.items()}) if not only else None
     return R.show('사이트 안 링크')

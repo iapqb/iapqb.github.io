@@ -90,7 +90,7 @@ The Hong Kong case is a different kind of fraud, included because police said th
 
 [14] Supreme Court of India (1 December 2025). In Re: Victims of Digital Arrest Related to Forged Documents, Suo Moto Writ Petition (Criminal) No. 3/2025 [record of proceedings and order]. https://api.sci.gov.in/supremecourt/2025/59769/59769_2025_1_28_66412_Order_01-Dec-2025.pdf
 
-[15] UCO Bank (8 December 2023). Security Advisory: Beware of Digital Arrest Frauds. Security Advisory 116, on the bank's website. https://ucobank.com/documents/d/guest/security-advisory-beware-of-digital-arrest-frauds
+[15] UCO Bank (8 December 2023). Security Advisory: Beware of Digital Arrest Frauds. Security Advisory 116, on the bank's website. https://www.uco.bank.in/documents/d/guest/security-advisory-beware-of-digital-arrest-frauds
 ## How to cite
 
 IAPQB (2026). Fake officials on a video call: India's "digital arrest" scams, and how employees and finance staff can check an official contact before money moves. IAPQB Report No. 82. International AI Practice Qualification Board. https://iapqb.org/research/082-digital-arrest-scams.html

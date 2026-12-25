@@ -80,7 +80,7 @@ The asylum examples come from translators and critics in news reports; none name
 
 [6] Biron, C. L. (updated 18 September 2023). AI's 'insane' translation mistakes endanger US asylum cases. Context, Thomson Reuters Foundation. https://www.context.news/ai/ais-insane-translation-mistakes-endanger-us-asylum-cases
 
-[7] US Government Accountability Office (15 July 2026). IMMIGRATION COURTS: Stakeholder Perspectives on the Use of Remote Hearings. GAO-26-108110. https://files.gao.gov/reports/GAO-26-108110/index.html
+[7] US Government Accountability Office (15 July 2026). IMMIGRATION COURTS: Stakeholder Perspectives on the Use of Remote Hearings. GAO-26-108110. https://www.gao.gov/products/gao-26-108110
 
 [8] Executive Office for Immigration Review, US Department of Justice. § 1003.33 Translation of documents. 8 CFR part 1003, Electronic Code of Federal Regulations. https://www.ecfr.gov/current/title-8/chapter-V/subchapter-A/part-1003/subpart-C/section-1003.33 (accessed 2026-11-22)
 

@@ -92,7 +92,7 @@ The newest national totals found for this report are from December 2024 [2]. No 
 
 [9] Ministry of Law and Justice, Department of Justice (8 August 2025). AI IN LEGAL SYSTEM [Lok Sabha Unstarred Question No. 3282, answer]. Lok Sabha. https://eparlib.sansad.in/bitstream/123456789/2995028/1/AU3282_kXBiv9.pdf
 
-[10] Delhi High Court (13 September 2023). [Email to the Principal District and Sessions Judges in Delhi, subject "Seeking willingness from Judicial Officers and Advocates", on vetting Hindi translations of Supreme Court judgments; published as a Delhi District Courts circular]. https://delhicourts.nic.in/Circulars/2023/09/13c.pdf
+[10] Delhi High Court (13 September 2023). [Email to the Principal District and Sessions Judges in Delhi, subject "Seeking willingness from Judicial Officers and Advocates", on vetting Hindi translations of Supreme Court judgments; published as a Delhi District Courts circular]. https://delhicourts.nic.in/Circulars/2023/09/13c.pdf (no longer online when checked on 26 December 2026)
 
 [11] High Court of Judicature at Allahabad, Establishment Section (18 July 2026). Notification No. 3041/Establishment [applications for a panel of vetters for AI generated Hindi translation of judgments]. https://www.allahabadhighcourt.in/event/event_26256_18-07-2026.pdf
 

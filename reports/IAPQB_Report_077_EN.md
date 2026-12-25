@@ -78,7 +78,7 @@ All four cases concern one company in one country. The review's findings come fr
 
 [4] National Highway Traffic Safety Administration (signed by NHTSA 26 September 2024). In re: Cruise, LLC, Standing General Order 2021-01 Reporting. Consent Order. https://www.nhtsa.gov/document/consent-order-cruise-standing-general-order-reporting
 
-[5] Cruise LLC. Cruise Releases Third-Party Findings Regarding October 2. [Company blog post; no date shown on the page; the web address places it in 2024.] https://getcruise.com/news/blog/2024/cruise-releases-third-party-findings-regarding-october-2/ (accessed 2026-11-22)
+[5] Cruise LLC. Cruise Releases Third-Party Findings Regarding October 2. [Company blog post; no date shown on the page; the web address places it in 2024.] https://getcruise.com/news/blog/2024/cruise-releases-third-party-findings-regarding-october-2/ (accessed 2026-11-22; on 2026-12-26 the site's security certificate had expired, so browsers show a warning first)
 
 [6] General Motors (10 December 2024). GM to refocus autonomous driving development on personal vehicles. https://news.gm.com/home.detail.html/Pages/news/us/en/2024/dec/1210-gm.html
 
