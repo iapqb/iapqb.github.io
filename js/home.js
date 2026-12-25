@@ -74,18 +74,6 @@
         n.insertAdjacentHTML('beforebegin','<p class="askr">집계는 <b>100건 단위</b>로 이 자리에 공개합니다. 높게 나오든 낮게 나오든 그대로 냅니다.</p>'); }
     }
   }
-  // 자격번호 조회. 발급 전이므로 레지스트리는 비어 있음(정직 동작). 발급 개시 시 registry.json 연동.
-  function iapqbVerify(e){
-    e.preventDefault();
-    var v = e.target.cid.value.trim().toUpperCase();
-    var r = document.getElementById('vres'); r.style.display='block';
-    if(!/^IAPQB-\d{4}-\d{6}$/.test(v)){
-      r.textContent = '형식이 올바르지 않습니다. 예: IAPQB-2026-000001';
-      return false;
-    }
-    r.textContent = '조회 결과: 해당 번호로 등록된 자격이 없습니다. (검정 개시 전이라 발급된 자격이 아직 없습니다)';
-    return false;
-  }
   // AI 동향 자동 피드. news.json이 있으면 렌더(깃허브 액션이 하루 3회 갱신)
   fetch('news.json?ts=' + new Date().getTime())
     .then(function(r){ return r.ok ? r.json() : []; })

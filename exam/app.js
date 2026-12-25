@@ -38,6 +38,17 @@
     pOfficial: function (s, p) { return '공식 성적 ' + s + '점 — ' + (p ? '합격' : '불합격'); }, pPending: '공식 성적은 응시일부터 5영업일 안에 이 화면에 게시합니다.',
     pExpired: '응시 기한이 지났습니다.'
   };
+  // 12-26 사는 곳에 맞춘 응시료 표시 — 기기 시간대로만 판단하고 서버로 보내지 않는다. 실제 금액과 통화는 결제창이 정한다(공고 제2026-2호)
+  var TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+  var KOREA = TZ === 'Asia/Seoul', INDIA = TZ === 'Asia/Kolkata' || TZ === 'Asia/Calcutta';
+  var INR = { F: 1500, A: 2300, P: 3450 }, USD = { F: 32, A: 49, P: 73 }, CUT = { resit50: 0.5, next20: 0.8 };
+  function inr(g, red) { return '\u20b9' + Math.round(INR[g] * (CUT[red] || 1)).toLocaleString('en-IN'); }
+  function feeText(r) {
+    var cut = r.red && T.red && T.red[r.red] ? ' \u00b7 ' + T.red[r.red] : '';
+    if (!EN) return r.price.toLocaleString('ko-KR') + T.krw + cut;
+    if (INDIA && INR[r.grade]) return inr(r.grade, r.red) + ', GST included' + cut;
+    return 'KRW ' + r.price.toLocaleString('en-US') + (KOREA || !USD[r.grade] ? '' : ' (about US$' + Math.round(USD[r.grade] * (CUT[r.red] || 1)) + ')') + cut;
+  }
   function $(id) { return document.getElementById(id); }
   function msg(el, text, bad) { el.textContent = text; el.className = 'msg' + (bad ? ' bad' : ''); el.hidden = false; }
   function errText(j) { return (j && j.error && T.err[j.error]) || T.err.bad_request; }
@@ -121,6 +132,7 @@
       guard.hidden = !(a >= 14 && a < 19);
     };
     birth.addEventListener('change', minorCheck);
+    if (EN && INDIA) Array.prototype.forEach.call(document.querySelectorAll('.fee[data-g]'), function (x) { x.textContent = inr(x.getAttribute('data-g')) + ', GST included'; });  // 12-26 인도에서는 루피로
     var orgRow = $('orgRow'), orgIn = $('org'), orgQ = $('orgQ');  // 12-04 기관 협약 응시 — ?org=코드 링크면 채워서 연다
     if (orgRow && orgIn && orgQ) {
       var oc = (q.get('org') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
@@ -197,11 +209,18 @@
     var render = function (r) {
       $('myId').textContent = r.id; $('myGrade').textContent = ({ F: 'Foundation', A: 'Associate', P: 'Professional' })[r.grade] || r.grade;
       $('myStatus').textContent = (r.org && r.status === 'paid') ? T.stOrg : (T.st[r.status] || r.status);
-      $('myPrice').textContent = r.org ? T.orgPrice : r.price.toLocaleString('ko-KR') + T.krw + (r.red && T.red && T.red[r.red] ? ' · ' + T.red[r.red] : '');
-      $('myDeadline').textContent = r.deadline_kst ? r.deadline_kst + (r.extended ? (EN ? ' (extended)' : ' (연장함)') : '') : '—';
+      $('myPrice').textContent = r.org ? T.orgPrice : feeText(r);
+      $('myDeadline').textContent = r.deadline_kst ? r.deadline_kst + (r.extended ? (EN ? ' (extended)' : ' (연장함)') : '') : r.can_pay ? (EN ? '90 days from payment' : '결제일부터 90일') : '—';
       $('payBox').hidden = !r.can_pay; $('payBtn').disabled = !agree.checked;
       var kb = $('payKrBtn'), kr = !!(r.can_pay && r.kr);  // 국내 결제(엑심베이, 12-22) — 서버에 키가 들어 있을 때만
       if (kb) { kb.disabled = !agree.checked; $('payKrRow').hidden = !kr; $('payIntlNote').hidden = !kr; $('payBtn').textContent = kr ? T.payIntl : T.pay; if (!EN) $('payBtn').classList.toggle('ghost', kr); }
+      var fx = $('payFx'), ask = $('payKrAsk');
+      if (fx && ask && EN && !KOREA && r.can_pay) {  // 한국 밖 응시자: 그 나라 금액과 결제 수단을 버튼 옆에 적고, 한국 카드 결제는 접어 둔다
+        $('payBtn').textContent = INDIA && INR[r.grade] ? 'Pay ' + inr(r.grade, r.red) : T.pay;
+        fx.textContent = (INDIA ? 'Pay by UPI or card. The payment page shows the amount in rupees before you confirm.' : 'The payment page shows the amount in your own currency before you confirm. Tax is included and no conversion fee is added.' + (INR[r.grade] ? ' In India the fee is ' + inr(r.grade, r.red) + ', GST included.' : '')) + ' Dodo Payments sells the exam on our behalf, so your card statement may show DODOPAY_IAPQB.';
+        fx.hidden = false; $('payIntlNote').hidden = true; $('payKrRow').hidden = true; ask.hidden = !kr;
+        $('payKrShow').onclick = function (e) { e.preventDefault(); ask.hidden = true; $('payKrRow').hidden = false; };
+      }
       $('prepNote').hidden = !r.not_ready; $('prepNote').textContent = r.not_ready ? T.err.not_ready : '';
       $('extBtn').hidden = !r.can_extend; $('startNote').hidden = !(r.status === 'paid' || r.status === 'started');
       renderParts(r);

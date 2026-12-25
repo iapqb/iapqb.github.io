@@ -45,13 +45,14 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 ## For institutions, programmes and employers
 
 - [Universities, colleges, schools and placement offices](https://iapqb.org/en/institutions.html): group registration under an agreement with the institution; credential checks for recruiters by number
+- [Employers: free screening of applicants for one open role](https://iapqb.org/en/employers.html): one link for applicants, a 50-minute test with AI allowed, a ranked list of the applicants who agree to share; up to 100 applicants, requests until 30 June 2027
 - [Training providers](https://iapqb.org/en/partners.html)
 - Quotations for programmes and organisations: write to contact@iapqb.org
 
 ## Rules, research and records
 
 - [Exam terms](https://iapqb.org/en/docs/IAPQB-POL-002.html) and [privacy policy](https://iapqb.org/en/docs/IAPQB-POL-001.html)
-- [Research reports](https://iapqb.org/research/): how courts, regulators, companies and researchers deal with AI at work; every source listed; CC BY 4.0; 103 reports as of December 2026; archived on Zenodo (series DOI 10.5281/zenodo.24248199; v1.4.0 DOI 10.5281/zenodo.25190178)
+- [Research reports](https://iapqb.org/research/): how courts, regulators, companies and researchers deal with AI at work; every source listed; CC BY 4.0; 105 reports as of December 2026; archived on Zenodo (series DOI 10.5281/zenodo.24248199; v1.4.0 DOI 10.5281/zenodo.25190178)
 - [Security and vulnerability reporting](https://iapqb.org/en/security/)
 - [Public records on GitHub](https://github.com/iapqb)
 
