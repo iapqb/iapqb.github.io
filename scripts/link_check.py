@@ -249,7 +249,7 @@ def out(days=25):
             left = [w for w in L[u] if not says_gone(w, u)]
             if left: R.B('사라짐(%s)' % d, u, set(left))
             else: said += 1
-        elif k == 'noreply' and 'expired' in d:
+        elif k == 'noreply' and 'has exp' in d:
             left = [w for w in L[u] if not says_gone(w, u)]
             if left: R.B('보안 인증서가 지나 읽는 사람에게 경고가 뜸', u, set(left))
             else: said += 1
