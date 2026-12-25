@@ -36,7 +36,7 @@ td.num{color:var(--accent2);font-weight:700}
 .foot{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.7}
 @media(max-width:640px){.wrap{padding:28px 16px 60px}h1{font-size:23px}h2{font-size:18px}table{font-size:12.5px}th,td{padding:7px 6px}}
 .sq{background:#fff;border:1px solid var(--line,#ddd);padding:12px 16px;margin:12px 0}.sqh{margin:0 0 6px;font-size:14px}.sqs{margin:0 0 6px;line-height:1.6}.sqo{list-style:none;padding:0;margin:0 0 6px}.sqo li{margin:4px 0}.sql{display:inline-block;min-width:1.6em;font-weight:700}.sqb{color:var(--muted,#666);font-size:13px}details summary{cursor:pointer;font-weight:600}
-form{margin:18px 0}fieldset{border:1px solid var(--line);padding:12px 16px;margin:14px 0;background:#fff}legend{font-weight:700;font-size:14px;padding:0 6px}
+.hint{margin:4px 0 0}details.fine{margin:0 0 14px}details.fine summary{color:var(--accent);font-size:14px;font-weight:400}form{margin:18px 0}fieldset{border:1px solid var(--line);padding:12px 16px;margin:14px 0;background:#fff}legend{font-weight:700;font-size:14px;padding:0 6px}
 label{display:block;margin:12px 0 4px;font-size:14px;font-weight:600}.opt{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:8px 0}
 input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:6px;font:inherit;background:#fff}
 button{background:var(--accent2);color:#fff;border:0;border-radius:6px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:default}
@@ -57,22 +57,25 @@ h2.sec{font-size:17px;margin:26px 0 8px;padding-top:8px;border-top:2px solid var
 <a class="back" href="../apply.html">← 응시 신청 안내</a>
 <h1>응시 접수</h1>
 <p class="sub">IAPQBCertifiedAppliedAI · Foundation · Associate · Professional</p>
-<div class="key"><p><b>접수 중입니다.</b> 응시는 상시이며, 결제일부터 90일 안에 원하는 때 시작합니다. 시작하기 전이면 그 안에서 언제든 취소하고 전액 돌려받습니다.</p><p>신분증 확인이나 화상 통화는 없고 카메라도 필요 없습니다. 접수 때 적은 전자우편 주소로 확인하며, 자격증에는 적은 성명을 그대로 씁니다.</p><p>합격하면 자격 번호가 적힌 자격증이 나오고, 채용 담당자는 그 번호로 <a href="../verify/">진위 확인 화면</a>에서 바로 확인합니다. 접수 전에 <a href="../practice/?src=exam-key">무료 모의 검정 10문항</a>으로 지금 실력을 먼저 볼 수 있습니다.</p></div>
+<div class="key"><p><b>접수 중입니다.</b> 결제하면 바로 시작할 수도 있고, 90일 안에 원하는 날 시작해도 됩니다. 시작하기 전에 취소하면 전액 돌려드립니다.</p><p>시험 내내 ChatGPT 같은 AI를 써도 됩니다. 신분증 확인, 화상 통화, 카메라는 없습니다. 합격하면 채용 담당자가 <a href="../verify/">온라인으로 확인</a>할 수 있는 자격증이 나옵니다.</p><p>먼저 감을 잡고 싶다면 <a href="../practice/?src=exam-key">무료 모의 검정 10문항</a>을 풀어 보세요.</p></div>
 <form id="regForm" novalidate>
-<fieldset><legend>등급</legend><label class="opt"><input type="radio" name="grade" value="F" checked> Foundation · 44,000원</label><label class="opt"><input type="radio" name="grade" value="A"> Associate · 66,000원</label><label class="opt"><input type="radio" name="grade" value="P"> Professional · 99,000원 (응시자격 서류 확인 뒤 결제)</label></fieldset>
-<p class="muted">국내에서는 신용·체크카드와 카카오페이·네이버페이·토스·페이코로 냅니다. 해외에서는 결제 화면이 응시료를 그 나라 통화로 보여 주며, 그 나라 세금은 이미 들어 있고 환전 수수료는 더하지 않습니다. 인도는 50% 감면으로 ₹1,500 · ₹2,300 · ₹3,450(GST 포함)입니다(<a href="../notice/2026-2.html">공고 제2026-2호</a>). 같은 등급에서 불합격한 뒤 90일 안에 다시 보면 50%, 아래 등급을 딴 뒤 바로 위 등급을 처음 보면 20%를 결제 화면에서 바로 감면합니다(<a href="../notice/2026-3.html">공고 제2026-3호</a>). 인도 청구지 Foundation은 2027년 1월 5일부터 2월 1일까지 마친 시험에서 불합격하면 30일 안에 한 번 무료로 다시 볼 수 있습니다(<a href="../notice/2026-4.html">공고 제2026-4호</a>).</p><p><b>창립 기수.</b> 2026년 12월 19일부터 2027년 3월 31일 사이에 취득한 자격증은 진위 확인 화면에 「창립 기수」가 표시됩니다. 이 기간은 다시 열지 않습니다.</p>
+<fieldset><legend>등급</legend><label class="opt"><input type="radio" name="grade" value="F" checked> <span>Foundation · 44,000원<br><span class="muted">30문항 50분</span></span></label><label class="opt"><input type="radio" name="grade" value="A"> <span>Associate · 66,000원<br><span class="muted">40문항 60분, 실기 2과제 90분</span></span></label><label class="opt"><input type="radio" name="grade" value="P"> <span>Professional · 99,000원<br><span class="muted">실기 3과제 120분. Associate 자격이나 그에 상당하는 실무 경험 서류를 확인한 뒤 결제합니다.</span></span></label></fieldset>
+<p class="muted">응시료에는 부가가치세와 자격증 발급비가 들어 있습니다. 국내 카드, 카카오페이, 네이버페이, 토스, 페이코로 냅니다.</p>
+<details class="fine"><summary>감면과 재응시, 해외 결제</summary><p class="muted">해외에서는 결제 화면이 응시료를 그 나라 통화로 보여 주며, 그 나라 세금은 이미 들어 있고 환전 수수료는 더하지 않습니다. 인도는 50% 감면으로 ₹1,500 · ₹2,300 · ₹3,450(GST 포함)입니다(<a href="../notice/2026-2.html">공고 제2026-2호</a>). 같은 등급에서 불합격한 뒤 90일 안에 다시 보면 50%, 아래 등급을 딴 뒤 바로 위 등급을 처음 보면 20%를 결제 화면에서 바로 감면합니다(<a href="../notice/2026-3.html">공고 제2026-3호</a>). 인도 청구지 Foundation은 2027년 1월 5일부터 2월 1일까지 마친 시험에서 불합격하면 30일 안에 한 번 무료로 다시 볼 수 있습니다(<a href="../notice/2026-4.html">공고 제2026-4호</a>).</p></details>
 <fieldset><legend>시험 언어</legend><label class="opt"><input type="radio" name="lang" value="ko" checked> 한국어</label><label class="opt"><input type="radio" name="lang" value="en"> English</label></fieldset>
-<label for="name">성명</label><input type="text" id="name" maxlength="60" autocomplete="name" required>
+<label for="name">성명</label><input type="text" id="name" maxlength="60" autocomplete="name" aria-describedby="nameH" required><p class="muted hint" id="nameH">자격증에 이대로 들어갑니다.</p>
 <label for="birth">생년월일</label><input type="date" id="birth" min="1900-01-01" required>
 <label for="phone">연락처 (선택)</label><input type="tel" id="phone" maxlength="30" autocomplete="tel">
-<label for="email">전자우편</label><input type="email" id="email" maxlength="254" autocomplete="email" required>
+<label for="email">전자우편</label><input type="email" id="email" maxlength="254" autocomplete="email" aria-describedby="emailH" required><p class="muted hint" id="emailH">이 주소로 응시자를 확인합니다. 본인 메일을 적어 주세요.</p>
 <p id="orgQ" class="muted"><a href="#" id="orgQa">기관 코드가 있나요?(학교·기관이 협약으로 응시료를 내는 경우)</a></p>
 <div id="orgRow" hidden><label for="org">기관 코드</label><input type="text" id="org" maxlength="12" autocomplete="off" autocapitalize="none" spellcheck="false"><p class="muted">기관이 알려 준 코드(영문 소문자·숫자)입니다. 기관 명단에 있는 전자우편과 등급으로만 접수됩니다.</p><label class="opt"><input type="checkbox" id="cOrg"> <span>소속 기관에 등급별 접수 인원과, 공식 성적이 확정된 뒤 등급·부(필기·실기)별 응시 인원·합격 인원·평균 점수를 모은 집계를 제공하는 데 동의합니다. 응시를 마친 사람이 5명 미만이면 값을 감추고 개인별 성적은 주지 않습니다. 동의하지 않으면 기관 코드로는 접수할 수 없고 일반 접수는 할 수 있습니다 (기관 코드로 접수할 때 필수)</span></label></div>
 <label class="opt"><input type="checkbox" id="cTerms"> <span><a href="../docs/IAPQB-POL-002.html">응시 약관</a>에 동의합니다 (필수)</span></label>
 <label class="opt"><input type="checkbox" id="cPriv"> <span><a href="../docs/IAPQB-POL-001.html">개인정보 처리방침</a>(검정 시스템 위탁과 국외 이전 포함)에 동의합니다 (필수)</span></label>
 <div id="guardRow" hidden><label class="opt"><input type="checkbox" id="cGuard"> <span>만 19세 미만이며, 보호자가 응시와 결제에 동의했습니다 (필수)</span></label></div>
 <p><button type="submit" id="regBtn">확인 메일 받기</button></p>
+<p class="muted">메일 주소를 확인하는 링크를 보내 드립니다. 접수에는 돈이 들지 않고, 결제는 링크를 연 다음 화면에서 합니다.</p>
 <p id="regMsg" class="msg" hidden role="status"></p>
+<p class="muted">2026년 12월 19일부터 2027년 3월 31일 사이에 딴 자격증에는 진위 확인 화면에 「창립 기수」가 표시됩니다. 이 기간은 다시 열지 않습니다.</p>
 </form>
 <h2 id="relink">「내 응시」 링크를 잃어버렸다면</h2>
 <p>접수한 전자우편 주소를 적으면 새 링크를 보냅니다. 새 링크를 받으면 이전 링크는 쓸 수 없습니다.</p>
