@@ -42,11 +42,11 @@
   var TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
   var KOREA = TZ === 'Asia/Seoul', INDIA = TZ === 'Asia/Kolkata' || TZ === 'Asia/Calcutta';
   var INR = { F: 1500, A: 2300, P: 3450 }, USD = { F: 32, A: 49, P: 73 }, CUT = { resit50: 0.5, next20: 0.8 };
-  function inr(g, red) { return '\u20b9' + Math.round(INR[g] * (CUT[red] || 1)).toLocaleString('en-IN'); }
+  function inr(g) { return '\u20b9' + INR[g].toLocaleString('en-IN'); }  // 인도 청구지는 재응시·연속 감면을 더하지 않는다(공고 제2026-3호 5.)
   function feeText(r) {
     var cut = r.red && T.red && T.red[r.red] ? ' \u00b7 ' + T.red[r.red] : '';
     if (!EN) return r.price.toLocaleString('ko-KR') + T.krw + cut;
-    if (INDIA && INR[r.grade]) return inr(r.grade, r.red) + ', GST included' + cut;
+    if (INDIA && INR[r.grade]) return inr(r.grade) + ', GST included';
     return 'KRW ' + r.price.toLocaleString('en-US') + (KOREA || !USD[r.grade] ? '' : ' (about US$' + Math.round(USD[r.grade] * (CUT[r.red] || 1)) + ')') + cut;
   }
   function $(id) { return document.getElementById(id); }
@@ -216,8 +216,8 @@
       if (kb) { kb.disabled = !agree.checked; $('payKrRow').hidden = !kr; $('payIntlNote').hidden = !kr; $('payBtn').textContent = kr ? T.payIntl : T.pay; if (!EN) $('payBtn').classList.toggle('ghost', kr); }
       var fx = $('payFx'), ask = $('payKrAsk');
       if (fx && ask && EN && !KOREA && r.can_pay) {  // 한국 밖 응시자: 그 나라 금액과 결제 수단을 버튼 옆에 적고, 한국 카드 결제는 접어 둔다
-        $('payBtn').textContent = INDIA && INR[r.grade] ? 'Pay ' + inr(r.grade, r.red) : T.pay;
-        fx.textContent = (INDIA ? 'Pay by UPI or card. The payment page shows the amount in rupees before you confirm.' : 'The payment page shows the amount in your own currency before you confirm. Tax is included and no conversion fee is added.' + (INR[r.grade] ? ' In India the fee is ' + inr(r.grade, r.red) + ', GST included.' : '')) + ' Dodo Payments sells the exam on our behalf, so your card statement may show DODOPAY_IAPQB.';
+        $('payBtn').textContent = INDIA && INR[r.grade] ? 'Pay ' + inr(r.grade) : T.pay;
+        fx.textContent = (INDIA ? 'Pay by UPI or card. The payment page shows the amount in rupees before you confirm.' : 'The payment page shows the amount in your own currency before you confirm. Tax is included and no conversion fee is added.' + (INR[r.grade] ? ' In India the fee is ' + inr(r.grade) + ', GST included.' : '')) + ' Dodo Payments sells the exam on our behalf, so your card statement may show DODOPAY_IAPQB.';
         fx.hidden = false; $('payIntlNote').hidden = true; $('payKrRow').hidden = true; ask.hidden = !kr;
         $('payKrShow').onclick = function (e) { e.preventDefault(); ask.hidden = true; $('payKrRow').hidden = false; };
       }

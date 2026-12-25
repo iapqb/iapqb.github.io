@@ -12,7 +12,7 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 - Exams run online on demand from 19 December 2026. Foundation, Associate and Professional are offered in Korean and English; Strategist in Korean.
 - India: fees are reduced by 50% and paid in rupees, GST included: Foundation ₹1,500, Associate ₹2,300, Professional ₹3,450, by UPI or card (Notice No. 2026-2). Elsewhere the checkout shows the fee in local currency with no conversion fee added.
 - The English Foundation exam can show each question in one of 30 languages underneath, including Hindi, Bengali, Telugu, Marathi, Tamil, Urdu, Gujarati, Kannada, Malayalam, Odia, Punjabi and Assamese.
-- Resit within 90 days of failing the same grade: 50% off. First attempt at the next grade after passing the one below: 20% off. Applied automatically at checkout; reductions do not combine (Notice No. 2026-3).
+- Resit within 90 days of failing the same grade: 50% off. First attempt at the next grade after passing the one below: 20% off. Applied automatically at checkout; reductions do not combine (Notice No. 2026-3). In India the 50% reduced fees above apply instead.
 - Employers can verify a certificate by number and issue date, and for Foundation and Associate holders can set a free 10-minute re-check.
 - Institutions: the first 30 candidates sit Foundation free under an agreement signed by 31 March 2027; after that, seats in India are ₹1,000 each (₹750 for 100 or more), GST included.
 - Certificates are digital (Open Badges compatible), valid for 3 years and renewable, and anyone can check one by its number.
