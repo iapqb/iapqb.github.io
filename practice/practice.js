@@ -9,8 +9,31 @@ var WL_CLOSE = Date.parse('2026-12-17T15:00:00Z');  // 12-12 알림 신청 마�
 var LANG = (document.documentElement.lang || 'en').slice(0, 2);
 var REG_URL = (LANG === 'ko' ? '/exam/' : '/en/exam/') + '?src=practice';
 var L12 = {"ko": ["공식 시험은 2026년 12월 19일에 열립니다.", "공식 시험 접수가 열려 있습니다.", "공식 시험 접수하기"], "en": ["The official exam opens on 19 December 2026.", "Registration for the official exam is open.", "Register for the official exam"], "hi": ["आधिकारिक परीक्षा 19 दिसंबर 2026 को शुरू होगी।", "आधिकारिक परीक्षा के लिए रजिस्ट्रेशन खुला है।", "आधिकारिक परीक्षा के लिए रजिस्टर करें"], "fr": ["L'examen officiel ouvre le 19 décembre 2026.", "Les inscriptions à l'examen officiel sont ouvertes.", "S'inscrire à l'examen officiel"], "ar": ["يبدأ الاختبار الرسمي في 19 ديسمبر 2026.", "التسجيل في الاختبار الرسمي مفتوح.", "سجّل في الاختبار الرسمي"], "pt": ["O exame oficial abre em 19 de dezembro de 2026.", "As inscrições para o exame oficial estão abertas.", "Inscrever-se no exame oficial"], "es": ["El examen oficial abre el 19 de diciembre de 2026.", "La inscripción al examen oficial está abierta.", "Inscribirse en el examen oficial"], "bn": ["অফিসিয়াল পরীক্ষা শুরু হবে 19 ডিসেম্বর 2026-এ।", "অফিসিয়াল পরীক্ষার রেজিস্ট্রেশন চালু আছে।", "অফিসিয়াল পরীক্ষার জন্য রেজিস্টার করুন"], "te": ["అధికారిక పరీక్ష 19 డిసెంబర్ 2026న ప్రారంభమవుతుంది.", "అధికారిక పరీక్షకు రిజిస్ట్రేషన్ తెరిచి ఉంది.", "అధికారిక పరీక్షకు రిజిస్టర్ చేసుకోండి"], "mr": ["अधिकृत परीक्षा 19 डिसेंबर 2026 रोजी सुरू होईल.", "अधिकृत परीक्षेची नोंदणी सुरू आहे.", "अधिकृत परीक्षेसाठी नोंदणी करा"], "ta": ["அதிகாரப்பூர்வ தேர்வு 19 டிசம்பர் 2026 அன்று தொடங்குகிறது.", "அதிகாரப்பூர்வ தேர்வுக்கான பதிவு திறந்துள்ளது.", "அதிகாரப்பூர்வ தேர்வுக்குப் பதிவு செய்யுங்கள்"], "gu": ["સત્તાવાર પરીક્ષા 19 ડિસેમ્બર 2026ના રોજ શરૂ થશે.", "સત્તાવાર પરીક્ષા માટે નોંધણી ચાલુ છે.", "સત્તાવાર પરીક્ષા માટે નોંધણી કરો"], "kn": ["ಅಧಿಕೃತ ಪರೀಕ್ಷೆ 19 ಡಿಸೆಂಬರ್ 2026 ರಂದು ಆರಂಭವಾಗುತ್ತದೆ.", "ಅಧಿಕೃತ ಪರೀಕ್ಷೆಗೆ ನೋಂದಣಿ ತೆರೆದಿದೆ.", "ಅಧಿಕೃತ ಪರೀಕ್ಷೆಗೆ ನೋಂದಾಯಿಸಿ"], "ml": ["ഔദ്യോഗിക പരീക്ഷ 2026 ഡിസംബർ 19-ന് ആരംഭിക്കും.", "ഔദ്യോഗിക പരീക്ഷയുടെ രജിസ്ട്രേഷൻ തുറന്നിരിക്കുന്നു.", "ഔദ്യോഗിക പരീക്ഷയ്ക്ക് രജിസ്റ്റർ ചെയ്യുക"], "sw": ["Mtihani rasmi unafunguliwa tarehe 19 Desemba 2026.", "Usajili wa mtihani rasmi uko wazi.", "Jisajili kwa mtihani rasmi"]};
-function lx(i) { return (L12[LANG] || L12.en)[i]; } var PASS = {"ko": "Foundation 공식 시험은 30문항 50분(AI 사용 가능)이고, 100점 만점에 60점 이상이면서 과목마다 40% 이상이면 합격입니다. 결제일부터 90일 안, 시험을 시작하기 전이면 언제든 전액 환불됩니다.", "en": "The Foundation exam is 30 questions in 50 minutes, AI allowed. You pass with 60 out of 100 and at least 40% in each subject. Within 90 days of payment, you get a full refund any time before you start.", "hi": "Foundation परीक्षा में 50 मिनट में 30 प्रश्न होते हैं और AI की अनुमति है। पास होने के लिए 100 में से 60 अंक और हर विषय में कम से कम 40% चाहिए। भुगतान के 90 दिनों के भीतर, परीक्षा शुरू करने से पहले कभी भी पूरा पैसा वापस मिलता है।"}; // 12-19 결과 화면: 접수 버튼 바로 위에 합격선과 시작 전 전액 환불(ko·en·hi)
+function lx(i) { return (L12[LANG] || L12.en)[i]; }
 function examOpen() { return Date.now() >= OPEN_AT; }
+// 12-26 결과 첫 화면의 「다음」 칸: 점수 바로 아래에 공식 시험 합격선·요금·버튼. 요금은 접수 화면(exam/app.js)과 같은 기준(시간대)으로 인도면 루피, 아니면 원화
+var TZ = ''; try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+var INDIA = TZ === 'Asia/Kolkata' || TZ === 'Asia/Calcutta', FEE = INDIA ? '\u20b91,500' : (LANG === 'ko' ? '44,000\uc6d0' : 'KRW 44,000');
+var RESIT_END = Date.parse('2027-02-01T15:00:00Z');  // 공고 제2026-4호 1. 인도 Foundation 무료 재응시(1-5~2-1에 끝낸 시험)
+var NX = {"en": {"h": "You need 60 to pass the official exam", "up": "Foundation is 30 questions like these in 50 minutes, and you can keep AI open. You pass with 60 overall and at least 40% in each subject. Your certificate comes with a number that recruiters can check on our site.", "in": "₹1,500 with GST, by UPI or card. After you pay, start on any day within 90 days. Cancel before you start and you get it all back.", "ot": "KRW 44,000 (about US$32) with tax. After you pay, start on any day within 90 days. Cancel before you start and you get it all back.", "re": "Finish the exam between 5 January and 1 February, and if you don't pass, you can take it once more for free within 30 days.", "b": "Take the exam", "low": "Practice is free, as many times as you like. Get past 60 here first, then take the exam.", "l": "About the official exam"}, "ko": {"h": "공식 시험은 60점부터 합격입니다", "up": "Foundation 시험은 방금처럼 AI를 켜 놓고 30문항을 50분 동안 풉니다. 전체 60점 이상, 과목마다 40% 이상이면 합격입니다. 합격하면 누구나 조회해 볼 수 있는 자격번호가 나옵니다.", "in": "₹1,500(GST 포함)이고 UPI나 카드로 냅니다. 결제하고 90일 안에 원하는 날 보면 되고, 시작하기 전에 취소하면 전액 돌려드립니다.", "ot": "응시료는 44,000원(부가세 포함)입니다. 결제하고 90일 안에 원하는 날 보면 되고, 시작하기 전에 취소하면 전액 돌려드립니다.", "re": "1월 5일부터 2월 1일 사이에 시험을 마쳤는데 합격하지 못하면, 30일 안에 한 번 더 무료로 볼 수 있습니다.", "b": "공식 시험 접수하기", "low": "연습은 몇 번을 해도 무료입니다. 여기서 60점을 넘긴 다음에 공식 시험을 보세요.", "l": "공식 시험 알아보기"}, "hi": {"h": "आधिकारिक परीक्षा में 60 अंक पर पास होते हैं", "up": "Foundation परीक्षा में इसी तरह के 30 सवाल 50 मिनट में करने होते हैं और AI खुला रख सकते हैं। पास होने के लिए कुल 60 अंक और हर विषय में कम से कम 40% चाहिए। पास होने पर सर्टिफ़िकेट नंबर मिलता है, जिसे कोई भी हमारी साइट पर जाँच सकता है।", "in": "₹1,500, GST शामिल। UPI या कार्ड से भुगतान करें और 90 दिनों के भीतर किसी भी दिन परीक्षा शुरू करें। शुरू करने से पहले रद्द करने पर पूरा पैसा वापस मिलता है।", "ot": "KRW 44,000 (लगभग US$32), टैक्स शामिल। भुगतान के बाद 90 दिनों के भीतर किसी भी दिन परीक्षा शुरू करें। शुरू करने से पहले रद्द करने पर पूरा पैसा वापस मिलता है।", "re": "5 जनवरी से 1 फ़रवरी के बीच परीक्षा पूरी करें। पास न हों, तो 30 दिनों के भीतर एक बार मुफ़्त में दोबारा दे सकते हैं।", "b": "परीक्षा दें", "low": "अभ्यास मुफ़्त है, जितनी बार चाहें। पहले यहाँ 60 से ऊपर लाएँ, फिर परीक्षा दें।", "l": "आधिकारिक परीक्षा के बारे में"}, "bn": {"f": "লিখিত, 30টি বহুনির্বাচনী প্রশ্ন, 50 মিনিট", "b": "নিবন্ধন পাতা"}, "ta": {"f": "எழுத்துத் தேர்வு, 30 பல்தேர்வு வினாக்கள், 50 நிமிடம்", "b": "பதிவுப் பக்கம்"}, "te": {"f": "రాత పరీక్ష, 30 బహుళైచ్ఛిక ప్రశ్నలు, 50 నిమిషాలు", "b": "నమోదు పేజీ"}, "mr": {"f": "लेखी, 30 बहुपर्यायी प्रश्न, 50 मिनिटे", "b": "नोंदणी पान"}, "gu": {"f": "લેખિત, 30 બહુવિકલ્પ પ્રશ્નો, 50 મિનિટ", "b": "નોંધણી પેજ"}, "kn": {"f": "ಲಿಖಿತ, 30 ಬಹು ಆಯ್ಕೆ ಪ್ರಶ್ನೆಗಳು, 50 ನಿಮಿಷ", "b": "ನೋಂದಣಿ ಪುಟ"}, "ml": {"f": "എഴുത്തുപരീക്ഷ, 30 മൾട്ടിപ്പിൾ ചോയ്സ് ചോദ്യങ്ങൾ, 50 മിനിറ്റ്", "b": "രജിസ്ട്രേഷൻ പേജ്"}, "ar": {"f": "كتابي، 30 سؤالًا (اختيار من متعدد)، 50 دقيقة", "b": "صفحة التسجيل"}, "es": {"f": "Escrito, 30 preguntas de opción múltiple, 50 min", "b": "Página de inscripción"}, "fr": {"f": "Écrit, 30 questions à choix multiples, 50 min", "b": "Page d’inscription"}, "pt": {"f": "Escrita, 30 questões de múltipla escolha, 50 min", "b": "Página de inscrição"}, "sw": {"f": "Maandishi, maswali 30 ya kuchagua jibu, dakika 50", "b": "Ukurasa wa usajili"}};
+function nextCard(sc) {
+  var n = NX[LANG] || NX.en, c, up = sc >= 60, url = REG_URL + '-top';
+  if (!n.h) {  // 한국어·영어·힌디어가 아닌 말: 언어 홈에 이미 쓰는 문장으로만 만든다
+    return h('section', { class: 'card nx' }, [h('h2', { text: U.off_h }), h('p', { style: 'margin:0' }, [h('b', { lang: 'en', text: 'Foundation' }), ' \u00b7 ' + n.f + ' \u00b7 ', h('bdi', { lang: 'en', dir: 'ltr', text: INDIA ? '\u20b91,500 (India, GST incl.)' : 'KRW 44,000 (\u2248 US$32)' })]),
+      h('p', { style: 'margin:14px 0 0' }, h('a', { class: 'btn', href: url, text: n.b }))]);
+  }
+  c = h('section', { class: 'card nx' }, [h('h2', { text: n.h }), h('p', { style: 'margin:0', text: up ? n.up : n.low })]);
+  if (up) {
+    c.appendChild(h('p', { style: 'margin:14px 0 0' }, h('a', { class: 'btn wide', href: url, text: n.b + ' \u00b7 ' + FEE })));
+    c.appendChild(h('p', { class: 'small', style: 'margin:10px 0 0;color:var(--steel)', text: INDIA ? n['in'] : n.ot }));
+    if (INDIA && Date.now() < RESIT_END) c.appendChild(h('p', { class: 'small', style: 'margin:6px 0 0;color:var(--steel)', text: n.re }));
+  } else {
+    c.appendChild(h('p', { style: 'margin:14px 0 0' }, h('button', { type: 'button', class: 'btn wide', text: U.again, onclick: again })));
+    c.appendChild(h('p', { style: 'margin:12px 0 0;text-align:center' }, h('a', { href: url, text: n.l + ' (' + FEE + ')' })));
+  }
+  return c;
+}
+function again() { S.p.tr = ''; S.vs = null; intro(); }
 var S = { p: { cc: U.defcc, tr: '', tg: 'und', si: '-', ge: '-' }, seq: [], ans: {}, i: 0, t0: 0, vs: null, r: '', sent: false };
 (function () {
   var t = Q.get('t'); if (t && D.tracks[t]) S.p.tr = t;
@@ -346,21 +369,22 @@ function result() {
     pct
   ]);
   wrap.appendChild(top);
+  if (examOpen()) wrap.appendChild(nextCard(sc));
   fetch(EP + '/p?tr=' + encodeURIComponent(S.p.tr) + '&sc=' + sc).then(function (r) { return r.json(); }).then(function (j) {
-    pct.textContent = (j && j.ok && j.n100) ? fmt(U.pct, { p: j.top, n: nf(j.n100), d: j.asof }) : U.pct_wait;
-  }).catch(function () { pct.textContent = U.pct_wait; });
+    if (j && j.ok && j.n100) pct.textContent = fmt(U.pct, { p: j.top, n: nf(j.n100), d: j.asof }); else pct.remove();
+  }).catch(function () { pct.remove(); });
   var dsec = h('section', { class: 'card' }, [h('h2', { text: U.dom_h })]);
   D.domOrder.forEach(function (d) {
     if (!dmax[d]) return;
     var p = dom[d], mx = dmax[d];
     dsec.appendChild(h('div', { class: 'dbar' }, [h('span', { class: 't', text: d + ' ' + D.doms[d] }), h('span', { class: 'v', text: nf(p) + ' / ' + mx }), h('span', { class: 'g' }, h('i', { style: 'width:' + Math.round(100 * p / mx) + '%' }))]));
   });
-  wrap.appendChild(dsec);
   var insl = S.seq.map(function (it, n) { return { n: n + 1, it: it }; }).filter(function (o) { return o.it.t.ins; });
   var insp = insl.filter(function (o) { return o.it._p < 10; }).concat(insl.filter(function (o) { return o.it._p >= 10; })).slice(0, 3);
   if (insp.length) wrap.appendChild(h('section', { class: 'card' }, [h('h2', { text: U.ins_h }),
     h('ul', { class: 'ins' }, insp.map(function (o) { return h('li', null, [h('b', { text: o.n + '. ' + o.it.d + ' ' + (D.doms[o.it.d] || '') }), o.it.t.ins]); })),
     h('p', { class: 'small', text: U.ins_sub })]));
+  wrap.appendChild(dsec);
   var grp = D.ccgrp[S.p.cc] || 'ot', keys = [grp + '.' + S.p.tg, 'cc.' + S.p.cc];
   if (grp === 'kr') keys.push('kr.all');  // 12-05 한경협 숫자(한국어 데이터에만 있음)
   if (S.p.si === 'back' && !(S.p.ge === 'w' && grp === 'kr')) keys.push('back.' + (grp === 'in' || grp === 'kr' ? grp : 'ot'));
@@ -368,13 +392,13 @@ function result() {
   if (S.p.ge === 'w' && grp === 'in' && S.p.si !== 'work') keys.push('w.in');
   if (S.p.ge === 'w' && grp === 'kr' && S.p.si === 'back') keys.push('w.back.kr');
   var ms = keys.map(msgBlock).filter(Boolean);
-  if (ms.length) {
+  if (ms.length && (S.p.tg !== 'und' || keys.length > 2)) {
     var ssec = h('section', { class: 'card' }, [h('h2', { text: U.seg_h })].concat(ms));
     if (grp === 'in' && S.p.tg === 'its') ssec.appendChild(h('p', { class: 'small', text: U.names }));
     wrap.appendChild(ssec);
   }
   var osec = h('section', { class: 'card' }, [h('h2', { text: U.off_h }), h('p', { text: U.off_p, style: 'margin:0' })]);
-  if (examOpen()) {     if (PASS[LANG]) osec.appendChild(h('p', { class: 'small', style: 'margin:16px 0 0', text: PASS[LANG] }));
+  if (examOpen()) {
     osec.appendChild(h('p', { style: 'margin:16px 0 0' }, h('a', { class: 'btn', href: REG_URL, text: lx(2) })));
   } else if (D.wl && Date.now() < WL_CLOSE) {
     osec.appendChild(h('h3', { text: U.wl_h, style: 'margin-top:18px' }));
@@ -419,7 +443,7 @@ function result() {
     btns.appendChild(h('button', { type: 'button', class: k === 'native' ? 'btn' : 'btn ghost', 'data-sh': k, text: U.sh[k], onclick: acts[k] }));
   });
   wrap.appendChild(h('section', { class: 'card' }, [h('h2', { text: U.share_h }), btns, toast,
-    h('div', { class: 'navrow', style: 'justify-content:flex-start' }, h('button', { type: 'button', class: 'btn ghost', text: U.again, onclick: function () { S.p.tr = ''; S.vs = null; profile(); } }))]));
+    h('div', { class: 'navrow', style: 'justify-content:flex-start' }, h('button', { type: 'button', class: 'btn ghost', text: U.again, onclick: again }))]));
   var rsec = h('section', { class: 'card' }, [h('h2', { text: U.rev_h })]);
   S.seq.forEach(function (it, n) {
     var a = S.ans[it.id], full = it._p >= 10;
