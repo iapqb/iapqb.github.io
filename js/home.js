@@ -1,9 +1,9 @@
   // 30초 자가 점검. 점수 계산은 브라우저 안에서 하고, 선택지만 익명 집계로 보낸다(POL-001 제10조의2).
   var IAPQB_A = {};
   var IAPQB_G = [
-    {t:'기록이', d:'D5 검증·사실확인', w:'AI가 틀리는 건 문제가 아닙니다. 틀렸을 때 어디서 어긋났는지 되짚을 수 없는 게 문제입니다. 기록이 없으면 그 결과물은 아무도 책임지지 못합니다.'},
-    {t:'절차가', d:'D4 자동화·에이전트 구축', w:'한 사람의 감으로 잘 나오는 건 역량이 아니라 운입니다. 절차가 글로 남아야 팀의 것이 됩니다.'},
-    {t:'측정이', d:'D7 업무 통합·성과 측정', w:'재지 않으면 다음 예산이 안 나오고 도입은 거기서 끝납니다. 측정은 마지막 단계가 아니라 조건입니다.'}
+    {t:'확인한 기록이', w:'원문과 맞춰 본 숫자나 날짜를 한 줄만 적어 두세요. 나중에 틀린 게 나와도 어디서 어긋났는지 금방 찾습니다.'},
+    {t:'정해 둔 방법이', w:'자주 하는 일 하나를 골라 지시문과 확인 순서를 적어 두세요. 다른 사람이 해도 비슷한 결과가 나옵니다.'},
+    {t:'숫자로 재 둔 것이', w:'「한 시간 걸리던 일이 20분으로 줄었다」처럼 한 번만 재 두세요. 보고할 때도 면접에서도 쓸 수 있습니다.'}
   ];
   function iapqbPick(b, i, v){
     var q = b.parentNode.parentNode;
@@ -15,16 +15,16 @@
     var k = Object.keys(IAPQB_A); if (k.length < 3) return;
     var n = 0; for (var j=0;j<k.length;j++) n += IAPQB_A[k[j]];
     var lv = document.getElementById('chklv'), ds = document.getElementById('chkds'), gp = document.getElementById('chkgaps');
-    if (n === 0){ lv.textContent='0 / 3 · 쓰고는 있는데 되짚을 게 없습니다';
-      ds.innerHTML='문제가 생겼을 때 어디서 어긋났는지 찾을 방법이 없다는 뜻입니다. 셋 중 <b>기록</b>부터가 제일 빠릅니다.'; }
-    else if (n === 1){ lv.textContent='1 / 3 · 한 축만 서 있습니다';
-      ds.innerHTML='하나는 이미 하고 계십니다. 나머지 둘이 없으면 그 하나도 개인 습관에서 멈추고 팀으로 넘어가지 않습니다.'; }
-    else if (n === 2){ lv.textContent='2 / 3 · 둘은 갖추셨습니다';
-      ds.innerHTML='거의 다 왔습니다. 그런데 확산을 막는 건 대개 이 남은 하나입니다.'; }
-    else { lv.textContent='3 / 3 · 이미 기준을 갖고 일하십니다';
-      ds.innerHTML='세 축이 다 서 있습니다. 이 단계에서 필요한 건 배우는 게 아니라 <b>증명</b>입니다. Professional은 만들어 온 결과물과 그 검증 기록으로 평가합니다.'; }
+    if (n === 0){ lv.textContent='0 / 3 · 하나씩 시작해 보세요';
+      ds.innerHTML='셋 중에는 <b>확인한 것 적어 두기</b>가 제일 쉽습니다.'; }
+    else if (n === 1){ lv.textContent='1 / 3 · 하나는 이미 하고 있습니다';
+      ds.innerHTML='아래 두 가지를 더하면 결과를 다른 사람에게 넘기기가 훨씬 편해집니다.'; }
+    else if (n === 2){ lv.textContent='2 / 3 · 둘은 이미 하고 있습니다';
+      ds.innerHTML='하나만 더 하면 됩니다.'; }
+    else { lv.textContent='3 / 3 · 이미 다 하고 있습니다';
+      ds.innerHTML='확인하고, 방법을 정해 두고, 효과까지 재고 있네요. 이 실력을 자격증으로 남겨 보세요.'; }
     var h = '';
-    for (var i=0;i<3;i++){ if (IAPQB_A[i] === 0) h += '<div class="gap"><b>' + IAPQB_G[i].t + ' 비어 있습니다 · ' + IAPQB_G[i].d + '</b><br>' + IAPQB_G[i].w + '</div>'; }
+    for (var i=0;i<3;i++){ if (IAPQB_A[i] === 0) h += '<div class="gap"><b>' + IAPQB_G[i].t + ' 아직 없습니다</b><br>' + IAPQB_G[i].w + '</div>'; }
     gp.innerHTML = h;
     document.getElementById('chkres').classList.add('on');
     iapqbSend('score', {a0:IAPQB_A[0], a1:IAPQB_A[1], a2:IAPQB_A[2], n:n});
@@ -50,11 +50,11 @@
     var box = document.getElementById('chkask');
     if (!box || box.dataset.done) return;
     box.innerHTML =
-      '<div class="askq"><span>지금 어느 쪽에 가까우십니까? <i>선택</i></span><div class="askb">'
+      '<div class="askq"><span>지금 어디에 가까우세요? <i>선택</i></span><div class="askb">'
       + ['재직 중','구직 중','학생','그 외'].map(function(t,i){
           return '<button type="button" data-ctx="0,'+i+'">'+t+'</button>';}).join('')
       + '</div></div>'
-      + '<div class="askq"><span>하시는 일에 가장 가까운 것은? <i>선택</i></span><div class="askb">'
+      + '<div class="askq"><span>어떤 일을 하세요? <i>선택</i></span><div class="askb">'
       + ['기획·영업','개발·데이터','디자인·콘텐츠','제조·품질','교육·연구','그 외'].map(function(t,i){
           return '<button type="button" data-ctx="1,'+i+'">'+t+'</button>';}).join('')
       + '</div></div>'
@@ -71,7 +71,7 @@
         iapqbSend('full', {a0:IAPQB_A[0], a1:IAPQB_A[1], a2:IAPQB_A[2],
           n:Object.keys(IAPQB_A).reduce(function(t,x){return t+IAPQB_A[x];},0),
           st:IAPQB_CTX[0], job:IAPQB_CTX[1]});
-        n.insertAdjacentHTML('beforebegin','<p class="askr">집계는 <b>100건 단위</b>로 이 자리에 공개합니다. 높게 나오든 낮게 나오든 그대로 냅니다.</p>'); }
+        n.insertAdjacentHTML('beforebegin','<p class="askr">집계는 <b>100건</b>이 모일 때마다 이 자리에 공개합니다.</p>'); }
     }
   }
   // AI 동향 자동 피드. news.json이 있으면 렌더(깃허브 액션이 하루 3회 갱신)
