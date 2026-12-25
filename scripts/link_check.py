@@ -79,7 +79,7 @@ def in_js(text):
     """page addresses written inside scripts, JSON and text files"""
     s = set(re.findall(r'https?://(?:www\.)?iapqb\.org/[^\s"\'<>`\\)\]}|,;]*', text))
     s |= {BASE.rstrip('/') + x for x in re.findall(r'''(?<!\+ )["'`](/(?:[a-z]{2,3}(?:-[a-z]+)?/)?[a-z0-9_-]+(?:/[a-z0-9_.-]+)*(?:/|\.html|\.pdf|\.json|\.png))(?:[?#][^"'`]*)?["'`](?!\s*\+)''', text)}
-    return {x.rstrip('.:') for x in s if '${' not in x and '{' not in x and '…' not in x}
+    return {x.rstrip('.:') for x in s if '${' not in x and '{' not in x and '…' not in x and not x.endswith(('/ob/', '/404.html'))}  # /ob/ = badge address prefix
 
 
 def pdf_links(b):
@@ -97,13 +97,13 @@ def chrome():
     return next((x for x in c if x and os.path.isfile(x)), None)
 
 
-def rendered(url, ms=9000):
+def rendered(url, ms=9000, ua=None):
     exe = chrome()
     if not exe: return None
     d = tempfile.mkdtemp(prefix='iapqb_lc_')
     try:
         r = subprocess.run([exe, '--headless=new', '--disable-gpu', '--no-first-run', '--no-sandbox', '--mute-audio', '--user-data-dir=' + d, '--window-size=393,852',
-                            '--virtual-time-budget=%d' % ms, '--dump-dom', url], capture_output=True, timeout=75)
+                            '--virtual-time-budget=%d' % ms] + (['--user-agent=' + ua] if ua else []) + ['--dump-dom', url], capture_output=True, timeout=75)
         return r.stdout
     except Exception: return None
     finally: shutil.rmtree(d, ignore_errors=True)
@@ -194,6 +194,13 @@ def save(name, obj):
     if os.path.isdir(PRIV): io.open(os.path.join(PRIV, name), 'w', encoding='utf-8').write(json.dumps(obj, ensure_ascii=False, indent=1))
 
 
+def says_gone(page, u):
+    """our page already tells the reader that this address no longer opens"""
+    b = again(page)[2]; t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', b[max(b.find(b'<body'), 0):].decode('utf-8', 'replace'))))
+    i = t.find(u)
+    return i >= 0 and bool(re.search(r'could not be opened|no longer online|page not found|"?not found"?\]|답이 없|열리지 않|certificate had expired', t[max(0, i - 260):i + len(u) + 200], re.I))
+
+
 def out(days=25):
     """other sites: 404/410 and vanished hosts are broken; 401/403/429 only means they refuse robots"""
     R = Report(); f = os.path.join(PRIV, 'last_out_links.json')
@@ -213,14 +220,40 @@ def out(days=25):
             return 'noreply', e[:80]
         return 'refused', str(s)
     with ThreadPoolExecutor(16) as ex: res = dict(zip(todo, ex.map(one, todo)))
+    # some sites answer robots with 404 or silence (ftc.gov does): look again with a real browser before calling it gone
+    def two(u):
+        d = rendered(u, 7000, UA.replace(' IAPQB-linkcheck', '')); t = parse(u, d)[2] if d else ''
+        if d and (b'application/pdf' in d or b'rgb(40,40,40)' in d and len(d) < 900): return 'ok', '브라우저에서 PDF 열림'
+        if len(t) > 700 and not re.search(r"404|not found|can.t find|cannot be found|no longer (available|exists)|doesn.t exist|찾을 수 없|존재하지 않|ページが見つかり|introuvable|page non trouv", t[:900], re.I): return 'ok', '브라우저에서 열림'
+        if re.search(r'access denied|just a moment|verify you are human|security check|request blocked|forbidden', t[:900], re.I): return 'refused', '브라우저 확인 요구'
+        return None
+    again2 = [u for u, (k, d) in res.items() if k in ('gone', 'noreply') and d != '없는 도메인'] if chrome() else []
+    with ThreadPoolExecutor(5) as ex:
+        for u, v in zip(again2, ex.map(two, again2)):
+            if v: res[u] = v
     for u, (k, d) in res.items(): C[u] = [k, today.isoformat(), d]
     C = {u: v for u, v in C.items() if u in L}; save('out_cache.json', C)
+    known, said, quiet = {}, 0, set()
+    try:
+        import yaml
+        known = {x['url']: x for x in yaml.safe_load(io.open(os.path.join(PRIV, 'placed.yaml'), encoding='utf-8')).get('known', [])}
+    except Exception: pass
     for u in sorted(L):
         k, _, d = C.get(u, ['?', '', ''])
-        if k == 'gone': R.B('사라짐(%s)' % d, u, set(L[u]))
+        if k in ('gone', 'noreply') and u in known and str(known[u].get('until', '')) >= today.isoformat(): said += 1; continue
+        if k == 'gone':
+            left = [w for w in L[u] if not says_gone(w, u)]
+            if left: R.B('사라짐(%s)' % d, u, set(left))
+            else: said += 1
+        elif k == 'noreply' and 'expired' in d:
+            left = [w for w in L[u] if not says_gone(w, u)]
+            if left: R.B('보안 인증서가 지나 읽는 사람에게 경고가 뜸', u, set(left))
+            else: said += 1
+        elif k == 'noreply' and re.search(r'unable to get|10054|timed out', d): quiet.add(urlparse(u).netloc)  # this PC's network or Python's certificate list, not the site
         elif k == 'noreply': R.W('답이 없음(%s)' % d, u, set(L[u]))
     import collections
-    print('   바깥 링크 %d · 이번에 본 것 %d ·' % (len(L), len(todo)), dict(collections.Counter(v[0] for v in C.values())))
+    print('   바깥 링크 %d · 이번에 본 것 %d ·' % (len(L), len(todo)), dict(collections.Counter(v[0] for v in C.values())), '· 글에 이미 밝혔거나 손으로 확인한 것 %d' % said)
+    if quiet: print('   이 PC에서만 답이 없는 곳(사이트는 살아 있음, 의심되면 브라우저로)', ', '.join(sorted(quiet)))
     return R.show('바깥 링크')
 
 
