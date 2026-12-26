@@ -40,16 +40,17 @@
     Object.keys(d.e || {}).forEach(function (k) { T.e[k] = d.e[k]; }); T.cardU = 'iapqb.org/' + AID + '/challenge';
   })(window.CT_T);
   var X = function (q) { return q.tr && !showEn ? { src: q.tr.src, q: q.tr.q, opts: q.tr.opts, why: q.tr.why, ans: q.ans, mine: q.mine } : q; };
+  var PZ = function (band, name) { var p = !KO && window.CT_T && window.CT_T.prizes; return p ? p[{ g1: 0, g2: 1, g3: 2, m: 3 }[band]] || name : name; };
   var $ = function (i) { return document.getElementById(i); }, el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   // 자료 표기: [제목] · 「이름: 말」이 네 줄 넘게 이어지면 대화 · 「- 」 목록 · 「가 | 나」 표 · 「=」 수식. build_contest.py의 src_html과 결과가 같아야 한다
   function srcBox(t) {
-    var box = el('div', 'src'), L = String(t || '').split('\n'), i = 0, m = /^\[(.+)\]$/.exec(L[0]), CH = /^([^\s:]{1,8}): (.+)$/, run = function (f) { var j = i; while (j < L.length && L[j] && f(L[j])) j++; return j; };
+    var box = el('div', 'src'), L = String(t || '').split('\n'), i = 0, m = /^\[(.+)\]$/.exec(L[0]), CH = /^([^:|]{1,12}): (.+)$/, run = function (f) { var j = i; while (j < L.length && L[j] && f(L[j])) j++; return j; };
     if (m) { box.appendChild(el('p', 'st', m[1])); i = 1; }
     while (i < L.length) {
       var x = L[i], j; if (!x) { i++; continue; }
       if ((j = run(function (y) { return y.indexOf(' | ') > 0; })) > i) { var w = el('div', 'tw'), tb = el('table', 'st-t'); for (; i < j; i++) { var tr = el('tr'), hd = !tb.childNodes.length; L[i].split(' | ').forEach(function (c) { tr.appendChild(el(hd ? 'th' : 'td', null, c)); }); tb.appendChild(tr); } w.appendChild(tb); box.appendChild(w); continue; }
       if ((j = run(function (y) { return y.slice(0, 2) === '- '; })) > i) { var ul = el('ul'); for (; i < j; i++) ul.appendChild(el('li', null, L[i].slice(2))); box.appendChild(ul); continue; }
-      if (x.charAt(0) === '=') { box.appendChild(el('p', 'fx', x)); i++; continue; }
+      if (x.charAt(0) === '=') { m = el('p', 'fx', x); m.dir = 'ltr'; box.appendChild(m); i++; continue; }
       if ((j = run(function (y) { return CH.test(y); })) >= i + 4) { var ch = el('div', 'chat'); for (; i < j; i++) { m = CH.exec(L[i]); var g = el('p'); g.appendChild(el('b', null, m[1])); g.appendChild(el('span', null, m[2])); ch.appendChild(g); } box.appendChild(ch); continue; }
       box.appendChild(el('p', null, x)); i++;
     }
@@ -57,6 +58,7 @@
   }
   var when = function (ms, day) {
     var o = { month: 'long', day: 'numeric', weekday: 'long' }; if (KO) o.timeZone = 'Asia/Seoul'; else o.numberingSystem = 'latn'; if (!day) { o.hour = 'numeric'; o.minute = '2-digit'; if (!KO) o.timeZoneName = 'short'; }
+    if (AID && !day) try { var DL = document.documentElement.lang, zz = new Intl.DateTimeFormat('en-GB', { timeZoneName: 'short', hour: 'numeric' }).format(new Date(ms)).split(' ').pop(); return when(ms, true) + (DL === 'ar' ? '، ' : DL === 'ja' || DL === 'zh-Hans' ? ' ' : ', ') + new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)) + ' (' + zz + ')'; } catch (e) {}
     try { return new Intl.DateTimeFormat(KO ? 'ko-KR' : AID ? document.documentElement.lang : /^en/.test(navigator.language || '') ? navigator.language : 'en-GB', o).format(new Date(ms)); } catch (e) { return new Date(ms).toISOString().slice(0, 10); }
   };
   var post = function (p, b, keep) { return fetch(API + '/api/ct/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), keepalive: !!keep }).then(function (r) { return r.json(); }); };
@@ -73,7 +75,7 @@
   }
   function record(v, r) {
     var w = $('ctRecord'); if (!r) { w.hidden = true; return; } w.hidden = false; $('ctRecordP').textContent = T.rcH(r.total, r); var tb = $('ctWin'), hd = $('ctHard'); tb.textContent = ''; hd.textContent = '';
-    (r.win || []).forEach(function (x) { var tr = el('tr'); tr.appendChild(el('td', null, x.prize)); tr.appendChild(el('td', null, x.name)); tr.appendChild(el('td', null, x.aff || '')); tb.appendChild(tr); }); $('ctMerit').textContent = r.merit ? T.rcM(r.merit) : '';
+    (r.win || []).forEach(function (x, i) { var tr = el('tr'); tr.appendChild(el('td', null, PZ('g' + (i + 1), x.prize))); tr.appendChild(el('td', null, x.name)); tr.appendChild(el('td', null, x.aff || '')); tb.appendChild(tr); }); $('ctMerit').textContent = r.merit ? T.rcM(r.merit) : '';
     $('ctHardH').hidden = !(r.hard && r.hard.length); (r.hard || []).forEach(function (q0) { var q = X(q0); q.miss = q0.miss; var d = el('div', 'hard'); d.appendChild(el('p', 'missp', T.miss1(q.miss))); d.appendChild(srcBox(q.src)); d.appendChild(el('p', 'ask', q.q)); lines(d, q); d.appendChild(el('p', 'why', q.why)); hd.appendChild(d); });
   }
   function lines(d, q) { q.opts.forEach(function (o, j) { var bad = j + 1 === q.ans; d.appendChild(el('p', 'ol' + (bad ? ' bad' : ''), (j + 1) + '. ' + o + (bad ? ' ← ' + T.right : '') + (q.mine && j + 1 === q.mine && !bad ? ' ← ' + T.mineL : ''))); }); }
@@ -110,7 +112,7 @@
   function done(v) {
     cur = v; clearInterval(timer); store('ct.' + id, null); store('ct.me.' + (v.code || CODE), { id: id, k: key }); show('ctDone'); say(''); var r = $('ctRes'), n = $('ctKeep'), rv = $('ctReview'), er = $('ctErase'); r.textContent = ''; n.textContent = ''; rv.textContent = ''; n.hidden = !!v.out;
     if (v.out) { r.appendChild(el('p', null, T.out)); } else {
-      var AH = function (no) { return (KO ? '' : '/en') + '/challenge/award/?no=' + no + '#k.' + id + '.' + key; }; if (v.award && v.award.band !== 'p') { var aw = el('div', 'aw'); aw.appendChild(el('b', null, T.awH(v.award.name))); aw.appendChild(link(T.aw, 'btn', AH(v.award.no))); r.appendChild(aw); }
+      var AH = function (no) { return (KO ? '' : '/en') + '/challenge/award/?no=' + no + '#k.' + id + '.' + key; }; if (v.award && v.award.band !== 'p') { var aw = el('div', 'aw'); aw.appendChild(el('b', null, T.awH(PZ(v.award.band, v.award.name)))); aw.appendChild(link(T.aw, 'btn', AH(v.award.no))); r.appendChild(aw); }
       r.appendChild(el('h2', null, T.resH)); var s = el('p', 'score'); s.appendChild(el('b', null, String(v.right))); s.appendChild(el('span', null, ' / ' + v.n)); r.appendChild(s);
       r.appendChild(el('p', 'rank', T.rank(v.rank, v.total, v.top, !!v.review))); var sec = Math.round(v.used / 1000); r.appendChild(el('p', 'mut', T.time(Math.floor(sec / 60), sec % 60) + (v.review ? '' : ' · ' + T.moving)));
       var row = el('p', 'row'); if (!v.review) row.appendChild(btn(T.share, 'btn', function (b) { send(T.shareT(v.right, v.n, v.top, v.total), HOME + '?src=friend', b); })); row.appendChild(btn(T.img, 'btn ghost', function () { card(v); })); r.appendChild(row);

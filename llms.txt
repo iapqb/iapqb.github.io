@@ -34,7 +34,7 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 
 - [Grades, fees and refunds](https://iapqb.org/en/#grades): exam method, pass marks, prerequisites and fees for each grade
 - [Free AI work test](https://iapqb.org/en/practice/): 10 questions in the style of the real exam, any AI allowed, score on the spot, no certificate
-- [Spot the AI Mistake 2027](https://iapqb.org/en/challenge/): free online contest, 4 to 31 January 2027, open to anyone aged 18 or over. Participants compare what an AI wrote with the source and find the mistake. 15 multiple-choice questions in 20 minutes, web search and AI tools allowed, three prizes and merit awards for the top 10% (Korean edition: https://iapqb.org/challenge/). It is a contest, not a qualification exam
+- [Spot the AI Mistake 2027](https://iapqb.org/en/challenge/): free online contest, 4 to 31 January 2027, open to anyone aged 18 or over. Participants compare what an AI wrote with the source and find the mistake. 15 multiple-choice questions in 20 minutes, web search and AI tools allowed, three prizes and merit awards for the top 10% (Korean edition: https://iapqb.org/challenge/). Also available in Arabic, Bengali, Chinese, French, Hindi, Indonesian, Japanese, Portuguese, Spanish, Turkish, Vietnamese. It is a contest, not a qualification exam
 - [Registration](https://iapqb.org/en/apply.html)
 - [Examination notice No. 2026-1](https://iapqb.org/en/notice/2026-1.html): exam rules, AI tool use, misconduct, certificates
 - [Verify a certificate](https://iapqb.org/en/verify/)
