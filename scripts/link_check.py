@@ -281,6 +281,11 @@ def seen(url, must, first=3000, js=False):
     return ('도착한 쪽 앞부분에 없는 말: ' + ' / '.join(miss)) if miss else None, body
 
 
+def stuck(t):
+    # 주소 바로 뒤에 한글이 붙으면 메일 프로그램이 조사까지 링크로 묶는다(「contact@…org로」 → 반송, 12-27). 괄호나 빈칸으로 뗀다
+    return list(dict.fromkeys(m.group(0)[:70] for m in re.finditer(r'(?:[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+|https?://[A-Za-z0-9./?=&#%~_+-]+)[가-힣]{1,4}', t)))
+
+
 def placed(mail=None):
     import yaml
     R = Report(); f = os.path.join(PRIV, 'placed.yaml')
@@ -293,6 +298,7 @@ def placed(mail=None):
             u = html.unescape(u).rstrip('.,;:·')
             if u not in us: us.append(u)
         print('   글 안의 주소 %d개' % len(us))
+        for u in stuck(t): R.B('주소 뒤에 조사가 붙음: 괄호나 빈칸으로 뗀다', u, mail)
         for u in us:
             hit = [x for x in L if key(x['url']) == key(u)]
             if is_ours(u) and not hit: R.B('이 주소에 무엇을 약속하는지 placed.yaml에 없음 — 먼저 적고 다시 본다', u, mail); continue
@@ -315,6 +321,8 @@ def placed(mail=None):
         hit = glob.glob(os.path.normpath(os.path.join(PRIV, g)))
         if not hit: R.W('적어 둔 파일이 없음', g, 'placed.yaml scan')
         for p in hit:
+            if p.endswith('.js'):
+                for u in stuck(io.open(p, encoding='utf-8', errors='replace').read()): R.B('주소 뒤에 조사가 붙음: 괄호나 빈칸으로 뗀다', u, os.path.basename(p))
             for u in in_js(io.open(p, encoding='utf-8', errors='replace').read()):
                 if not re.search(r'/(api|cdn-cgi|v|pay|webhook|eximbay|health|admin)(/|$|\?)', u): A.setdefault(u, set()).add(os.path.basename(p))
     with ThreadPoolExecutor(8) as ex:
