@@ -39,6 +39,7 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 - [Verify a certificate](https://iapqb.org/en/verify/)
 - [Can you use ChatGPT in a certification exam?](https://iapqb.org/en/guide/ai-allowed-exam.html): how an AI-allowed exam is marked ([Hindi](https://iapqb.org/hi/guide/ai-allowed-exam.html))
 - [How to prove your AI skills to an employer](https://iapqb.org/en/guide/prove-ai-skills.html): CV line, work sample, verified credential ([Hindi](https://iapqb.org/hi/guide/prove-ai-skills.html))
+- [AI data jobs in India: who is hiring now](https://iapqb.org/en/guide/ai-data-jobs-india.html): office jobs and remote AI rating work, who can apply, how each company chooses, links to the official job pages; checked every week
 - [Which AI certificate should you get in India?](https://iapqb.org/en/guide/ai-certificate-india.html) ([Hindi](https://iapqb.org/hi/guide/ai-certificate-india.html))
 - [What personal data we keep, and what we never collect](https://iapqb.org/en/trust.html)
 

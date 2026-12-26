@@ -33,6 +33,14 @@ function nextCard(sc) {
   }
   return c;
 }
+// 인도에서 연습을 끝낸 사람에게 지금 사람을 뽑는 회사 목록을 보여 준다(12-26)
+var JB = { en: { h: 'Looking for work?', p: 'These companies in India are hiring people to label data and check AI answers. Most of them take freshers.', a: 'See who is hiring' },
+  hi: { h: '\u0928\u094c\u0915\u0930\u0940 \u0922\u0942\u0901\u0922 \u0930\u0939\u0947 \u0939\u0948\u0902?', p: 'भारत की ये कंपनियाँ डेटा लेबल करने और AI के जवाब जाँचने के लिए लोगों को नौकरी दे रही हैं। ज़्यादातर फ्रेशर्स को भी लेती हैं। सूची अंग्रेज़ी में है।', a: 'देखें, कौन भर्ती कर रहा है' } };
+function jobsCard() {
+  var j = JB[LANG] || JB.en, own = !!JB[LANG];
+  return h('section', { class: 'card', lang: own ? null : 'en', dir: own ? null : 'ltr' }, [h('h2', { text: j.h }), h('p', { style: 'margin:0', text: j.p }),
+    h('p', { style: 'margin:12px 0 0' }, h('a', { href: '/en/guide/ai-data-jobs-india.html', ping: '/c/practice-jobs', text: j.a }))]);
+}
 function again() { S.p.tr = ''; S.vs = null; intro(); }
 var S = { p: { cc: U.defcc, tr: '', tg: 'und', si: '-', ge: '-' }, seq: [], ans: {}, i: 0, t0: 0, vs: null, r: '', sent: false };
 (function () {
@@ -370,6 +378,7 @@ function result() {
   ]);
   wrap.appendChild(top);
   if (examOpen()) wrap.appendChild(nextCard(sc));
+  if (INDIA) wrap.appendChild(jobsCard());
   fetch(EP + '/p?tr=' + encodeURIComponent(S.p.tr) + '&sc=' + sc).then(function (r) { return r.json(); }).then(function (j) {
     if (j && j.ok && j.n100) pct.textContent = fmt(U.pct, { p: j.top, n: nf(j.n100), d: j.asof }); else pct.remove();
   }).catch(function () { pct.remove(); });
