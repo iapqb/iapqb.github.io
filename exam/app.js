@@ -226,6 +226,7 @@
       $('certStatus').textContent = (V.st[c.status] || c.status) + (c.status === 'revoked' && c.revoked ? ' (' + c.revoked + ')' : '');
       $('certTest').hidden = !c.test; $('certTest').textContent = c.test ? V.test : '';
       var live = c.status === 'valid'; $('certShare').hidden = !live;
+      if (live && $('certPdf')) $('certPdf').href = '/exam/certificate.html#' + [c.id, c.issued, EN ? 'en' : 'ko'].join('.');  // 12-27 자격증 종이(PDF)
       if (live) { var u = verifyUrl(c); $('certLi').href = liUrl(c, u); $('certUrl').href = u; $('certUrl').textContent = u; $('certLine').textContent = V.line(c, u); var ob = API + '/ob/' + encodeURIComponent(c.id); $('certOb').href = ob; $('certOb').textContent = ob; shareCert(c, u); }
       cb.hidden = false;
     };
