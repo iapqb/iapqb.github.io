@@ -15,6 +15,7 @@
     '/verify.html': '/verify/',
     '/en/exam.html': '/en/exam/',
     '/exam.html': '/exam/',
+    '/en/languages.html': '/languages.html',
     '/register': '/en/exam/',
     '/en/register': '/en/exam/'
   };

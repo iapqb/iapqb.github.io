@@ -44,9 +44,17 @@ function jobsCard() {
 // 12-27 대회가 닫히는 1월 31일까지 결과 화면에 대회 한 칸. 대회 화면이 없는 말(구자라트어·스와힐리어 등)은 영어로
 var CT_END = Date.parse('2027-01-31T14:59:59Z');
 var CT = {"ko": ["AI가 정리한 글을 원문과 비교해 틀린 내용을 찾는 온라인 대회입니다. 2027년 1월 4일부터 31일까지이고 참가비는 없습니다. 지금 신청할 수 있습니다.", "참가 신청"], "en": ["An online contest in which you compare what an AI wrote with the source and find the mistake. It runs from 4 to 31 January 2027 and is free to enter. You can register now.", "Register"], "ar": ["مسابقة عبر الإنترنت: قارن ما كتبه الذكاء الاصطناعي بالنص الأصلي واعثر على الخطأ. من 4 إلى 31 يناير 2027، مجانًا.", "سجّل الآن"], "bn": ["অনলাইন প্রতিযোগিতা: AI যা লিখেছে তা মূল লেখার সঙ্গে মিলিয়ে ভুলটি খুঁজে বের করুন। 4 থেকে 31 জানুয়ারি 2027, বিনামূল্যে।", "নিবন্ধন করুন"], "es": ["Concurso en línea: compara lo que escribió una IA con la fuente original y encuentra el error. Del 4 al 31 de enero de 2027, gratis.", "Inscribirme"], "fr": ["Concours en ligne : comparez ce qu’une IA a écrit avec la source d’origine et trouvez l’erreur. Du 4 au 31 janvier 2027, gratuit.", "S’inscrire"], "hi": ["ऑनलाइन प्रतियोगिता: AI ने जो लिखा उसे मूल सामग्री से मिलाइए और गलत बात पकड़िए। 4 से 31 जनवरी 2027, मुफ़्त।", "पंजीकरण करें"], "pt": ["Concurso online: compare o que uma IA escreveu com a fonte original e encontre o erro. De 4 a 31 de janeiro de 2027, grátis.", "Inscrever-se"]};
+// 시작 화면에도 한 줄(12-27) — 방문자 열에 여섯이 이 화면으로 들어오는데 대회를 끝 화면에서만 알렸다
+var CTL = {"ko": "2027. 1. 4.(월) ~ 1. 31.(일), 온라인, 참가비 없음", "en": "free online contest, 4 to 31 January 2027", "hi": "मुफ़्त ऑनलाइन प्रतियोगिता, 4 से 31 जनवरी 2027", "fr": "concours en ligne gratuit, du 4 au 31 janvier 2027", "ar": "مسابقة مجانية عبر الإنترنت، من 4 إلى 31 يناير 2027", "pt": "concurso on-line gratuito, de 4 a 31 de janeiro de 2027", "es": "concurso en línea gratuito, del 4 al 31 de enero de 2027", "bn": "বিনামূল্যের অনলাইন প্রতিযোগিতা, 4 থেকে 31 জানুয়ারি 2027"};
+function ctUrl(src) { return (LANG === 'ko' ? '' : '/' + (CT[LANG] ? LANG : 'en')) + '/challenge/?src=' + src; }
+function ctName() { return LANG === 'ko' ? '제1회 AI 문해력 경진대회' : h('bdi', { lang: 'en', dir: 'ltr', text: 'Spot the AI Mistake 2027' }); }
+function contestLine() {
+  var own = !!CTL[LANG];
+  return h('p', { class: 'small', style: 'margin:-6px 0 14px', lang: own ? null : 'en', dir: own ? null : 'ltr' }, [h('a', { href: ctUrl('practice-top') }, h('b', null, ctName())), ' \u00b7 ' + (CTL[LANG] || CTL.en)]);
+}
 function contestCard() {
-  var own = !!CT[LANG], c = CT[LANG] || CT.en, url = (LANG === 'ko' ? '' : '/' + (own ? LANG : 'en')) + '/challenge/?src=practice';
-  return h('section', { class: 'card', lang: own ? null : 'en', dir: own ? null : 'ltr' }, [h('h2', null, LANG === 'ko' ? '제1회 AI 문해력 경진대회' : h('bdi', { lang: 'en', dir: 'ltr', text: 'Spot the AI Mistake 2027' })), h('p', { style: 'margin:0', text: c[0] }),
+  var own = !!CT[LANG], c = CT[LANG] || CT.en, url = ctUrl('practice');
+  return h('section', { class: 'card', lang: own ? null : 'en', dir: own ? null : 'ltr' }, [h('h2', null, ctName()), h('p', { style: 'margin:0', text: c[0] }),
     h('p', { style: 'margin:12px 0 0' }, h('a', { href: url, text: c[1] }))]);
 }
 function again() { S.p.tr = ''; S.vs = null; intro(); }
@@ -88,6 +96,7 @@ function intro() {
     h('ul', { class: 'facts' }, U.facts.map(function (f) { return h('li', { text: f }); }))
   ]);
   c.appendChild(h('p', { class: 'small', style: 'margin:12px 0 14px', 'data-open': examOpen() ? '1' : '0' }, examOpen() ? [lx(1) + ' ', h('a', { href: REG_URL, text: lx(2) + (document.documentElement.dir === 'rtl' ? ' ←' : ' →') })] : [lx(0)]));
+  if (Date.now() < CT_END) c.appendChild(contestLine());
   if (S.vs != null && S.p.tr) {
     c.appendChild(h('p', { class: 'vs', text: fmt(U.vs, { s: S.vs, t: trName(S.p.tr, true) }) }));
     c.appendChild(h('button', { class: 'btn wide', type: 'button', onclick: profile, text: U.start }));
