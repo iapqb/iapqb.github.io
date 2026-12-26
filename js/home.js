@@ -159,3 +159,13 @@
     })(fs[k]); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   })();
+  // 2026-12-26 한국어를 안 쓰는 브라우저가 이 첫 화면에 들어오면 영어 쪽을 먼저 알려 준다(해외에서 이리로 온 사람이 대부분 한 쪽만 보고 나갔다)
+  (function () {
+    var ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
+    if (!ls || /(^|,)ko/.test(ls) || !document.body) return;
+    var d = document.createElement('div'); d.className = 'enbar'; d.lang = 'en'; d.setAttribute('data-nosnippet', '');
+    var t = function (href, txt) { var a = document.createElement('a'); a.href = href; a.textContent = txt; return a; };
+    d.appendChild(t('/en/', 'Open the English site'));
+    d.appendChild(document.createTextNode(' · ')); d.appendChild(t('/languages.html', 'Other languages'));
+    document.body.insertBefore(d, document.body.firstChild);
+  })();

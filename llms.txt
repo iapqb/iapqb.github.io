@@ -41,6 +41,7 @@ Key facts (from https://iapqb.org/en/ and examination notice No. 2026-1):
 - [How to prove your AI skills to an employer](https://iapqb.org/en/guide/prove-ai-skills.html): CV line, work sample, verified credential ([Hindi](https://iapqb.org/hi/guide/prove-ai-skills.html))
 - [AI data jobs in India: who is hiring now](https://iapqb.org/en/guide/ai-data-jobs-india.html): office jobs and remote AI rating work, who can apply, how each company chooses, links to the official job pages; checked every week
 - [Which AI certificate should you get in India?](https://iapqb.org/en/guide/ai-certificate-india.html) ([Hindi](https://iapqb.org/hi/guide/ai-certificate-india.html))
+- [About IAPQB, the International AI Practice Qualification Board](https://iapqb.org/en/about.html): who we are, where the qualification is registered, which email addresses and accounts are ours, how we earn
 - [What personal data we keep, and what we never collect](https://iapqb.org/en/trust.html)
 
 ## For institutions, programmes and employers
