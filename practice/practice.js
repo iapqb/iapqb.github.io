@@ -41,6 +41,14 @@ function jobsCard() {
   return h('section', { class: 'card', lang: own ? null : 'en', dir: own ? null : 'ltr' }, [h('h2', { text: j.h }), h('p', { style: 'margin:0', text: j.p }),
     h('p', { style: 'margin:12px 0 0' }, h('a', { href: '/en/guide/ai-data-jobs-india.html', ping: '/c/practice-jobs', text: j.a }))]);
 }
+// 12-27 대회가 닫히는 1월 31일까지 결과 화면에 대회 한 칸. 대회 화면이 없는 말(구자라트어·스와힐리어 등)은 영어로
+var CT_END = Date.parse('2027-01-31T14:59:59Z');
+var CT = {"ko": ["AI가 정리한 글을 원문과 비교해 틀린 내용을 찾는 온라인 대회입니다. 2027년 1월 4일부터 31일까지이고 참가비는 없습니다. 지금 신청할 수 있습니다.", "참가 신청"], "en": ["An online contest in which you compare what an AI wrote with the source and find the mistake. It runs from 4 to 31 January 2027 and is free to enter. You can register now.", "Register"], "ar": ["مسابقة عبر الإنترنت: قارن ما كتبه الذكاء الاصطناعي بالنص الأصلي واعثر على الخطأ. من 4 إلى 31 يناير 2027، مجانًا.", "سجّل الآن"], "bn": ["অনলাইন প্রতিযোগিতা: AI যা লিখেছে তা মূল লেখার সঙ্গে মিলিয়ে ভুলটি খুঁজে বের করুন। 4 থেকে 31 জানুয়ারি 2027, বিনামূল্যে।", "নিবন্ধন করুন"], "es": ["Concurso en línea: compara lo que escribió una IA con la fuente original y encuentra el error. Del 4 al 31 de enero de 2027, gratis.", "Inscribirme"], "fr": ["Concours en ligne : comparez ce qu’une IA a écrit avec la source d’origine et trouvez l’erreur. Du 4 au 31 janvier 2027, gratuit.", "S’inscrire"], "hi": ["ऑनलाइन प्रतियोगिता: AI ने जो लिखा उसे मूल सामग्री से मिलाइए और गलत बात पकड़िए। 4 से 31 जनवरी 2027, मुफ़्त।", "पंजीकरण करें"], "pt": ["Concurso online: compare o que uma IA escreveu com a fonte original e encontre o erro. De 4 a 31 de janeiro de 2027, grátis.", "Inscrever-se"]};
+function contestCard() {
+  var own = !!CT[LANG], c = CT[LANG] || CT.en, url = (LANG === 'ko' ? '' : '/' + (own ? LANG : 'en')) + '/challenge/?src=practice';
+  return h('section', { class: 'card', lang: own ? null : 'en', dir: own ? null : 'ltr' }, [h('h2', null, LANG === 'ko' ? '제1회 AI 문해력 경진대회' : h('bdi', { lang: 'en', dir: 'ltr', text: 'Spot the AI Mistake 2027' })), h('p', { style: 'margin:0', text: c[0] }),
+    h('p', { style: 'margin:12px 0 0' }, h('a', { href: url, text: c[1] }))]);
+}
 function again() { S.p.tr = ''; S.vs = null; intro(); }
 var S = { p: { cc: U.defcc, tr: '', tg: 'und', si: '-', ge: '-' }, seq: [], ans: {}, i: 0, t0: 0, vs: null, r: '', sent: false };
 (function () {
@@ -379,6 +387,7 @@ function result() {
   wrap.appendChild(top);
   if (examOpen()) wrap.appendChild(nextCard(sc));
   if (INDIA) wrap.appendChild(jobsCard());
+  if (Date.now() < CT_END) wrap.appendChild(contestCard());
   fetch(EP + '/p?tr=' + encodeURIComponent(S.p.tr) + '&sc=' + sc).then(function (r) { return r.json(); }).then(function (j) {
     if (j && j.ok && j.n100) pct.textContent = fmt(U.pct, { p: j.top, n: nf(j.n100), d: j.asof }); else pct.remove();
   }).catch(function () { pct.remove(); });
