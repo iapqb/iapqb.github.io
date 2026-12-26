@@ -46,7 +46,7 @@
   var $ = function (i) { return document.getElementById(i); }, el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   // 자료 표기: [제목] · 「이름: 말」이 네 줄 넘게 이어지면 대화 · 「- 」 목록 · 「가 | 나」 표 · 「=」 수식. build_contest.py의 src_html과 결과가 같아야 한다
   function srcBox(t) {
-    var box = el('div', 'src'), L = String(t || '').split('\n'), i = 0, m = /^\[(.+)\]$/.exec(L[0]), CH = /^([^:|]{1,12}): (.+)$/, run = function (f) { var j = i; while (j < L.length && L[j] && f(L[j])) j++; return j; };
+    var box = el('div', 'src'), L = String(t || '').split('\n'), i = 0, m = /^\[(.+)\]$/.exec(L[0]), CH = /^([^:|៖]{1,14})[:៖] (.+)$/, run = function (f) { var j = i; while (j < L.length && L[j] && f(L[j])) j++; return j; };
     if (m) { box.appendChild(el('p', 'st', m[1])); i = 1; }
     while (i < L.length) {
       var x = L[i], j; if (!x) { i++; continue; }
@@ -59,6 +59,8 @@
     return box;
   }
   var when = function (ms, day) {
+    var F = AID && window.CT_T && window.CT_T.df, D0 = new Date(ms);  // 크롬에 날짜 자료가 없는 언어(ne·uz·mn·km·lo)는 요일·달 이름을 문구 파일에서 읽는다
+    if (F && day) return fill(F.p, { w: F.w[D0.getDay()], d: D0.getDate(), m: F.m ? F.m[D0.getMonth()] : '', n: D0.getMonth() + 1 });
     var o = { month: 'long', day: 'numeric', weekday: 'long' }; if (KO) o.timeZone = 'Asia/Seoul'; else o.numberingSystem = 'latn'; if (!day) { o.hour = 'numeric'; o.minute = '2-digit'; if (!KO) o.timeZoneName = 'short'; }
     if (AID && !day) try { var DL = document.documentElement.lang, zz = new Intl.DateTimeFormat('en-GB', { timeZoneName: 'short', hour: 'numeric' }).format(new Date(ms)).split(' ').pop(); return when(ms, true) + (DL === 'ar' ? '، ' : DL === 'ja' || DL === 'zh-Hans' ? ' ' : ', ') + new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms)) + ' (' + zz + ')'; } catch (e) {}
     try { return new Intl.DateTimeFormat(KO ? 'ko-KR' : AID ? document.documentElement.lang : /^en/.test(navigator.language || '') ? navigator.language : 'en-GB', o).format(new Date(ms)); } catch (e) { return new Date(ms).toISOString().slice(0, 10); }
